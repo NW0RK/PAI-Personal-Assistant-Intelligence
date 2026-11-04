@@ -2,6 +2,8 @@
 from collections import deque
 from dataclasses import dataclass
 import re
+import wave
+from speech_text import spoken_text
 
 
 @dataclass(frozen=True)
@@ -54,11 +56,13 @@ class SpeechPipeline:
     Factories return jobs with poll() -> bool and close(). The owner calls tick
     regularly and handles exceptions by closing this pipeline and using captions.
     """
-    def __init__(self, config, synthesize, play, path_for, remove, mark):
+    def __init__(self, config, synthesize, play, path_for, remove, mark, on_playback=None):
         self.buffer = PhraseBuffer(config)
         self.config = config
         self.synthesize, self.play = synthesize, play
         self.path_for, self.remove, self.mark = path_for, remove, mark
+        self.on_playback = on_playback
+        self.synthesis_text = None
         self.ready = deque()
         self.synthesis = None
         self.playback = None
@@ -91,13 +95,16 @@ class SpeechPipeline:
         if self.closed or self.synthesis or len(self.ready) >= self.config.ready_limit:
             return
         phrase = self.buffer.pop()
+        while phrase is not None and not (speech := spoken_text(phrase)):
+            phrase = self.buffer.pop()
         if phrase:
             self.sequence += 1
             self.mark("phrase_ready", chunk=self.sequence)
             path = self.path_for(self.sequence)
             self.paths.add(path)
             self.synthesis_path = path
-            self.synthesis = self.synthesize(phrase, path)
+            self.synthesis_text = phrase
+            self.synthesis = self.synthesize(speech, path)
 
     def tick(self):
         if self.closed:
@@ -113,13 +120,21 @@ class SpeechPipeline:
             self.synthesis.close()
             self.synthesis = None
             self.mark("synthesis_complete", chunk=self.sequence)
-            self.ready.append((self.sequence, self.synthesis_path))
+            self.ready.append((self.sequence, self.synthesis_path, self.synthesis_text))
             self.synthesis_path = None
+            self.synthesis_text = None
         if not self.playback and self.ready:
-            chunk, path = self.ready.popleft()
+            chunk, path, text = self.ready.popleft()
+            try:
+                with wave.open(path, 'rb') as audio:
+                    duration = audio.getnframes() / audio.getframerate()
+            except (OSError, EOFError, wave.Error):
+                duration = None
             self.playback_path = path
             self.playback = self.play(path)
             self.mark("playback_start", chunk=chunk)
+            if self.on_playback:
+                self.on_playback(text, duration)
         self.schedule()
 
     def close(self):
@@ -137,6 +152,7 @@ class SpeechPipeline:
             finally:
                 self.synthesis = self.playback = None
                 self.ready.clear()
+                self.synthesis_text = None
                 self.buffer.pending = ""
                 self.remove(tuple(self.paths))
                 self.paths.clear()

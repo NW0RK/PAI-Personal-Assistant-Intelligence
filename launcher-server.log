@@ -404,3 +404,1489 @@ Exception Code: 0xC0000005
 0.38.103.548 I slot print_timing: id  3 | task 0 |    graphs reused =          5
 0.38.103.552 I slot print_timing: id  3 | task 0 | draft acceptance = 0.73333 (   11 accepted /    15 generated), mean len =  3.20
 0.38.103.598 I slot      release: id  3 | task 0 | stop processing: n_tokens = 211, truncated = 0
+0.00.064.124 I srv  llama_server: initializing ...
+0.00.064.131 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.064.481 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.080.867 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.236.030 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.290.911 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.626.679 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.626.869 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.647.196 W load: '</s>' is a normal token here, removing it from EOG list
+0.05.947.271 I cmn          init: llama threadpool init, n_threads = 8
+0.06.083.480 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.06.412.306 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.412.428 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.412.500 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.429.956 W load: '</s>' is a normal token here, removing it from EOG list
+0.06.710.378 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001E7D4650000, v = 000001E7D6650000
+0.06.710.401 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001E830250000, v = 000001E831450000
+0.06.710.402 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001E830250000, v = 000001E831450000
+0.06.710.402 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001E830250000, v = 000001E831450000
+0.06.720.257 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.06.720.264 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.06.956.038 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.06.956.044 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.06.984.753 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.07.004.903 I srv  llama_server: model loaded
+0.07.004.909 I srv  llama_server: listening on http://127.0.0.1:8080
+0.07.004.910 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.11.908.878 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\632a8182c66d4e4ebb99e86bbcdaa676.wav'
+0.11.910.897 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.11.910.953 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.13.084.076 I slot print_timing: id  3 | task 0 | prompt eval time =    1093.77 ms /   164 tokens (    6.67 ms per token,   149.94 tokens per second)
+0.13.084.081 I slot print_timing: id  3 | task 0 |        eval time =      79.23 ms /    10 tokens (    8.80 ms per token,   113.59 tokens per second)
+0.13.084.082 I slot print_timing: id  3 | task 0 |       total time =    1173.00 ms /   174 tokens
+0.13.084.082 I slot print_timing: id  3 | task 0 |    graphs reused =          3
+0.13.084.086 I slot print_timing: id  3 | task 0 | draft acceptance = 0.66667 (    6 accepted /     9 generated), mean len =  3.00
+0.13.084.149 I slot      release: id  3 | task 0 | stop processing: n_tokens = 173, truncated = 0
+0.26.959.912 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\632a8182c66d4e4ebb99e86bbcdaa676.wav'
+0.26.960.110 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\5604da46819e4029ab86605f799e9736.wav'
+0.26.964.014 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.554 (> 0.100 thold), f_keep = 0.925
+0.26.964.134 I slot launch_slot_: id  3 | task 8 | processing task, is_child = 0
+0.27.564.773 I slot print_timing: id  3 | task 8 | prompt eval time =     270.32 ms /   130 tokens (    2.08 ms per token,   480.92 tokens per second)
+0.27.564.778 I slot print_timing: id  3 | task 8 |        eval time =     330.23 ms /    40 tokens (    8.47 ms per token,   118.10 tokens per second)
+0.27.564.779 I slot print_timing: id  3 | task 8 |       total time =     600.55 ms /   170 tokens
+0.27.564.779 I slot print_timing: id  3 | task 8 |    graphs reused =         15
+0.27.564.783 I slot print_timing: id  3 | task 8 | draft acceptance = 0.66667 (   26 accepted /    39 generated), mean len =  3.00
+0.27.564.815 I slot      release: id  3 | task 8 | stop processing: n_tokens = 328, truncated = 0
+0.43.301.525 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\632a8182c66d4e4ebb99e86bbcdaa676.wav'
+0.43.301.730 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\5604da46819e4029ab86605f799e9736.wav'
+0.43.302.173 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\fcb591d2ba7e4208aebdda8b606e240d.wav'
+0.43.306.481 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.750 (> 0.100 thold), f_keep = 0.869
+0.43.306.594 I slot launch_slot_: id  3 | task 26 | processing task, is_child = 0
+0.43.666.877 I slot print_timing: id  3 | task 26 | prompt eval time =     233.16 ms /    96 tokens (    2.43 ms per token,   411.74 tokens per second)
+0.43.666.881 I slot print_timing: id  3 | task 26 |        eval time =     127.04 ms /    16 tokens (    8.47 ms per token,   118.07 tokens per second)
+0.43.666.882 I slot print_timing: id  3 | task 26 |       total time =     360.20 ms /   112 tokens
+0.43.666.883 I slot print_timing: id  3 | task 26 |    graphs reused =         19
+0.43.666.886 I slot print_timing: id  3 | task 26 | draft acceptance = 0.66667 (   10 accepted /    15 generated), mean len =  3.00
+0.43.666.917 I slot      release: id  3 | task 26 | stop processing: n_tokens = 395, truncated = 0
+0.52.905.079 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\632a8182c66d4e4ebb99e86bbcdaa676.wav'
+0.52.905.290 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\5604da46819e4029ab86605f799e9736.wav'
+0.52.905.787 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\fcb591d2ba7e4208aebdda8b606e240d.wav'
+0.52.906.002 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\fc58eb0231014c1783c640b7033d49d8.wav'
+0.52.913.156 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.790 (> 0.100 thold), f_keep = 0.952
+0.52.913.371 I slot launch_slot_: id  3 | task 36 | processing task, is_child = 0
+0.53.612.132 I slot print_timing: id  3 | task 36 | prompt eval time =     261.72 ms /   101 tokens (    2.59 ms per token,   385.90 tokens per second)
+0.53.612.137 I slot print_timing: id  3 | task 36 |        eval time =     436.88 ms /    46 tokens (    9.71 ms per token,   103.00 tokens per second)
+0.53.612.137 I slot print_timing: id  3 | task 36 |       total time =     698.61 ms /   147 tokens
+0.53.612.138 I slot print_timing: id  3 | task 36 |    graphs reused =         34
+0.53.612.142 I slot print_timing: id  3 | task 36 | draft acceptance = 0.54902 (   28 accepted /    51 generated), mean len =  2.65
+0.53.612.178 I slot      release: id  3 | task 36 | stop processing: n_tokens = 521, truncated = 0
+1.10.572.807 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\632a8182c66d4e4ebb99e86bbcdaa676.wav'
+1.10.573.010 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\5604da46819e4029ab86605f799e9736.wav'
+1.10.573.453 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\fcb591d2ba7e4208aebdda8b606e240d.wav'
+1.10.573.651 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\fc58eb0231014c1783c640b7033d49d8.wav'
+1.10.573.960 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\fb72c1742d854607a1f8c6a6e32e144c.wav'
+1.10.581.704 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.776 (> 0.100 thold), f_keep = 0.906
+1.10.581.902 I slot launch_slot_: id  3 | task 58 | processing task, is_child = 0
+1.11.058.249 I slot print_timing: id  3 | task 58 | prompt eval time =     295.65 ms /   137 tokens (    2.16 ms per token,   463.38 tokens per second)
+1.11.058.253 I slot print_timing: id  3 | task 58 |        eval time =     180.55 ms /    21 tokens (    9.03 ms per token,   110.77 tokens per second)
+1.11.058.254 I slot print_timing: id  3 | task 58 |       total time =     476.20 ms /   158 tokens
+1.11.058.255 I slot print_timing: id  3 | task 58 |    graphs reused =         40
+1.11.058.259 I slot print_timing: id  3 | task 58 | draft acceptance = 0.61905 (   13 accepted /    21 generated), mean len =  2.86
+1.11.058.298 I slot      release: id  3 | task 58 | stop processing: n_tokens = 628, truncated = 0
+0.00.037.736 I srv  llama_server: initializing ...
+0.00.037.744 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.038.000 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.042.103 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.096.187 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.149.002 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.486.737 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.486.937 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.504.546 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.087.572 I cmn          init: llama threadpool init, n_threads = 8
+0.04.168.498 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.515.131 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.515.264 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.515.339 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.538.764 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.714.374 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000200D4650000, v = 00000200D6650000
+0.04.714.400 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000020130250000, v = 0000020131450000
+0.04.714.400 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000020130250000, v = 0000020131450000
+0.04.714.401 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000020130250000, v = 0000020131450000
+0.04.723.849 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.723.855 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.906.679 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.906.684 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.935.785 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.952.475 I srv  llama_server: model loaded
+0.04.952.480 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.952.481 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+1.46.701.279 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\a0a7a7b5fd28468c8bf95c1dc1fad576.wav'
+1.46.703.876 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+1.46.703.924 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+1.47.862.250 I slot print_timing: id  3 | task 0 | prompt eval time =     830.48 ms /   182 tokens (    4.56 ms per token,   219.15 tokens per second)
+1.47.862.254 I slot print_timing: id  3 | task 0 |        eval time =     327.72 ms /    35 tokens (    9.64 ms per token,   103.75 tokens per second)
+1.47.862.255 I slot print_timing: id  3 | task 0 |       total time =    1158.21 ms /   217 tokens
+1.47.862.256 I slot print_timing: id  3 | task 0 |    graphs reused =         13
+1.47.862.259 I slot print_timing: id  3 | task 0 | draft acceptance = 0.56410 (   22 accepted /    39 generated), mean len =  2.69
+1.47.862.305 I slot      release: id  3 | task 0 | stop processing: n_tokens = 217, truncated = 0
+2.01.301.971 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\a0a7a7b5fd28468c8bf95c1dc1fad576.wav'
+2.01.302.261 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\93fda298f78748baabf0db22e2774811.wav'
+2.01.305.791 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.654 (> 0.100 thold), f_keep = 0.820
+2.01.305.932 I slot launch_slot_: id  3 | task 18 | processing task, is_child = 0
+2.01.782.832 I slot print_timing: id  3 | task 18 | prompt eval time =     225.28 ms /    95 tokens (    2.37 ms per token,   421.70 tokens per second)
+2.01.782.837 I slot print_timing: id  3 | task 18 |        eval time =     251.52 ms /    33 tokens (    7.86 ms per token,   127.22 tokens per second)
+2.01.782.837 I slot print_timing: id  3 | task 18 |       total time =     476.81 ms /   128 tokens
+2.01.782.838 I slot print_timing: id  3 | task 18 |    graphs reused =         22
+2.01.782.842 I slot print_timing: id  3 | task 18 | draft acceptance = 0.73333 (   22 accepted /    30 generated), mean len =  3.20
+2.01.782.881 I slot      release: id  3 | task 18 | stop processing: n_tokens = 304, truncated = 0
+2.13.493.212 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\a0a7a7b5fd28468c8bf95c1dc1fad576.wav'
+2.13.493.721 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\93fda298f78748baabf0db22e2774811.wav'
+2.13.494.083 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\0321590515bb470b8b1f9ae9d7d50010.wav'
+2.13.499.254 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.720 (> 0.100 thold), f_keep = 0.882
+2.13.499.478 I slot launch_slot_: id  3 | task 33 | processing task, is_child = 0
+2.14.024.285 I slot print_timing: id  3 | task 33 | prompt eval time =     272.11 ms /   105 tokens (    2.59 ms per token,   385.88 tokens per second)
+2.14.024.290 I slot print_timing: id  3 | task 33 |        eval time =     252.55 ms /    26 tokens (   10.10 ms per token,    98.99 tokens per second)
+2.14.024.290 I slot print_timing: id  3 | task 33 |       total time =     524.66 ms /   131 tokens
+2.14.024.291 I slot print_timing: id  3 | task 33 |    graphs reused =         31
+2.14.024.296 I slot print_timing: id  3 | task 33 | draft acceptance = 0.50000 (   15 accepted /    30 generated), mean len =  2.50
+2.14.024.335 I slot      release: id  3 | task 33 | stop processing: n_tokens = 397, truncated = 0
+2.29.770.887 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\a0a7a7b5fd28468c8bf95c1dc1fad576.wav'
+2.29.771.425 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\93fda298f78748baabf0db22e2774811.wav'
+2.29.771.670 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\0321590515bb470b8b1f9ae9d7d50010.wav'
+2.29.771.973 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\506cb74b59a642a9b96d1ac3edd8cec6.wav'
+2.29.778.962 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.767 (> 0.100 thold), f_keep = 0.927
+2.29.779.192 I slot launch_slot_: id  3 | task 48 | processing task, is_child = 0
+2.30.687.033 I slot print_timing: id  3 | task 48 | prompt eval time =     297.88 ms /   113 tokens (    2.64 ms per token,   379.35 tokens per second)
+2.30.687.038 I slot print_timing: id  3 | task 48 |        eval time =     609.81 ms /    50 tokens (   12.45 ms per token,    80.35 tokens per second)
+2.30.687.039 I slot print_timing: id  3 | task 48 |       total time =     907.69 ms /   163 tokens
+2.30.687.040 I slot print_timing: id  3 | task 48 |    graphs reused =         52
+2.30.687.043 I slot print_timing: id  3 | task 48 | draft acceptance = 0.37681 (   26 accepted /    69 generated), mean len =  2.13
+2.30.687.079 I slot      release: id  3 | task 48 | stop processing: n_tokens = 529, truncated = 0
+2.58.783.859 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\a0a7a7b5fd28468c8bf95c1dc1fad576.wav'
+2.58.784.129 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\93fda298f78748baabf0db22e2774811.wav'
+2.58.784.364 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\0321590515bb470b8b1f9ae9d7d50010.wav'
+2.58.784.652 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\506cb74b59a642a9b96d1ac3edd8cec6.wav'
+2.58.784.987 I srv  handle_media: loading image from local file 'C:\Users\niko0\Downloads\llama-b1340-windows-rocm-gfx110X-x64\gemma-live\PAI-Personal Assistant Intelligence\media\64e0ad411538433eb6ff09ccd80c97c1.wav'
+2.58.793.374 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.805 (> 0.100 thold), f_keep = 0.900
+2.58.793.587 I slot launch_slot_: id  3 | task 76 | processing task, is_child = 0
+2.59.517.357 I slot print_timing: id  3 | task 76 | prompt eval time =     282.70 ms /   116 tokens (    2.44 ms per token,   410.33 tokens per second)
+2.59.517.363 I slot print_timing: id  3 | task 76 |        eval time =     440.89 ms /    43 tokens (   10.50 ms per token,    95.26 tokens per second)
+2.59.517.364 I slot print_timing: id  3 | task 76 |       total time =     723.59 ms /   159 tokens
+2.59.517.366 I slot print_timing: id  3 | task 76 |    graphs reused =         65
+2.59.517.372 I slot print_timing: id  3 | task 76 | draft acceptance = 0.66667 (   28 accepted /    42 generated), mean len =  3.00
+2.59.517.424 I slot      release: id  3 | task 76 | stop processing: n_tokens = 633, truncated = 0
+0.00.017.626 I srv  llama_server: initializing ...
+0.00.017.633 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.017.863 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.032.805 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.061.921 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.116.195 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.452.392 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.452.659 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.475.341 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.142.973 I cmn          init: llama threadpool init, n_threads = 8
+0.04.227.982 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.554.953 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.555.086 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.555.166 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.572.999 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.747.535 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001ADD4650000, v = 000001ADD6650000
+0.04.747.558 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001AE30250000, v = 000001AE31450000
+0.04.747.559 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001AE30250000, v = 000001AE31450000
+0.04.747.560 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001AE30250000, v = 000001AE31450000
+0.04.756.544 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.756.548 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.943.996 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.944.002 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.973.851 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.990.097 I srv  llama_server: model loaded
+0.04.990.103 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.990.103 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.24.708.620 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.24.708.666 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.25.424.847 I slot print_timing: id  3 | task 0 | prompt eval time =     264.27 ms /   151 tokens (    1.75 ms per token,   571.38 tokens per second)
+0.25.424.851 I slot print_timing: id  3 | task 0 |        eval time =     451.82 ms /    53 tokens (    8.69 ms per token,   115.09 tokens per second)
+0.25.424.852 I slot print_timing: id  3 | task 0 |       total time =     716.09 ms /   204 tokens
+0.25.424.853 I slot print_timing: id  3 | task 0 |    graphs reused =         18
+0.25.424.856 I slot print_timing: id  3 | task 0 | draft acceptance = 0.62963 (   34 accepted /    54 generated), mean len =  2.89
+0.25.424.894 I slot      release: id  3 | task 0 | stop processing: n_tokens = 203, truncated = 0
+1.00.131.042 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.662 (> 0.100 thold), f_keep = 0.724
+1.00.131.186 I slot launch_slot_: id  3 | task 22 | processing task, is_child = 0
+1.00.892.963 I slot print_timing: id  3 | task 22 | prompt eval time =     225.53 ms /    76 tokens (    2.97 ms per token,   336.99 tokens per second)
+1.00.892.967 I slot print_timing: id  3 | task 22 |        eval time =     536.16 ms /    52 tokens (   10.51 ms per token,    95.12 tokens per second)
+1.00.892.968 I slot print_timing: id  3 | task 22 |       total time =     761.68 ms /   128 tokens
+1.00.892.969 I slot print_timing: id  3 | task 22 |    graphs reused =         37
+1.00.892.973 I slot print_timing: id  3 | task 22 | draft acceptance = 0.49206 (   31 accepted /    63 generated), mean len =  2.48
+1.00.893.010 I slot      release: id  3 | task 22 | stop processing: n_tokens = 274, truncated = 0
+1.45.860.657 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.719 (> 0.100 thold), f_keep = 0.796
+1.45.860.776 I slot launch_slot_: id  3 | task 47 | processing task, is_child = 0
+1.46.833.919 I slot print_timing: id  3 | task 47 | prompt eval time =     245.20 ms /    86 tokens (    2.85 ms per token,   350.74 tokens per second)
+1.46.833.923 I slot print_timing: id  3 | task 47 |        eval time =     727.85 ms /    61 tokens (   12.13 ms per token,    82.43 tokens per second)
+1.46.833.924 I slot print_timing: id  3 | task 47 |       total time =     973.05 ms /   147 tokens
+1.46.833.925 I slot print_timing: id  3 | task 47 |    graphs reused =         63
+1.46.833.929 I slot print_timing: id  3 | task 47 | draft acceptance = 0.40741 (   33 accepted /    81 generated), mean len =  2.22
+1.46.833.968 I slot      release: id  3 | task 47 | stop processing: n_tokens = 363, truncated = 0
+0.00.019.177 I srv  llama_server: initializing ...
+0.00.019.183 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.019.427 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.028.584 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.083.577 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.137.906 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.470.762 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.471.045 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.492.355 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.030.260 I cmn          init: llama threadpool init, n_threads = 8
+0.04.110.590 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.441.839 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.441.961 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.442.033 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.460.951 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.632.508 W llama_kv_cache: layer   3: sharing with layer 47. k = 0000025AD4650000, v = 0000025AD6650000
+0.04.632.527 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000025B30250000, v = 0000025B31450000
+0.04.632.528 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000025B30250000, v = 0000025B31450000
+0.04.632.529 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000025B30250000, v = 0000025B31450000
+0.04.642.319 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.642.324 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.829.720 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.829.728 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.858.784 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.875.386 I srv  llama_server: model loaded
+0.04.875.392 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.875.393 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.09.954.527 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.09.954.572 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.10.409.493 I slot print_timing: id  3 | task 0 | prompt eval time =     254.10 ms /   161 tokens (    1.58 ms per token,   633.60 tokens per second)
+0.10.409.497 I slot print_timing: id  3 | task 0 |        eval time =     200.68 ms /    21 tokens (   10.03 ms per token,    99.66 tokens per second)
+0.10.409.498 I slot print_timing: id  3 | task 0 |       total time =     454.78 ms /   182 tokens
+0.10.409.499 I slot print_timing: id  3 | task 0 |    graphs reused =          8
+0.10.409.503 I slot print_timing: id  3 | task 0 | draft acceptance = 0.50000 (   12 accepted /    24 generated), mean len =  2.50
+0.10.409.557 I slot      release: id  3 | task 0 | stop processing: n_tokens = 181, truncated = 0
+0.17.248.880 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.737 (> 0.100 thold), f_keep = 0.867
+0.17.249.017 I slot launch_slot_: id  3 | task 12 | processing task, is_child = 0
+0.17.755.513 I slot print_timing: id  3 | task 12 | prompt eval time =     253.94 ms /    57 tokens (    4.46 ms per token,   224.46 tokens per second)
+0.17.755.521 I slot print_timing: id  3 | task 12 |        eval time =     252.44 ms /    28 tokens (    9.35 ms per token,   106.96 tokens per second)
+0.17.755.522 I slot print_timing: id  3 | task 12 |       total time =     506.38 ms /    85 tokens
+0.17.755.524 I slot print_timing: id  3 | task 12 |    graphs reused =         17
+0.17.755.530 I slot print_timing: id  3 | task 12 | draft acceptance = 0.56667 (   17 accepted /    30 generated), mean len =  2.70
+0.17.755.574 I slot      release: id  3 | task 12 | stop processing: n_tokens = 240, truncated = 0
+0.00.018.398 I srv  llama_server: initializing ...
+0.00.018.405 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.018.630 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.035.533 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.011.143 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.066.188 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.394.044 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.394.237 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.413.476 W load: '</s>' is a normal token here, removing it from EOG list
+0.03.966.951 I cmn          init: llama threadpool init, n_threads = 8
+0.04.048.001 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.393.508 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.393.650 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.393.737 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.415.067 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.587.508 W llama_kv_cache: layer   3: sharing with layer 47. k = 0000029FD4650000, v = 0000029FD6650000
+0.04.587.527 W llama_kv_cache: layer   0: sharing with layer 46. k = 000002A030250000, v = 000002A031450000
+0.04.587.527 W llama_kv_cache: layer   1: sharing with layer 46. k = 000002A030250000, v = 000002A031450000
+0.04.587.528 W llama_kv_cache: layer   2: sharing with layer 46. k = 000002A030250000, v = 000002A031450000
+0.04.597.920 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.597.924 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.782.587 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.782.597 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.811.594 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.828.176 I srv  llama_server: model loaded
+0.04.828.182 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.828.182 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.16.300.652 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.16.300.717 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.16.573.241 I slot print_timing: id  3 | task 0 | prompt eval time =     195.06 ms /   144 tokens (    1.35 ms per token,   738.22 tokens per second)
+0.16.573.246 I slot print_timing: id  3 | task 0 |        eval time =      77.29 ms /    10 tokens (    8.59 ms per token,   116.44 tokens per second)
+0.16.573.247 I slot print_timing: id  3 | task 0 |       total time =     272.36 ms /   154 tokens
+0.16.573.248 I slot print_timing: id  3 | task 0 |    graphs reused =          3
+0.16.573.251 I slot print_timing: id  3 | task 0 | draft acceptance = 0.66667 (    6 accepted /     9 generated), mean len =  3.00
+0.16.573.300 I slot      release: id  3 | task 0 | stop processing: n_tokens = 153, truncated = 0
+0.26.384.716 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.824 (> 0.100 thold), f_keep = 0.915
+0.26.384.916 I slot launch_slot_: id  3 | task 7 | processing task, is_child = 0
+0.27.142.606 I slot print_timing: id  3 | task 7 | prompt eval time =     142.78 ms /    31 tokens (    4.61 ms per token,   217.12 tokens per second)
+0.27.142.612 I slot print_timing: id  3 | task 7 |        eval time =     614.76 ms /    56 tokens (   11.18 ms per token,    89.47 tokens per second)
+0.27.142.614 I slot print_timing: id  3 | task 7 |       total time =     757.54 ms /    87 tokens
+0.27.142.615 I slot print_timing: id  3 | task 7 |    graphs reused =         27
+0.27.142.619 I slot print_timing: id  3 | task 7 | draft acceptance = 0.41333 (   31 accepted /    75 generated), mean len =  2.24
+0.27.142.661 I slot      release: id  3 | task 7 | stop processing: n_tokens = 226, truncated = 0
+0.52.399.955 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.686 (> 0.100 thold), f_keep = 0.735
+0.52.400.063 I slot launch_slot_: id  3 | task 36 | processing task, is_child = 0
+0.53.051.584 I slot print_timing: id  3 | task 36 | prompt eval time =     173.25 ms /    77 tokens (    2.25 ms per token,   444.44 tokens per second)
+0.53.051.588 I slot print_timing: id  3 | task 36 |        eval time =     478.19 ms /    42 tokens (   11.66 ms per token,    85.74 tokens per second)
+0.53.051.589 I slot print_timing: id  3 | task 36 |       total time =     651.44 ms /   119 tokens
+0.53.051.590 I slot print_timing: id  3 | task 36 |    graphs reused =         44
+0.53.051.593 I slot print_timing: id  3 | task 36 | draft acceptance = 0.40351 (   23 accepted /    57 generated), mean len =  2.21
+0.53.051.628 I slot      release: id  3 | task 36 | stop processing: n_tokens = 284, truncated = 0
+0.00.018.757 I srv  llama_server: initializing ...
+0.00.018.764 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.019.017 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.029.512 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.118.901 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.173.490 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.512.640 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.512.860 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.535.684 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.067.517 I cmn          init: llama threadpool init, n_threads = 8
+0.04.149.865 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.484.559 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.484.702 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.484.790 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.507.061 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.678.708 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000272D4650000, v = 00000272D6650000
+0.04.678.731 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000027330250000, v = 0000027331450000
+0.04.678.732 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000027330250000, v = 0000027331450000
+0.04.678.732 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000027330250000, v = 0000027331450000
+0.04.688.949 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.688.953 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.875.973 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.875.981 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.904.494 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.921.806 I srv  llama_server: model loaded
+0.04.921.812 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.921.812 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.06.129.626 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.06.129.666 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.07.867.022 I slot print_timing: id  3 | task 0 | prompt eval time =      74.61 ms /    17 tokens (    4.39 ms per token,   227.84 tokens per second)
+0.07.867.029 I slot print_timing: id  3 | task 0 |        eval time =    1662.61 ms /   256 tokens (    6.52 ms per token,   153.37 tokens per second)
+0.07.867.030 I slot print_timing: id  3 | task 0 |       total time =    1737.23 ms /   273 tokens
+0.07.867.031 I slot print_timing: id  3 | task 0 |    graphs reused =         64
+0.07.867.036 I slot print_timing: id  3 | task 0 | draft acceptance = 0.95939 (  189 accepted /   197 generated), mean len =  3.86
+0.07.867.083 I slot      release: id  3 | task 0 | stop processing: n_tokens = 272, truncated = 0
+0.07.878.323 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.07.902.122 I slot launch_slot_: id  3 | task 69 | processing task, is_child = 0
+0.09.616.558 I slot print_timing: id  3 | task 69 | prompt eval time =      57.47 ms /    17 tokens (    3.38 ms per token,   295.83 tokens per second)
+0.09.616.565 I slot print_timing: id  3 | task 69 |        eval time =    1656.90 ms /   256 tokens (    6.50 ms per token,   153.90 tokens per second)
+0.09.616.566 I slot print_timing: id  3 | task 69 |       total time =    1714.37 ms /   273 tokens
+0.09.616.567 I slot print_timing: id  3 | task 69 |    graphs reused =        128
+0.09.616.572 I slot print_timing: id  3 | task 69 | draft acceptance = 0.94949 (  188 accepted /   198 generated), mean len =  3.85
+0.09.616.605 I slot      release: id  3 | task 69 | stop processing: n_tokens = 272, truncated = 0
+0.09.617.697 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.09.640.439 I slot launch_slot_: id  3 | task 139 | processing task, is_child = 0
+0.11.622.551 I slot print_timing: id  3 | task 139 | prompt eval time =      53.63 ms /    17 tokens (    3.15 ms per token,   316.99 tokens per second)
+0.11.622.558 I slot print_timing: id  3 | task 139 |        eval time =    1928.37 ms /   256 tokens (    7.56 ms per token,   132.24 tokens per second)
+0.11.622.559 I slot print_timing: id  3 | task 139 |       total time =    1982.00 ms /   273 tokens
+0.11.622.561 I slot print_timing: id  3 | task 139 |    graphs reused =        203
+0.11.622.568 I slot print_timing: id  3 | task 139 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+0.11.622.604 I slot      release: id  3 | task 139 | stop processing: n_tokens = 272, truncated = 0
+0.11.623.686 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.11.645.051 I slot launch_slot_: id  3 | task 220 | processing task, is_child = 0
+0.13.457.908 I slot print_timing: id  3 | task 220 | prompt eval time =      50.78 ms /    17 tokens (    2.99 ms per token,   334.76 tokens per second)
+0.13.457.912 I slot print_timing: id  3 | task 220 |        eval time =    1761.99 ms /   256 tokens (    6.91 ms per token,   144.72 tokens per second)
+0.13.457.913 I slot print_timing: id  3 | task 220 |       total time =    1812.77 ms /   273 tokens
+0.13.457.914 I slot print_timing: id  3 | task 220 |    graphs reused =        271
+0.13.457.917 I slot print_timing: id  3 | task 220 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+0.13.457.943 I slot      release: id  3 | task 220 | stop processing: n_tokens = 272, truncated = 0
+0.13.458.952 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.13.480.762 I slot launch_slot_: id  3 | task 294 | processing task, is_child = 0
+0.15.607.368 I slot print_timing: id  3 | task 294 | prompt eval time =      50.13 ms /    17 tokens (    2.95 ms per token,   339.12 tokens per second)
+0.15.607.373 I slot print_timing: id  3 | task 294 |        eval time =    2076.41 ms /   256 tokens (    8.14 ms per token,   122.81 tokens per second)
+0.15.607.373 I slot print_timing: id  3 | task 294 |       total time =    2126.55 ms /   273 tokens
+0.15.607.374 I slot print_timing: id  3 | task 294 |    graphs reused =        352
+0.15.607.378 I slot print_timing: id  3 | task 294 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+0.15.607.405 I slot      release: id  3 | task 294 | stop processing: n_tokens = 272, truncated = 0
+1.01.106.753 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.01.135.991 I slot launch_slot_: id  3 | task 381 | processing task, is_child = 0
+1.03.376.056 I slot print_timing: id  3 | task 381 | prompt eval time =      63.70 ms /    17 tokens (    3.75 ms per token,   266.86 tokens per second)
+1.03.376.062 I slot print_timing: id  3 | task 381 |        eval time =    2176.23 ms /   256 tokens (    8.53 ms per token,   117.17 tokens per second)
+1.03.376.062 I slot print_timing: id  3 | task 381 |       total time =    2239.94 ms /   273 tokens
+1.03.376.063 I slot print_timing: id  3 | task 381 |    graphs reused =        415
+1.03.376.067 I slot print_timing: id  3 | task 381 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+1.03.376.101 I slot      release: id  3 | task 381 | stop processing: n_tokens = 272, truncated = 0
+1.03.377.238 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.03.410.746 I slot launch_slot_: id  3 | task 449 | processing task, is_child = 0
+1.05.749.543 I slot print_timing: id  3 | task 449 | prompt eval time =      59.88 ms /    17 tokens (    3.52 ms per token,   283.89 tokens per second)
+1.05.749.548 I slot print_timing: id  3 | task 449 |        eval time =    2278.84 ms /   256 tokens (    8.94 ms per token,   111.90 tokens per second)
+1.05.749.549 I slot print_timing: id  3 | task 449 |       total time =    2338.73 ms /   273 tokens
+1.05.749.550 I slot print_timing: id  3 | task 449 |    graphs reused =        495
+1.05.749.553 I slot print_timing: id  3 | task 449 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+1.05.749.580 I slot      release: id  3 | task 449 | stop processing: n_tokens = 272, truncated = 0
+1.05.763.400 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.05.790.856 I slot launch_slot_: id  3 | task 535 | processing task, is_child = 0
+1.07.964.753 I slot print_timing: id  3 | task 535 | prompt eval time =      51.22 ms /    17 tokens (    3.01 ms per token,   331.93 tokens per second)
+1.07.964.758 I slot print_timing: id  3 | task 535 |        eval time =    2122.55 ms /   256 tokens (    8.32 ms per token,   120.14 tokens per second)
+1.07.964.758 I slot print_timing: id  3 | task 535 |       total time =    2173.77 ms /   273 tokens
+1.07.964.759 I slot print_timing: id  3 | task 535 |    graphs reused =        570
+1.07.964.763 I slot print_timing: id  3 | task 535 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+1.07.964.791 I slot      release: id  3 | task 535 | stop processing: n_tokens = 272, truncated = 0
+1.07.978.860 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.07.979.017 I slot launch_slot_: id  3 | task 616 | processing task, is_child = 0
+1.09.972.975 I slot print_timing: id  3 | task 616 | prompt eval time =      59.19 ms /    17 tokens (    3.48 ms per token,   287.23 tokens per second)
+1.09.972.982 I slot print_timing: id  3 | task 616 |        eval time =    1934.68 ms /   256 tokens (    7.59 ms per token,   131.80 tokens per second)
+1.09.972.983 I slot print_timing: id  3 | task 616 |       total time =    1993.87 ms /   273 tokens
+1.09.972.984 I slot print_timing: id  3 | task 616 |    graphs reused =        638
+1.09.972.988 I slot print_timing: id  3 | task 616 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+1.09.973.024 I slot      release: id  3 | task 616 | stop processing: n_tokens = 272, truncated = 0
+1.09.974.268 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.09.974.536 I slot launch_slot_: id  3 | task 690 | processing task, is_child = 0
+1.12.310.064 I slot print_timing: id  3 | task 690 | prompt eval time =      60.88 ms /    17 tokens (    3.58 ms per token,   279.26 tokens per second)
+1.12.310.072 I slot print_timing: id  3 | task 690 |        eval time =    2274.52 ms /   256 tokens (    8.92 ms per token,   112.11 tokens per second)
+1.12.310.073 I slot print_timing: id  3 | task 690 |       total time =    2335.40 ms /   273 tokens
+1.12.310.074 I slot print_timing: id  3 | task 690 |    graphs reused =        719
+1.12.310.081 I slot print_timing: id  3 | task 690 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+1.12.310.120 I slot      release: id  3 | task 690 | stop processing: n_tokens = 272, truncated = 0
+1.36.699.907 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.36.700.059 I slot launch_slot_: id  3 | task 777 | processing task, is_child = 0
+1.38.426.989 I slot print_timing: id  3 | task 777 | prompt eval time =      64.54 ms /    17 tokens (    3.80 ms per token,   263.42 tokens per second)
+1.38.426.994 I slot print_timing: id  3 | task 777 |        eval time =    1662.31 ms /   256 tokens (    6.52 ms per token,   153.40 tokens per second)
+1.38.426.995 I slot print_timing: id  3 | task 777 |       total time =    1726.84 ms /   273 tokens
+1.38.426.996 I slot print_timing: id  3 | task 777 |    graphs reused =        782
+1.38.427.000 I slot print_timing: id  3 | task 777 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+1.38.427.034 I slot      release: id  3 | task 777 | stop processing: n_tokens = 272, truncated = 0
+1.38.445.961 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.38.446.181 I slot launch_slot_: id  3 | task 845 | processing task, is_child = 0
+1.40.622.823 I slot print_timing: id  3 | task 845 | prompt eval time =      58.52 ms /    17 tokens (    3.44 ms per token,   290.50 tokens per second)
+1.40.622.829 I slot print_timing: id  3 | task 845 |        eval time =    2118.04 ms /   256 tokens (    8.31 ms per token,   120.39 tokens per second)
+1.40.622.830 I slot print_timing: id  3 | task 845 |       total time =    2176.56 ms /   273 tokens
+1.40.622.830 I slot print_timing: id  3 | task 845 |    graphs reused =        862
+1.40.622.835 I slot print_timing: id  3 | task 845 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+1.40.622.867 I slot      release: id  3 | task 845 | stop processing: n_tokens = 272, truncated = 0
+1.40.623.969 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.40.624.133 I slot launch_slot_: id  3 | task 931 | processing task, is_child = 0
+1.42.668.875 I slot print_timing: id  3 | task 931 | prompt eval time =      51.50 ms /    17 tokens (    3.03 ms per token,   330.07 tokens per second)
+1.42.668.880 I slot print_timing: id  3 | task 931 |        eval time =    1993.15 ms /   256 tokens (    7.82 ms per token,   127.94 tokens per second)
+1.42.668.881 I slot print_timing: id  3 | task 931 |       total time =    2044.65 ms /   273 tokens
+1.42.668.882 I slot print_timing: id  3 | task 931 |    graphs reused =        937
+1.42.668.886 I slot print_timing: id  3 | task 931 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+1.42.668.915 I slot      release: id  3 | task 931 | stop processing: n_tokens = 272, truncated = 0
+1.42.670.010 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.42.670.173 I slot launch_slot_: id  3 | task 1012 | processing task, is_child = 0
+1.44.543.949 I slot print_timing: id  3 | task 1012 | prompt eval time =      51.50 ms /    17 tokens (    3.03 ms per token,   330.09 tokens per second)
+1.44.543.954 I slot print_timing: id  3 | task 1012 |        eval time =    1822.18 ms /   256 tokens (    7.15 ms per token,   139.94 tokens per second)
+1.44.543.955 I slot print_timing: id  3 | task 1012 |       total time =    1873.69 ms /   273 tokens
+1.44.543.955 I slot print_timing: id  3 | task 1012 |    graphs reused =       1005
+1.44.543.959 I slot print_timing: id  3 | task 1012 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+1.44.543.987 I slot      release: id  3 | task 1012 | stop processing: n_tokens = 272, truncated = 0
+1.44.545.020 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.44.545.178 I slot launch_slot_: id  3 | task 1086 | processing task, is_child = 0
+1.46.737.917 I slot print_timing: id  3 | task 1086 | prompt eval time =      54.84 ms /    17 tokens (    3.23 ms per token,   309.98 tokens per second)
+1.46.737.923 I slot print_timing: id  3 | task 1086 |        eval time =    2137.83 ms /   256 tokens (    8.38 ms per token,   119.28 tokens per second)
+1.46.737.924 I slot print_timing: id  3 | task 1086 |       total time =    2192.67 ms /   273 tokens
+1.46.737.925 I slot print_timing: id  3 | task 1086 |    graphs reused =       1086
+1.46.737.930 I slot print_timing: id  3 | task 1086 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+1.46.737.967 I slot      release: id  3 | task 1086 | stop processing: n_tokens = 272, truncated = 0
+2.15.854.839 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.15.854.985 I slot launch_slot_: id  3 | task 1173 | processing task, is_child = 0
+2.17.598.530 I slot print_timing: id  3 | task 1173 | prompt eval time =      59.41 ms /    17 tokens (    3.49 ms per token,   286.17 tokens per second)
+2.17.598.536 I slot print_timing: id  3 | task 1173 |        eval time =    1684.05 ms /   256 tokens (    6.60 ms per token,   151.42 tokens per second)
+2.17.598.537 I slot print_timing: id  3 | task 1173 |       total time =    1743.46 ms /   273 tokens
+2.17.598.537 I slot print_timing: id  3 | task 1173 |    graphs reused =       1149
+2.17.598.541 I slot print_timing: id  3 | task 1173 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+2.17.598.571 I slot      release: id  3 | task 1173 | stop processing: n_tokens = 272, truncated = 0
+2.17.599.676 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.17.599.888 I slot launch_slot_: id  3 | task 1241 | processing task, is_child = 0
+2.19.800.601 I slot print_timing: id  3 | task 1241 | prompt eval time =      54.51 ms /    17 tokens (    3.21 ms per token,   311.90 tokens per second)
+2.19.800.606 I slot print_timing: id  3 | task 1241 |        eval time =    2146.13 ms /   256 tokens (    8.42 ms per token,   118.82 tokens per second)
+2.19.800.607 I slot print_timing: id  3 | task 1241 |       total time =    2200.63 ms /   273 tokens
+2.19.800.608 I slot print_timing: id  3 | task 1241 |    graphs reused =       1229
+2.19.800.612 I slot print_timing: id  3 | task 1241 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+2.19.800.643 I slot      release: id  3 | task 1241 | stop processing: n_tokens = 272, truncated = 0
+2.19.813.314 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.19.813.493 I slot launch_slot_: id  3 | task 1327 | processing task, is_child = 0
+2.21.904.040 I slot print_timing: id  3 | task 1327 | prompt eval time =      57.56 ms /    17 tokens (    3.39 ms per token,   295.32 tokens per second)
+2.21.904.045 I slot print_timing: id  3 | task 1327 |        eval time =    2032.89 ms /   256 tokens (    7.97 ms per token,   125.44 tokens per second)
+2.21.904.046 I slot print_timing: id  3 | task 1327 |       total time =    2090.46 ms /   273 tokens
+2.21.904.046 I slot print_timing: id  3 | task 1327 |    graphs reused =       1304
+2.21.904.051 I slot print_timing: id  3 | task 1327 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+2.21.904.079 I slot      release: id  3 | task 1327 | stop processing: n_tokens = 272, truncated = 0
+2.21.914.369 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.21.914.544 I slot launch_slot_: id  3 | task 1408 | processing task, is_child = 0
+2.23.793.680 I slot print_timing: id  3 | task 1408 | prompt eval time =      54.52 ms /    17 tokens (    3.21 ms per token,   311.81 tokens per second)
+2.23.793.685 I slot print_timing: id  3 | task 1408 |        eval time =    1824.52 ms /   256 tokens (    7.15 ms per token,   139.76 tokens per second)
+2.23.793.686 I slot print_timing: id  3 | task 1408 |       total time =    1879.04 ms /   273 tokens
+2.23.793.686 I slot print_timing: id  3 | task 1408 |    graphs reused =       1372
+2.23.793.690 I slot print_timing: id  3 | task 1408 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+2.23.793.720 I slot      release: id  3 | task 1408 | stop processing: n_tokens = 272, truncated = 0
+2.23.814.344 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.23.814.562 I slot launch_slot_: id  3 | task 1482 | processing task, is_child = 0
+2.26.045.035 I slot print_timing: id  3 | task 1482 | prompt eval time =      55.23 ms /    17 tokens (    3.25 ms per token,   307.83 tokens per second)
+2.26.045.040 I slot print_timing: id  3 | task 1482 |        eval time =    2175.16 ms /   256 tokens (    8.53 ms per token,   117.23 tokens per second)
+2.26.045.041 I slot print_timing: id  3 | task 1482 |       total time =    2230.39 ms /   273 tokens
+2.26.045.042 I slot print_timing: id  3 | task 1482 |    graphs reused =       1453
+2.26.045.045 I slot print_timing: id  3 | task 1482 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+2.26.045.074 I slot      release: id  3 | task 1482 | stop processing: n_tokens = 272, truncated = 0
+2.43.337.621 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.43.337.775 I slot launch_slot_: id  3 | task 1569 | processing task, is_child = 0
+2.45.094.295 I slot print_timing: id  3 | task 1569 | prompt eval time =      63.30 ms /    17 tokens (    3.72 ms per token,   268.58 tokens per second)
+2.45.094.303 I slot print_timing: id  3 | task 1569 |        eval time =    1693.12 ms /   256 tokens (    6.64 ms per token,   150.61 tokens per second)
+2.45.094.305 I slot print_timing: id  3 | task 1569 |       total time =    1756.42 ms /   273 tokens
+2.45.094.306 I slot print_timing: id  3 | task 1569 |    graphs reused =       1516
+2.45.094.312 I slot print_timing: id  3 | task 1569 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+2.45.094.352 I slot      release: id  3 | task 1569 | stop processing: n_tokens = 272, truncated = 0
+2.45.095.482 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.45.095.640 I slot launch_slot_: id  3 | task 1637 | processing task, is_child = 0
+2.47.317.996 I slot print_timing: id  3 | task 1637 | prompt eval time =      55.40 ms /    17 tokens (    3.26 ms per token,   306.85 tokens per second)
+2.47.318.001 I slot print_timing: id  3 | task 1637 |        eval time =    2166.88 ms /   256 tokens (    8.50 ms per token,   117.68 tokens per second)
+2.47.318.001 I slot print_timing: id  3 | task 1637 |       total time =    2222.28 ms /   273 tokens
+2.47.318.002 I slot print_timing: id  3 | task 1637 |    graphs reused =       1596
+2.47.318.006 I slot print_timing: id  3 | task 1637 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+2.47.318.038 I slot      release: id  3 | task 1637 | stop processing: n_tokens = 272, truncated = 0
+2.47.331.061 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.47.331.264 I slot launch_slot_: id  3 | task 1723 | processing task, is_child = 0
+2.49.431.927 I slot print_timing: id  3 | task 1723 | prompt eval time =      52.97 ms /    17 tokens (    3.12 ms per token,   320.95 tokens per second)
+2.49.431.937 I slot print_timing: id  3 | task 1723 |        eval time =    2047.59 ms /   256 tokens (    8.03 ms per token,   124.54 tokens per second)
+2.49.431.938 I slot print_timing: id  3 | task 1723 |       total time =    2100.55 ms /   273 tokens
+2.49.431.939 I slot print_timing: id  3 | task 1723 |    graphs reused =       1671
+2.49.431.943 I slot print_timing: id  3 | task 1723 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+2.49.431.980 I slot      release: id  3 | task 1723 | stop processing: n_tokens = 272, truncated = 0
+2.49.449.098 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.49.449.266 I slot launch_slot_: id  3 | task 1804 | processing task, is_child = 0
+2.51.392.155 I slot print_timing: id  3 | task 1804 | prompt eval time =      57.10 ms /    17 tokens (    3.36 ms per token,   297.72 tokens per second)
+2.51.392.161 I slot print_timing: id  3 | task 1804 |        eval time =    1885.69 ms /   256 tokens (    7.39 ms per token,   135.23 tokens per second)
+2.51.392.162 I slot print_timing: id  3 | task 1804 |       total time =    1942.79 ms /   273 tokens
+2.51.392.163 I slot print_timing: id  3 | task 1804 |    graphs reused =       1739
+2.51.392.167 I slot print_timing: id  3 | task 1804 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+2.51.392.201 I slot      release: id  3 | task 1804 | stop processing: n_tokens = 272, truncated = 0
+2.51.414.446 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.51.414.659 I slot launch_slot_: id  3 | task 1878 | processing task, is_child = 0
+2.53.739.593 I slot print_timing: id  3 | task 1878 | prompt eval time =      53.89 ms /    17 tokens (    3.17 ms per token,   315.47 tokens per second)
+2.53.739.598 I slot print_timing: id  3 | task 1878 |        eval time =    2270.97 ms /   256 tokens (    8.91 ms per token,   112.29 tokens per second)
+2.53.739.599 I slot print_timing: id  3 | task 1878 |       total time =    2324.86 ms /   273 tokens
+2.53.739.599 I slot print_timing: id  3 | task 1878 |    graphs reused =       1820
+2.53.739.603 I slot print_timing: id  3 | task 1878 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+2.53.739.631 I slot      release: id  3 | task 1878 | stop processing: n_tokens = 272, truncated = 0
+3.06.555.160 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.06.555.318 I slot launch_slot_: id  3 | task 1965 | processing task, is_child = 0
+3.08.473.042 I slot print_timing: id  3 | task 1965 | prompt eval time =      75.52 ms /    17 tokens (    4.44 ms per token,   225.12 tokens per second)
+3.08.473.048 I slot print_timing: id  3 | task 1965 |        eval time =    1842.12 ms /   256 tokens (    7.22 ms per token,   138.43 tokens per second)
+3.08.473.049 I slot print_timing: id  3 | task 1965 |       total time =    1917.63 ms /   273 tokens
+3.08.473.050 I slot print_timing: id  3 | task 1965 |    graphs reused =       1883
+3.08.473.054 I slot print_timing: id  3 | task 1965 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+3.08.473.090 I slot      release: id  3 | task 1965 | stop processing: n_tokens = 272, truncated = 0
+3.08.474.302 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.08.474.505 I slot launch_slot_: id  3 | task 2033 | processing task, is_child = 0
+3.10.887.622 I slot print_timing: id  3 | task 2033 | prompt eval time =      76.48 ms /    17 tokens (    4.50 ms per token,   222.29 tokens per second)
+3.10.887.627 I slot print_timing: id  3 | task 2033 |        eval time =    2336.56 ms /   256 tokens (    9.16 ms per token,   109.13 tokens per second)
+3.10.887.628 I slot print_timing: id  3 | task 2033 |       total time =    2413.04 ms /   273 tokens
+3.10.887.629 I slot print_timing: id  3 | task 2033 |    graphs reused =       1963
+3.10.887.634 I slot print_timing: id  3 | task 2033 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+3.10.887.668 I slot      release: id  3 | task 2033 | stop processing: n_tokens = 272, truncated = 0
+3.10.888.889 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.10.889.119 I slot launch_slot_: id  3 | task 2119 | processing task, is_child = 0
+3.13.110.418 I slot print_timing: id  3 | task 2119 | prompt eval time =      57.36 ms /    17 tokens (    3.37 ms per token,   296.38 tokens per second)
+3.13.110.425 I slot print_timing: id  3 | task 2119 |        eval time =    2163.82 ms /   256 tokens (    8.49 ms per token,   117.85 tokens per second)
+3.13.110.426 I slot print_timing: id  3 | task 2119 |       total time =    2221.18 ms /   273 tokens
+3.13.110.427 I slot print_timing: id  3 | task 2119 |    graphs reused =       2038
+3.13.110.432 I slot print_timing: id  3 | task 2119 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+3.13.110.468 I slot      release: id  3 | task 2119 | stop processing: n_tokens = 272, truncated = 0
+3.13.111.772 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.13.111.983 I slot launch_slot_: id  3 | task 2200 | processing task, is_child = 0
+3.15.111.646 I slot print_timing: id  3 | task 2200 | prompt eval time =      59.81 ms /    17 tokens (    3.52 ms per token,   284.24 tokens per second)
+3.15.111.654 I slot print_timing: id  3 | task 2200 |        eval time =    1939.73 ms /   256 tokens (    7.61 ms per token,   131.46 tokens per second)
+3.15.111.655 I slot print_timing: id  3 | task 2200 |       total time =    1999.53 ms /   273 tokens
+3.15.111.656 I slot print_timing: id  3 | task 2200 |    graphs reused =       2106
+3.15.111.660 I slot print_timing: id  3 | task 2200 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+3.15.111.700 I slot      release: id  3 | task 2200 | stop processing: n_tokens = 272, truncated = 0
+3.15.113.006 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.15.113.226 I slot launch_slot_: id  3 | task 2274 | processing task, is_child = 0
+3.17.432.382 I slot print_timing: id  3 | task 2274 | prompt eval time =      61.69 ms /    17 tokens (    3.63 ms per token,   275.57 tokens per second)
+3.17.432.392 I slot print_timing: id  3 | task 2274 |        eval time =    2257.36 ms /   256 tokens (    8.85 ms per token,   112.96 tokens per second)
+3.17.432.393 I slot print_timing: id  3 | task 2274 |       total time =    2319.05 ms /   273 tokens
+3.17.432.394 I slot print_timing: id  3 | task 2274 |    graphs reused =       2187
+3.17.432.401 I slot print_timing: id  3 | task 2274 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+3.17.432.441 I slot      release: id  3 | task 2274 | stop processing: n_tokens = 272, truncated = 0
+0.00.018.853 I srv  llama_server: initializing ...
+0.00.018.859 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.019.116 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.035.811 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.140.711 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.196.033 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.533.019 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.533.252 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.559.003 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.112.816 I cmn          init: llama threadpool init, n_threads = 8
+0.04.195.759 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.533.970 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.534.104 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.534.183 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.555.385 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.729.465 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000215D4650000, v = 00000215D6650000
+0.04.729.495 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000021630250000, v = 0000021631450000
+0.04.729.496 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000021630250000, v = 0000021631450000
+0.04.729.497 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000021630250000, v = 0000021631450000
+0.04.739.837 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.739.842 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.923.196 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.923.207 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.951.502 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.967.052 I srv  llama_server: model loaded
+0.04.967.057 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.967.058 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.15.388.556 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.15.388.600 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.15.920.260 I slot print_timing: id  3 | task 0 | prompt eval time =     235.99 ms /   161 tokens (    1.47 ms per token,   682.23 tokens per second)
+0.15.920.270 I slot print_timing: id  3 | task 0 |        eval time =     295.51 ms /    14 tokens (   22.73 ms per token,    43.99 tokens per second)
+0.15.920.271 I slot print_timing: id  3 | task 0 |       total time =     531.50 ms /   175 tokens
+0.15.920.273 I slot print_timing: id  3 | task 0 |    graphs reused =          6
+0.15.920.281 I slot print_timing: id  3 | task 0 | draft acceptance = 0.38889 (    7 accepted /    18 generated), mean len =  2.17
+0.15.920.350 I slot      release: id  3 | task 0 | stop processing: n_tokens = 174, truncated = 0
+0.19.946.236 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.762 (> 0.100 thold), f_keep = 0.902
+0.19.946.441 I slot launch_slot_: id  3 | task 10 | processing task, is_child = 0
+0.20.276.083 I slot print_timing: id  3 | task 10 | prompt eval time =     191.27 ms /    50 tokens (    3.83 ms per token,   261.41 tokens per second)
+0.20.276.089 I slot print_timing: id  3 | task 10 |        eval time =     138.22 ms /    12 tokens (   12.57 ms per token,    79.58 tokens per second)
+0.20.276.090 I slot print_timing: id  3 | task 10 |       total time =     329.49 ms /    62 tokens
+0.20.276.090 I slot print_timing: id  3 | task 10 |    graphs reused =          9
+0.20.276.095 I slot print_timing: id  3 | task 10 | draft acceptance = 0.58333 (    7 accepted /    12 generated), mean len =  2.75
+0.20.276.138 I slot      release: id  3 | task 10 | stop processing: n_tokens = 217, truncated = 0
+0.24.334.964 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.811 (> 0.100 thold), f_keep = 0.931
+0.24.335.196 I slot launch_slot_: id  3 | task 18 | processing task, is_child = 0
+0.24.762.453 I slot print_timing: id  3 | task 18 | prompt eval time =     201.96 ms /    48 tokens (    4.21 ms per token,   237.67 tokens per second)
+0.24.762.458 I slot print_timing: id  3 | task 18 |        eval time =     225.19 ms /    16 tokens (   15.01 ms per token,    66.61 tokens per second)
+0.24.762.459 I slot print_timing: id  3 | task 18 |       total time =     427.15 ms /    64 tokens
+0.24.762.461 I slot print_timing: id  3 | task 18 |    graphs reused =         13
+0.24.762.466 I slot print_timing: id  3 | task 18 | draft acceptance = 0.50000 (    9 accepted /    18 generated), mean len =  2.50
+0.24.762.512 I slot      release: id  3 | task 18 | stop processing: n_tokens = 264, truncated = 0
+0.00.019.204 I srv  llama_server: initializing ...
+0.00.019.211 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.019.469 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.034.012 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.110.347 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.164.326 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.503.376 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.503.634 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.525.886 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.061.275 I cmn          init: llama threadpool init, n_threads = 8
+0.04.145.625 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.491.683 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.491.819 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.491.899 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.513.111 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.685.065 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001F8D4650000, v = 000001F8D6650000
+0.04.685.088 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001F930250000, v = 000001F931450000
+0.04.685.088 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001F930250000, v = 000001F931450000
+0.04.685.089 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001F930250000, v = 000001F931450000
+0.04.694.842 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.694.847 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.878.906 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.878.915 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.908.892 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.924.419 I srv  llama_server: model loaded
+0.04.924.424 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.924.425 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.06.134.485 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.06.134.528 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.07.845.130 I slot print_timing: id  3 | task 0 | prompt eval time =      73.87 ms /    17 tokens (    4.35 ms per token,   230.14 tokens per second)
+0.07.845.136 I slot print_timing: id  3 | task 0 |        eval time =    1636.59 ms /   256 tokens (    6.42 ms per token,   155.81 tokens per second)
+0.07.845.137 I slot print_timing: id  3 | task 0 |       total time =    1710.46 ms /   273 tokens
+0.07.845.138 I slot print_timing: id  3 | task 0 |    graphs reused =         64
+0.07.845.143 I slot print_timing: id  3 | task 0 | draft acceptance = 0.95939 (  189 accepted /   197 generated), mean len =  3.86
+0.07.845.189 I slot      release: id  3 | task 0 | stop processing: n_tokens = 272, truncated = 0
+0.07.851.475 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.07.874.161 I slot launch_slot_: id  3 | task 69 | processing task, is_child = 0
+0.09.595.354 I slot print_timing: id  3 | task 69 | prompt eval time =      52.52 ms /    17 tokens (    3.09 ms per token,   323.67 tokens per second)
+0.09.595.361 I slot print_timing: id  3 | task 69 |        eval time =    1668.60 ms /   256 tokens (    6.54 ms per token,   152.82 tokens per second)
+0.09.595.363 I slot print_timing: id  3 | task 69 |       total time =    1721.12 ms /   273 tokens
+0.09.595.364 I slot print_timing: id  3 | task 69 |    graphs reused =        128
+0.09.595.370 I slot print_timing: id  3 | task 69 | draft acceptance = 0.94949 (  188 accepted /   198 generated), mean len =  3.85
+0.09.595.414 I slot      release: id  3 | task 69 | stop processing: n_tokens = 272, truncated = 0
+0.09.596.701 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.09.620.415 I slot launch_slot_: id  3 | task 139 | processing task, is_child = 0
+0.11.614.285 I slot print_timing: id  3 | task 139 | prompt eval time =      50.62 ms /    17 tokens (    2.98 ms per token,   335.82 tokens per second)
+0.11.614.290 I slot print_timing: id  3 | task 139 |        eval time =    1943.14 ms /   256 tokens (    7.62 ms per token,   131.23 tokens per second)
+0.11.614.291 I slot print_timing: id  3 | task 139 |       total time =    1993.77 ms /   273 tokens
+0.11.614.292 I slot print_timing: id  3 | task 139 |    graphs reused =        203
+0.11.614.297 I slot print_timing: id  3 | task 139 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+0.11.614.327 I slot      release: id  3 | task 139 | stop processing: n_tokens = 272, truncated = 0
+0.11.618.870 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.11.641.350 I slot launch_slot_: id  3 | task 220 | processing task, is_child = 0
+0.13.462.032 I slot print_timing: id  3 | task 220 | prompt eval time =      51.05 ms /    17 tokens (    3.00 ms per token,   333.04 tokens per second)
+0.13.462.040 I slot print_timing: id  3 | task 220 |        eval time =    1769.53 ms /   256 tokens (    6.94 ms per token,   144.11 tokens per second)
+0.13.462.041 I slot print_timing: id  3 | task 220 |       total time =    1820.57 ms /   273 tokens
+0.13.462.042 I slot print_timing: id  3 | task 220 |    graphs reused =        271
+0.13.462.048 I slot print_timing: id  3 | task 220 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+0.13.462.095 I slot      release: id  3 | task 220 | stop processing: n_tokens = 272, truncated = 0
+0.13.467.850 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+0.13.492.291 I slot launch_slot_: id  3 | task 294 | processing task, is_child = 0
+0.15.619.633 I slot print_timing: id  3 | task 294 | prompt eval time =      51.41 ms /    17 tokens (    3.02 ms per token,   330.68 tokens per second)
+0.15.619.637 I slot print_timing: id  3 | task 294 |        eval time =    2075.86 ms /   256 tokens (    8.14 ms per token,   122.84 tokens per second)
+0.15.619.638 I slot print_timing: id  3 | task 294 |       total time =    2127.27 ms /   273 tokens
+0.15.619.639 I slot print_timing: id  3 | task 294 |    graphs reused =        352
+0.15.619.643 I slot print_timing: id  3 | task 294 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+0.15.619.669 I slot      release: id  3 | task 294 | stop processing: n_tokens = 272, truncated = 0
+1.01.978.265 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.02.008.879 I slot launch_slot_: id  3 | task 381 | processing task, is_child = 0
+1.03.934.771 I slot print_timing: id  3 | task 381 | prompt eval time =     112.55 ms /    17 tokens (    6.62 ms per token,   151.05 tokens per second)
+1.03.934.777 I slot print_timing: id  3 | task 381 |        eval time =    1813.21 ms /   256 tokens (    7.11 ms per token,   140.63 tokens per second)
+1.03.934.778 I slot print_timing: id  3 | task 381 |       total time =    1925.76 ms /   273 tokens
+1.03.934.779 I slot print_timing: id  3 | task 381 |    graphs reused =        415
+1.03.934.784 I slot print_timing: id  3 | task 381 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+1.03.934.819 I slot      release: id  3 | task 381 | stop processing: n_tokens = 272, truncated = 0
+1.03.936.129 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.03.965.105 I slot launch_slot_: id  3 | task 449 | processing task, is_child = 0
+1.06.282.397 I slot print_timing: id  3 | task 449 | prompt eval time =      62.87 ms /    17 tokens (    3.70 ms per token,   270.42 tokens per second)
+1.06.282.403 I slot print_timing: id  3 | task 449 |        eval time =    2254.32 ms /   256 tokens (    8.84 ms per token,   113.12 tokens per second)
+1.06.282.403 I slot print_timing: id  3 | task 449 |       total time =    2317.19 ms /   273 tokens
+1.06.282.404 I slot print_timing: id  3 | task 449 |    graphs reused =        495
+1.06.282.409 I slot print_timing: id  3 | task 449 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+1.06.282.443 I slot      release: id  3 | task 449 | stop processing: n_tokens = 272, truncated = 0
+1.06.301.210 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.06.336.295 I slot launch_slot_: id  3 | task 535 | processing task, is_child = 0
+1.08.578.243 I slot print_timing: id  3 | task 535 | prompt eval time =      59.95 ms /    17 tokens (    3.53 ms per token,   283.56 tokens per second)
+1.08.578.250 I slot print_timing: id  3 | task 535 |        eval time =    2181.85 ms /   256 tokens (    8.56 ms per token,   116.87 tokens per second)
+1.08.578.250 I slot print_timing: id  3 | task 535 |       total time =    2241.81 ms /   273 tokens
+1.08.578.251 I slot print_timing: id  3 | task 535 |    graphs reused =        570
+1.08.578.254 I slot print_timing: id  3 | task 535 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+1.08.578.281 I slot      release: id  3 | task 535 | stop processing: n_tokens = 272, truncated = 0
+1.08.601.391 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.08.601.549 I slot launch_slot_: id  3 | task 616 | processing task, is_child = 0
+1.10.662.638 I slot print_timing: id  3 | task 616 | prompt eval time =      56.11 ms /    17 tokens (    3.30 ms per token,   302.97 tokens per second)
+1.10.662.645 I slot print_timing: id  3 | task 616 |        eval time =    2004.89 ms /   256 tokens (    7.86 ms per token,   127.19 tokens per second)
+1.10.662.646 I slot print_timing: id  3 | task 616 |       total time =    2061.00 ms /   273 tokens
+1.10.662.647 I slot print_timing: id  3 | task 616 |    graphs reused =        638
+1.10.662.652 I slot print_timing: id  3 | task 616 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+1.10.662.694 I slot      release: id  3 | task 616 | stop processing: n_tokens = 272, truncated = 0
+1.10.686.424 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.10.686.673 I slot launch_slot_: id  3 | task 690 | processing task, is_child = 0
+1.13.102.355 I slot print_timing: id  3 | task 690 | prompt eval time =      59.13 ms /    17 tokens (    3.48 ms per token,   287.48 tokens per second)
+1.13.102.363 I slot print_timing: id  3 | task 690 |        eval time =    2356.46 ms /   256 tokens (    9.24 ms per token,   108.21 tokens per second)
+1.13.102.364 I slot print_timing: id  3 | task 690 |       total time =    2415.59 ms /   273 tokens
+1.13.102.366 I slot print_timing: id  3 | task 690 |    graphs reused =        719
+1.13.102.373 I slot print_timing: id  3 | task 690 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+1.13.102.431 I slot      release: id  3 | task 690 | stop processing: n_tokens = 272, truncated = 0
+1.37.286.322 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.37.286.596 I slot launch_slot_: id  3 | task 777 | processing task, is_child = 0
+1.39.036.417 I slot print_timing: id  3 | task 777 | prompt eval time =      62.15 ms /    17 tokens (    3.66 ms per token,   273.55 tokens per second)
+1.39.036.424 I slot print_timing: id  3 | task 777 |        eval time =    1687.54 ms /   256 tokens (    6.62 ms per token,   151.11 tokens per second)
+1.39.036.425 I slot print_timing: id  3 | task 777 |       total time =    1749.68 ms /   273 tokens
+1.39.036.426 I slot print_timing: id  3 | task 777 |    graphs reused =        782
+1.39.036.430 I slot print_timing: id  3 | task 777 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+1.39.036.461 I slot      release: id  3 | task 777 | stop processing: n_tokens = 272, truncated = 0
+1.39.037.537 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.39.037.731 I slot launch_slot_: id  3 | task 845 | processing task, is_child = 0
+1.41.216.580 I slot print_timing: id  3 | task 845 | prompt eval time =      56.03 ms /    17 tokens (    3.30 ms per token,   303.41 tokens per second)
+1.41.216.588 I slot print_timing: id  3 | task 845 |        eval time =    2122.75 ms /   256 tokens (    8.32 ms per token,   120.13 tokens per second)
+1.41.216.589 I slot print_timing: id  3 | task 845 |       total time =    2178.78 ms /   273 tokens
+1.41.216.590 I slot print_timing: id  3 | task 845 |    graphs reused =        862
+1.41.216.597 I slot print_timing: id  3 | task 845 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+1.41.216.642 I slot      release: id  3 | task 845 | stop processing: n_tokens = 272, truncated = 0
+1.41.236.607 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.41.236.770 I slot launch_slot_: id  3 | task 931 | processing task, is_child = 0
+1.43.271.905 I slot print_timing: id  3 | task 931 | prompt eval time =      53.13 ms /    17 tokens (    3.13 ms per token,   319.98 tokens per second)
+1.43.271.910 I slot print_timing: id  3 | task 931 |        eval time =    1981.92 ms /   256 tokens (    7.77 ms per token,   128.66 tokens per second)
+1.43.271.911 I slot print_timing: id  3 | task 931 |       total time =    2035.05 ms /   273 tokens
+1.43.271.912 I slot print_timing: id  3 | task 931 |    graphs reused =        937
+1.43.271.916 I slot print_timing: id  3 | task 931 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+1.43.271.943 I slot      release: id  3 | task 931 | stop processing: n_tokens = 272, truncated = 0
+1.43.285.380 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.43.285.539 I slot launch_slot_: id  3 | task 1012 | processing task, is_child = 0
+1.45.146.066 I slot print_timing: id  3 | task 1012 | prompt eval time =      53.21 ms /    17 tokens (    3.13 ms per token,   319.46 tokens per second)
+1.45.146.075 I slot print_timing: id  3 | task 1012 |        eval time =    1807.20 ms /   256 tokens (    7.09 ms per token,   141.10 tokens per second)
+1.45.146.077 I slot print_timing: id  3 | task 1012 |       total time =    1860.41 ms /   273 tokens
+1.45.146.080 I slot print_timing: id  3 | task 1012 |    graphs reused =       1005
+1.45.146.087 I slot print_timing: id  3 | task 1012 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+1.45.146.126 I slot      release: id  3 | task 1012 | stop processing: n_tokens = 272, truncated = 0
+1.45.147.332 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+1.45.147.554 I slot launch_slot_: id  3 | task 1086 | processing task, is_child = 0
+1.47.403.800 I slot print_timing: id  3 | task 1086 | prompt eval time =      51.41 ms /    17 tokens (    3.02 ms per token,   330.67 tokens per second)
+1.47.403.806 I slot print_timing: id  3 | task 1086 |        eval time =    2204.73 ms /   256 tokens (    8.65 ms per token,   115.66 tokens per second)
+1.47.403.807 I slot print_timing: id  3 | task 1086 |       total time =    2256.14 ms /   273 tokens
+1.47.403.808 I slot print_timing: id  3 | task 1086 |    graphs reused =       1086
+1.47.403.812 I slot print_timing: id  3 | task 1086 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+1.47.403.848 I slot      release: id  3 | task 1086 | stop processing: n_tokens = 272, truncated = 0
+2.13.955.605 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.13.955.760 I slot launch_slot_: id  3 | task 1173 | processing task, is_child = 0
+2.15.701.145 I slot print_timing: id  3 | task 1173 | prompt eval time =      61.01 ms /    17 tokens (    3.59 ms per token,   278.64 tokens per second)
+2.15.701.150 I slot print_timing: id  3 | task 1173 |        eval time =    1684.29 ms /   256 tokens (    6.61 ms per token,   151.40 tokens per second)
+2.15.701.152 I slot print_timing: id  3 | task 1173 |       total time =    1745.30 ms /   273 tokens
+2.15.701.152 I slot print_timing: id  3 | task 1173 |    graphs reused =       1149
+2.15.701.157 I slot print_timing: id  3 | task 1173 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+2.15.701.189 I slot      release: id  3 | task 1173 | stop processing: n_tokens = 272, truncated = 0
+2.15.702.536 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.15.702.721 I slot launch_slot_: id  3 | task 1241 | processing task, is_child = 0
+2.17.896.801 I slot print_timing: id  3 | task 1241 | prompt eval time =      57.17 ms /    17 tokens (    3.36 ms per token,   297.36 tokens per second)
+2.17.896.806 I slot print_timing: id  3 | task 1241 |        eval time =    2136.84 ms /   256 tokens (    8.38 ms per token,   119.34 tokens per second)
+2.17.896.807 I slot print_timing: id  3 | task 1241 |       total time =    2194.01 ms /   273 tokens
+2.17.896.808 I slot print_timing: id  3 | task 1241 |    graphs reused =       1229
+2.17.896.812 I slot print_timing: id  3 | task 1241 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+2.17.896.844 I slot      release: id  3 | task 1241 | stop processing: n_tokens = 272, truncated = 0
+2.17.905.877 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.17.906.171 I slot launch_slot_: id  3 | task 1327 | processing task, is_child = 0
+2.19.985.530 I slot print_timing: id  3 | task 1327 | prompt eval time =      53.82 ms /    17 tokens (    3.17 ms per token,   315.87 tokens per second)
+2.19.985.535 I slot print_timing: id  3 | task 1327 |        eval time =    2025.40 ms /   256 tokens (    7.94 ms per token,   125.90 tokens per second)
+2.19.985.536 I slot print_timing: id  3 | task 1327 |       total time =    2079.22 ms /   273 tokens
+2.19.985.537 I slot print_timing: id  3 | task 1327 |    graphs reused =       1304
+2.19.985.541 I slot print_timing: id  3 | task 1327 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+2.19.985.571 I slot      release: id  3 | task 1327 | stop processing: n_tokens = 272, truncated = 0
+2.19.997.313 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.19.997.515 I slot launch_slot_: id  3 | task 1408 | processing task, is_child = 0
+2.21.899.077 I slot print_timing: id  3 | task 1408 | prompt eval time =      54.50 ms /    17 tokens (    3.21 ms per token,   311.91 tokens per second)
+2.21.899.084 I slot print_timing: id  3 | task 1408 |        eval time =    1846.94 ms /   256 tokens (    7.24 ms per token,   138.07 tokens per second)
+2.21.899.086 I slot print_timing: id  3 | task 1408 |       total time =    1901.45 ms /   273 tokens
+2.21.899.087 I slot print_timing: id  3 | task 1408 |    graphs reused =       1372
+2.21.899.093 I slot print_timing: id  3 | task 1408 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+2.21.899.137 I slot      release: id  3 | task 1408 | stop processing: n_tokens = 272, truncated = 0
+2.21.922.739 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.21.922.906 I slot launch_slot_: id  3 | task 1482 | processing task, is_child = 0
+2.24.145.341 I slot print_timing: id  3 | task 1482 | prompt eval time =      59.20 ms /    17 tokens (    3.48 ms per token,   287.17 tokens per second)
+2.24.145.348 I slot print_timing: id  3 | task 1482 |        eval time =    2163.17 ms /   256 tokens (    8.48 ms per token,   117.88 tokens per second)
+2.24.145.350 I slot print_timing: id  3 | task 1482 |       total time =    2222.36 ms /   273 tokens
+2.24.145.351 I slot print_timing: id  3 | task 1482 |    graphs reused =       1453
+2.24.145.359 I slot print_timing: id  3 | task 1482 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+2.24.145.413 I slot      release: id  3 | task 1482 | stop processing: n_tokens = 272, truncated = 0
+2.38.561.345 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.38.561.492 I slot launch_slot_: id  3 | task 1569 | processing task, is_child = 0
+2.40.334.232 I slot print_timing: id  3 | task 1569 | prompt eval time =      64.99 ms /    17 tokens (    3.82 ms per token,   261.57 tokens per second)
+2.40.334.240 I slot print_timing: id  3 | task 1569 |        eval time =    1707.65 ms /   256 tokens (    6.70 ms per token,   149.33 tokens per second)
+2.40.334.241 I slot print_timing: id  3 | task 1569 |       total time =    1772.64 ms /   273 tokens
+2.40.334.243 I slot print_timing: id  3 | task 1569 |    graphs reused =       1516
+2.40.334.248 I slot print_timing: id  3 | task 1569 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+2.40.334.301 I slot      release: id  3 | task 1569 | stop processing: n_tokens = 272, truncated = 0
+2.40.335.916 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.40.336.230 I slot launch_slot_: id  3 | task 1637 | processing task, is_child = 0
+2.42.570.946 I slot print_timing: id  3 | task 1637 | prompt eval time =      58.53 ms /    17 tokens (    3.44 ms per token,   290.44 tokens per second)
+2.42.570.954 I slot print_timing: id  3 | task 1637 |        eval time =    2176.10 ms /   256 tokens (    8.53 ms per token,   117.18 tokens per second)
+2.42.570.956 I slot print_timing: id  3 | task 1637 |       total time =    2234.63 ms /   273 tokens
+2.42.570.957 I slot print_timing: id  3 | task 1637 |    graphs reused =       1596
+2.42.570.965 I slot print_timing: id  3 | task 1637 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+2.42.571.013 I slot      release: id  3 | task 1637 | stop processing: n_tokens = 272, truncated = 0
+2.42.586.612 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.42.586.845 I slot launch_slot_: id  3 | task 1723 | processing task, is_child = 0
+2.44.703.388 I slot print_timing: id  3 | task 1723 | prompt eval time =      58.85 ms /    17 tokens (    3.46 ms per token,   288.89 tokens per second)
+2.44.703.395 I slot print_timing: id  3 | task 1723 |        eval time =    2057.58 ms /   256 tokens (    8.07 ms per token,   123.93 tokens per second)
+2.44.703.397 I slot print_timing: id  3 | task 1723 |       total time =    2116.43 ms /   273 tokens
+2.44.703.398 I slot print_timing: id  3 | task 1723 |    graphs reused =       1671
+2.44.703.405 I slot print_timing: id  3 | task 1723 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+2.44.703.449 I slot      release: id  3 | task 1723 | stop processing: n_tokens = 272, truncated = 0
+2.44.719.073 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.44.719.405 I slot launch_slot_: id  3 | task 1804 | processing task, is_child = 0
+2.46.639.249 I slot print_timing: id  3 | task 1804 | prompt eval time =      57.92 ms /    17 tokens (    3.41 ms per token,   293.48 tokens per second)
+2.46.639.257 I slot print_timing: id  3 | task 1804 |        eval time =    1861.74 ms /   256 tokens (    7.30 ms per token,   136.97 tokens per second)
+2.46.639.258 I slot print_timing: id  3 | task 1804 |       total time =    1919.67 ms /   273 tokens
+2.46.639.260 I slot print_timing: id  3 | task 1804 |    graphs reused =       1739
+2.46.639.269 I slot print_timing: id  3 | task 1804 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+2.46.639.315 I slot      release: id  3 | task 1804 | stop processing: n_tokens = 272, truncated = 0
+2.46.640.712 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.46.640.920 I slot launch_slot_: id  3 | task 1878 | processing task, is_child = 0
+2.48.907.034 I slot print_timing: id  3 | task 1878 | prompt eval time =      53.57 ms /    17 tokens (    3.15 ms per token,   317.36 tokens per second)
+2.48.907.041 I slot print_timing: id  3 | task 1878 |        eval time =    2212.45 ms /   256 tokens (    8.68 ms per token,   115.26 tokens per second)
+2.48.907.042 I slot print_timing: id  3 | task 1878 |       total time =    2266.02 ms /   273 tokens
+2.48.907.044 I slot print_timing: id  3 | task 1878 |    graphs reused =       1820
+2.48.907.054 I slot print_timing: id  3 | task 1878 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+2.48.907.109 I slot      release: id  3 | task 1878 | stop processing: n_tokens = 272, truncated = 0
+2.59.497.977 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+2.59.498.138 I slot launch_slot_: id  3 | task 1965 | processing task, is_child = 0
+3.01.627.757 I slot print_timing: id  3 | task 1965 | prompt eval time =     204.86 ms /    17 tokens (   12.05 ms per token,    82.98 tokens per second)
+3.01.627.766 I slot print_timing: id  3 | task 1965 |        eval time =    1924.63 ms /   256 tokens (    7.55 ms per token,   132.49 tokens per second)
+3.01.627.768 I slot print_timing: id  3 | task 1965 |       total time =    2129.49 ms /   273 tokens
+3.01.627.770 I slot print_timing: id  3 | task 1965 |    graphs reused =       1883
+3.01.627.776 I slot print_timing: id  3 | task 1965 | draft acceptance = 0.97436 (  190 accepted /   195 generated), mean len =  3.92
+3.01.627.816 I slot      release: id  3 | task 1965 | stop processing: n_tokens = 272, truncated = 0
+3.01.629.153 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.01.629.369 I slot launch_slot_: id  3 | task 2033 | processing task, is_child = 0
+3.04.028.748 I slot print_timing: id  3 | task 2033 | prompt eval time =      61.82 ms /    17 tokens (    3.64 ms per token,   274.98 tokens per second)
+3.04.028.754 I slot print_timing: id  3 | task 2033 |        eval time =    2337.45 ms /   256 tokens (    9.17 ms per token,   109.09 tokens per second)
+3.04.028.755 I slot print_timing: id  3 | task 2033 |       total time =    2399.28 ms /   273 tokens
+3.04.028.756 I slot print_timing: id  3 | task 2033 |    graphs reused =       1963
+3.04.028.763 I slot print_timing: id  3 | task 2033 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10
+3.04.028.800 I slot      release: id  3 | task 2033 | stop processing: n_tokens = 272, truncated = 0
+3.04.030.120 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.04.030.353 I slot launch_slot_: id  3 | task 2119 | processing task, is_child = 0
+3.06.335.874 I slot print_timing: id  3 | task 2119 | prompt eval time =      57.30 ms /    17 tokens (    3.37 ms per token,   296.66 tokens per second)
+3.06.335.879 I slot print_timing: id  3 | task 2119 |        eval time =    2248.10 ms /   256 tokens (    8.82 ms per token,   113.43 tokens per second)
+3.06.335.879 I slot print_timing: id  3 | task 2119 |       total time =    2305.41 ms /   273 tokens
+3.06.335.880 I slot print_timing: id  3 | task 2119 |    graphs reused =       2038
+3.06.335.884 I slot print_timing: id  3 | task 2119 | draft acceptance = 0.75966 (  177 accepted /   233 generated), mean len =  3.27
+3.06.335.910 I slot      release: id  3 | task 2119 | stop processing: n_tokens = 272, truncated = 0
+3.06.337.028 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.06.337.173 I slot launch_slot_: id  3 | task 2200 | processing task, is_child = 0
+3.08.400.965 I slot print_timing: id  3 | task 2200 | prompt eval time =      51.49 ms /    17 tokens (    3.03 ms per token,   330.14 tokens per second)
+3.08.400.971 I slot print_timing: id  3 | task 2200 |        eval time =    2012.21 ms /   256 tokens (    7.89 ms per token,   126.73 tokens per second)
+3.08.400.972 I slot print_timing: id  3 | task 2200 |       total time =    2063.70 ms /   273 tokens
+3.08.400.973 I slot print_timing: id  3 | task 2200 |    graphs reused =       2106
+3.08.400.978 I slot print_timing: id  3 | task 2200 | draft acceptance = 0.86792 (  184 accepted /   212 generated), mean len =  3.59
+3.08.401.015 I slot      release: id  3 | task 2200 | stop processing: n_tokens = 272, truncated = 0
+3.08.419.268 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.941 (> 0.100 thold), f_keep = 0.059
+3.08.419.530 I slot launch_slot_: id  3 | task 2274 | processing task, is_child = 0
+3.10.835.866 I slot print_timing: id  3 | task 2274 | prompt eval time =      59.14 ms /    17 tokens (    3.48 ms per token,   287.44 tokens per second)
+3.10.835.874 I slot print_timing: id  3 | task 2274 |        eval time =    2357.09 ms /   256 tokens (    9.24 ms per token,   108.18 tokens per second)
+3.10.835.876 I slot print_timing: id  3 | task 2274 |       total time =    2416.23 ms /   273 tokens
+3.10.835.877 I slot print_timing: id  3 | task 2274 |    graphs reused =       2187
+3.10.835.884 I slot print_timing: id  3 | task 2274 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06
+3.10.835.929 I slot      release: id  3 | task 2274 | stop processing: n_tokens = 272, truncated = 0
+0.00.032.655 I srv  llama_server: initializing ...
+0.00.032.662 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.032.915 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.049.153 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.094.625 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.149.582 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.499.724 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.499.951 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.521.244 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.238.196 I cmn          init: llama threadpool init, n_threads = 8
+0.04.321.376 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.658.195 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.658.372 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.658.484 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.685.964 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.865.538 W llama_kv_cache: layer   3: sharing with layer 47. k = 0000023DD4650000, v = 0000023DD6650000
+0.04.865.566 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000023E30250000, v = 0000023E31450000
+0.04.865.567 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000023E30250000, v = 0000023E31450000
+0.04.865.568 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000023E30250000, v = 0000023E31450000
+0.04.874.953 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.874.958 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.05.062.267 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.05.062.275 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.05.090.809 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.05.107.870 I srv  llama_server: model loaded
+0.05.107.877 I srv  llama_server: listening on http://127.0.0.1:8080
+0.05.107.877 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.19.442.227 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.19.442.272 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.19.747.582 I slot print_timing: id  3 | task 0 | prompt eval time =     198.66 ms /   147 tokens (    1.35 ms per token,   739.95 tokens per second)
+0.19.747.587 I slot print_timing: id  3 | task 0 |        eval time =     106.55 ms /    16 tokens (    7.10 ms per token,   140.78 tokens per second)
+0.19.747.588 I slot print_timing: id  3 | task 0 |       total time =     305.22 ms /   163 tokens
+0.19.747.589 I slot print_timing: id  3 | task 0 |    graphs reused =          4
+0.19.747.593 I slot print_timing: id  3 | task 0 | draft acceptance = 1.00000 (   12 accepted /    12 generated), mean len =  4.00
+0.19.747.630 I slot      release: id  3 | task 0 | stop processing: n_tokens = 163, truncated = 0
+0.30.098.407 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.786 (> 0.100 thold), f_keep = 0.877
+0.30.098.546 I slot launch_slot_: id  3 | task 8 | processing task, is_child = 0
+0.30.603.450 I slot print_timing: id  3 | task 8 | prompt eval time =     242.45 ms /    40 tokens (    6.06 ms per token,   164.98 tokens per second)
+0.30.603.456 I slot print_timing: id  3 | task 8 |        eval time =     262.33 ms /    20 tokens (   13.81 ms per token,    72.43 tokens per second)
+0.30.603.457 I slot print_timing: id  3 | task 8 |       total time =     504.78 ms /    60 tokens
+0.30.603.458 I slot print_timing: id  3 | task 8 |    graphs reused =         12
+0.30.603.464 I slot print_timing: id  3 | task 8 | draft acceptance = 0.45833 (   11 accepted /    24 generated), mean len =  2.38
+0.30.603.512 I slot      release: id  3 | task 8 | stop processing: n_tokens = 201, truncated = 0
+0.40.344.383 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.805 (> 0.100 thold), f_keep = 0.886
+0.40.344.507 I slot launch_slot_: id  3 | task 20 | processing task, is_child = 0
+0.40.988.353 I slot print_timing: id  3 | task 20 | prompt eval time =     247.84 ms /    44 tokens (    5.63 ms per token,   177.54 tokens per second)
+0.40.988.359 I slot print_timing: id  3 | task 20 |        eval time =     395.91 ms /    28 tokens (   14.66 ms per token,    68.20 tokens per second)
+0.40.988.360 I slot print_timing: id  3 | task 20 |       total time =     643.74 ms /    72 tokens
+0.40.988.361 I slot print_timing: id  3 | task 20 |    graphs reused =         22
+0.40.988.365 I slot print_timing: id  3 | task 20 | draft acceptance = 0.48485 (   16 accepted /    33 generated), mean len =  2.45
+0.40.988.411 I slot      release: id  3 | task 20 | stop processing: n_tokens = 248, truncated = 0
+0.52.751.356 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.810 (> 0.100 thold), f_keep = 0.875
+0.52.751.477 I slot launch_slot_: id  3 | task 35 | processing task, is_child = 0
+0.55.773.606 I slot print_timing: id  3 | task 35 | prompt eval time =     240.38 ms /    52 tokens (    4.62 ms per token,   216.33 tokens per second)
+0.55.773.614 I slot print_timing: id  3 | task 35 |        eval time =    2781.61 ms /   313 tokens (    8.92 ms per token,   112.17 tokens per second)
+0.55.773.616 I slot print_timing: id  3 | task 35 |       total time =    3021.99 ms /   365 tokens
+0.55.773.617 I slot print_timing: id  3 | task 35 |    graphs reused =        125
+0.55.773.625 I slot print_timing: id  3 | task 35 | draft acceptance = 0.65714 (  207 accepted /   315 generated), mean len =  2.97
+0.55.773.674 I slot      release: id  3 | task 35 | stop processing: n_tokens = 580, truncated = 0
+1.28.758.532 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.441 (> 0.100 thold), f_keep = 0.455
+1.28.861.300 I slot launch_slot_: id  3 | task 144 | processing task, is_child = 0
+1.30.453.803 I slot print_timing: id  3 | task 144 | prompt eval time =     436.42 ms /   336 tokens (    1.30 ms per token,   769.90 tokens per second)
+1.30.453.811 I slot print_timing: id  3 | task 144 |        eval time =    1155.96 ms /    51 tokens (   23.12 ms per token,    43.25 tokens per second)
+1.30.453.812 I slot print_timing: id  3 | task 144 |       total time =    1592.38 ms /   387 tokens
+1.30.453.813 I slot print_timing: id  3 | task 144 |    graphs reused =        146
+1.30.453.818 I slot print_timing: id  3 | task 144 | draft acceptance = 0.42424 (   28 accepted /    66 generated), mean len =  2.27
+1.30.453.894 I slot      release: id  3 | task 144 | stop processing: n_tokens = 649, truncated = 0
+2.38.562.596 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.893 (> 0.100 thold), f_keep = 0.917
+2.38.562.809 I slot launch_slot_: id  3 | task 170 | processing task, is_child = 0
+2.39.732.446 I slot print_timing: id  3 | task 170 | prompt eval time =     274.01 ms /    72 tokens (    3.81 ms per token,   262.77 tokens per second)
+2.39.732.497 I slot print_timing: id  3 | task 170 |        eval time =     895.51 ms /    66 tokens (   13.78 ms per token,    72.58 tokens per second)
+2.39.732.511 I slot print_timing: id  3 | task 170 |       total time =    1169.52 ms /   138 tokens
+2.39.732.523 I slot print_timing: id  3 | task 170 |    graphs reused =        178
+2.39.732.540 I slot print_timing: id  3 | task 170 | draft acceptance = 0.32323 (   32 accepted /    99 generated), mean len =  1.97
+2.39.732.639 I slot      release: id  3 | task 170 | stop processing: n_tokens = 731, truncated = 0
+3.11.333.921 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.877 (> 0.100 thold), f_keep = 0.906
+3.11.334.114 I slot launch_slot_: id  3 | task 207 | processing task, is_child = 0
+3.12.411.244 I slot print_timing: id  3 | task 207 | prompt eval time =     337.05 ms /    94 tokens (    3.59 ms per token,   278.89 tokens per second)
+3.12.411.251 I slot print_timing: id  3 | task 207 |        eval time =     739.97 ms /    50 tokens (   15.10 ms per token,    66.22 tokens per second)
+3.12.411.252 I slot print_timing: id  3 | task 207 |       total time =    1077.02 ms /   144 tokens
+3.12.411.253 I slot print_timing: id  3 | task 207 |    graphs reused =        197
+3.12.411.258 I slot print_timing: id  3 | task 207 | draft acceptance = 0.44444 (   28 accepted /    63 generated), mean len =  2.33
+3.12.411.334 I slot      release: id  3 | task 207 | stop processing: n_tokens = 804, truncated = 0
+4.53.608.160 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.917 (> 0.100 thold), f_keep = 0.934
+4.53.608.495 I slot launch_slot_: id  3 | task 232 | processing task, is_child = 0
+4.54.966.272 I slot print_timing: id  3 | task 232 | prompt eval time =     306.44 ms /    69 tokens (    4.44 ms per token,   225.17 tokens per second)
+4.54.966.277 I slot print_timing: id  3 | task 232 |        eval time =    1051.18 ms /    88 tokens (   12.08 ms per token,    82.76 tokens per second)
+4.54.966.278 I slot print_timing: id  3 | task 232 |       total time =    1357.62 ms /   157 tokens
+4.54.966.279 I slot print_timing: id  3 | task 232 |    graphs reused =        231
+4.54.966.283 I slot print_timing: id  3 | task 232 | draft acceptance = 0.49524 (   52 accepted /   105 generated), mean len =  2.49
+4.54.966.348 I slot      release: id  3 | task 232 | stop processing: n_tokens = 906, truncated = 0
+5.10.519.820 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.885 (> 0.100 thold), f_keep = 0.900
+5.10.520.057 I slot launch_slot_: id  3 | task 271 | processing task, is_child = 0
+5.11.371.512 I slot print_timing: id  3 | task 271 | prompt eval time =     330.48 ms /   107 tokens (    3.09 ms per token,   323.77 tokens per second)
+5.11.371.517 I slot print_timing: id  3 | task 271 |        eval time =     520.83 ms /    44 tokens (   12.11 ms per token,    82.56 tokens per second)
+5.11.371.518 I slot print_timing: id  3 | task 271 |       total time =     851.31 ms /   151 tokens
+5.11.371.519 I slot print_timing: id  3 | task 271 |    graphs reused =        246
+5.11.371.523 I slot print_timing: id  3 | task 271 | draft acceptance = 0.58333 (   28 accepted /    48 generated), mean len =  2.75
+5.11.371.592 I slot      release: id  3 | task 271 | stop processing: n_tokens = 965, truncated = 0
+0.00.032.311 I srv  llama_server: initializing ...
+0.00.032.318 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.032.554 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.040.978 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.117.016 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.171.664 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.518.305 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.518.653 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.545.842 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.103.137 I cmn          init: llama threadpool init, n_threads = 8
+0.04.188.210 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.523.793 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.523.945 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.524.034 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.548.056 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.721.438 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000197D4650000, v = 00000197D6650000
+0.04.721.465 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000019830250000, v = 0000019831450000
+0.04.721.467 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000019830250000, v = 0000019831450000
+0.04.721.468 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000019830250000, v = 0000019831450000
+0.04.731.390 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.731.395 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.916.808 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.916.818 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.945.348 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.962.541 I srv  llama_server: model loaded
+0.04.962.546 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.962.547 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.11.004.929 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.11.004.975 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.11.669.519 I slot print_timing: id  3 | task 0 | prompt eval time =     198.24 ms /   145 tokens (    1.37 ms per token,   731.43 tokens per second)
+0.11.669.523 I slot print_timing: id  3 | task 0 |        eval time =     466.21 ms /    38 tokens (   12.60 ms per token,    79.36 tokens per second)
+0.11.669.524 I slot print_timing: id  3 | task 0 |       total time =     664.45 ms /   183 tokens
+0.11.669.525 I slot print_timing: id  3 | task 0 |    graphs reused =         16
+0.11.669.529 I slot print_timing: id  3 | task 0 | draft acceptance = 0.43750 (   21 accepted /    48 generated), mean len =  2.31
+0.11.669.571 I slot      release: id  3 | task 0 | stop processing: n_tokens = 182, truncated = 0
+0.25.797.665 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.705 (> 0.100 thold), f_keep = 0.775
+0.25.797.915 I slot launch_slot_: id  3 | task 20 | processing task, is_child = 0
+0.26.414.986 I slot print_timing: id  3 | task 20 | prompt eval time =     161.08 ms /    60 tokens (    2.68 ms per token,   372.49 tokens per second)
+0.26.414.993 I slot print_timing: id  3 | task 20 |        eval time =     455.83 ms /    46 tokens (   10.13 ms per token,    98.72 tokens per second)
+0.26.414.994 I slot print_timing: id  3 | task 20 |       total time =     616.90 ms /   106 tokens
+0.26.414.996 I slot print_timing: id  3 | task 20 |    graphs reused =         32
+0.26.415.001 I slot print_timing: id  3 | task 20 | draft acceptance = 0.54902 (   28 accepted /    51 generated), mean len =  2.65
+0.26.415.049 I slot      release: id  3 | task 20 | stop processing: n_tokens = 245, truncated = 0
+0.48.400.368 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.754 (> 0.100 thold), f_keep = 0.800
+0.48.400.542 I slot launch_slot_: id  3 | task 41 | processing task, is_child = 0
+0.49.026.481 I slot print_timing: id  3 | task 41 | prompt eval time =     165.72 ms /    65 tokens (    2.55 ms per token,   392.22 tokens per second)
+0.49.026.485 I slot print_timing: id  3 | task 41 |        eval time =     460.13 ms /    41 tokens (   11.50 ms per token,    86.93 tokens per second)
+0.49.026.486 I slot print_timing: id  3 | task 41 |       total time =     625.85 ms /   106 tokens
+0.49.026.486 I slot print_timing: id  3 | task 41 |    graphs reused =         45
+0.49.026.490 I slot print_timing: id  3 | task 41 | draft acceptance = 0.61905 (   26 accepted /    42 generated), mean len =  2.86
+0.49.026.527 I slot      release: id  3 | task 41 | stop processing: n_tokens = 300, truncated = 0
+1.05.875.757 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.808 (> 0.100 thold), f_keep = 0.853
+1.05.875.984 I slot launch_slot_: id  3 | task 59 | processing task, is_child = 0
+1.06.779.369 I slot print_timing: id  3 | task 59 | prompt eval time =     174.18 ms /    62 tokens (    2.81 ms per token,   355.96 tokens per second)
+1.06.779.374 I slot print_timing: id  3 | task 59 |        eval time =     729.07 ms /    48 tokens (   15.51 ms per token,    64.47 tokens per second)
+1.06.779.374 I slot print_timing: id  3 | task 59 |       total time =     903.25 ms /   110 tokens
+1.06.779.375 I slot print_timing: id  3 | task 59 |    graphs reused =         64
+1.06.779.379 I slot print_timing: id  3 | task 59 | draft acceptance = 0.46667 (   28 accepted /    60 generated), mean len =  2.40
+1.06.779.416 I slot      release: id  3 | task 59 | stop processing: n_tokens = 365, truncated = 0
+1.23.322.872 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.817 (> 0.100 thold), f_keep = 0.858
+1.23.323.077 I slot launch_slot_: id  3 | task 83 | processing task, is_child = 0
+1.24.360.708 I slot print_timing: id  3 | task 83 | prompt eval time =     239.52 ms /    71 tokens (    3.37 ms per token,   296.43 tokens per second)
+1.24.360.714 I slot print_timing: id  3 | task 83 |        eval time =     797.96 ms /    57 tokens (   14.25 ms per token,    70.18 tokens per second)
+1.24.360.716 I slot print_timing: id  3 | task 83 |       total time =    1037.48 ms /   128 tokens
+1.24.360.717 I slot print_timing: id  3 | task 83 |    graphs reused =         88
+1.24.360.722 I slot print_timing: id  3 | task 83 | draft acceptance = 0.42667 (   32 accepted /    75 generated), mean len =  2.28
+1.24.360.791 I slot      release: id  3 | task 83 | stop processing: n_tokens = 440, truncated = 0
+1.49.188.882 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.828 (> 0.100 thold), f_keep = 0.861
+1.49.189.019 I slot launch_slot_: id  3 | task 112 | processing task, is_child = 0
+1.49.947.686 I slot print_timing: id  3 | task 112 | prompt eval time =     250.01 ms /    80 tokens (    3.13 ms per token,   319.99 tokens per second)
+1.49.947.692 I slot print_timing: id  3 | task 112 |        eval time =     508.51 ms /    44 tokens (   11.83 ms per token,    84.56 tokens per second)
+1.49.947.693 I slot print_timing: id  3 | task 112 |       total time =     758.52 ms /   124 tokens
+1.49.947.694 I slot print_timing: id  3 | task 112 |    graphs reused =        100
+1.49.947.698 I slot print_timing: id  3 | task 112 | draft acceptance = 0.76923 (   30 accepted /    39 generated), mean len =  3.31
+1.49.947.754 I slot      release: id  3 | task 112 | stop processing: n_tokens = 501, truncated = 0
+2.05.501.624 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.870 (> 0.100 thold), f_keep = 0.906
+2.05.501.762 I slot launch_slot_: id  3 | task 129 | processing task, is_child = 0
+2.06.185.735 I slot print_timing: id  3 | task 129 | prompt eval time =     247.81 ms /    69 tokens (    3.59 ms per token,   278.44 tokens per second)
+2.06.185.739 I slot print_timing: id  3 | task 129 |        eval time =     436.06 ms /    43 tokens (   10.38 ms per token,    96.32 tokens per second)
+2.06.185.740 I slot print_timing: id  3 | task 129 |       total time =     683.87 ms /   112 tokens
+2.06.185.740 I slot print_timing: id  3 | task 129 |    graphs reused =        114
+2.06.185.744 I slot print_timing: id  3 | task 129 | draft acceptance = 0.62222 (   28 accepted /    45 generated), mean len =  2.87
+2.06.185.795 I slot      release: id  3 | task 129 | stop processing: n_tokens = 565, truncated = 0
+2.25.571.213 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.887 (> 0.100 thold), f_keep = 0.917
+2.25.571.361 I slot launch_slot_: id  3 | task 148 | processing task, is_child = 0
+2.26.291.366 I slot print_timing: id  3 | task 148 | prompt eval time =     269.11 ms /    67 tokens (    4.02 ms per token,   248.97 tokens per second)
+2.26.291.371 I slot print_timing: id  3 | task 148 |        eval time =     450.81 ms /    34 tokens (   13.66 ms per token,    73.20 tokens per second)
+2.26.291.372 I slot print_timing: id  3 | task 148 |       total time =     719.92 ms /   101 tokens
+2.26.291.373 I slot print_timing: id  3 | task 148 |    graphs reused =        127
+2.26.291.376 I slot print_timing: id  3 | task 148 | draft acceptance = 0.47619 (   20 accepted /    42 generated), mean len =  2.43
+2.26.291.422 I slot      release: id  3 | task 148 | stop processing: n_tokens = 618, truncated = 0
+0.00.016.860 I srv  llama_server: initializing ...
+0.00.016.866 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.017.094 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.019.915 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.018.168 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.072.591 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.407.323 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.407.521 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.427.703 W load: '</s>' is a normal token here, removing it from EOG list
+0.03.988.571 I cmn          init: llama threadpool init, n_threads = 8
+0.04.070.062 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.406.720 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.406.854 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.406.935 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.426.658 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.600.264 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001E7D4650000, v = 000001E7D6650000
+0.04.600.284 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001E830250000, v = 000001E831450000
+0.04.600.285 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001E830250000, v = 000001E831450000
+0.04.600.286 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001E830250000, v = 000001E831450000
+0.04.609.935 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.609.941 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.798.738 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.798.746 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.828.274 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.845.125 I srv  llama_server: model loaded
+0.04.845.131 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.845.131 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.13.345.044 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.13.345.084 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.14.398.598 I slot print_timing: id  3 | task 0 | prompt eval time =     232.96 ms /   148 tokens (    1.57 ms per token,   635.29 tokens per second)
+0.14.398.604 I slot print_timing: id  3 | task 0 |        eval time =     820.40 ms /    51 tokens (   16.41 ms per token,    60.95 tokens per second)
+0.14.398.605 I slot print_timing: id  3 | task 0 |       total time =    1053.36 ms /   199 tokens
+0.14.398.606 I slot print_timing: id  3 | task 0 |    graphs reused =         22
+0.14.398.610 I slot print_timing: id  3 | task 0 | draft acceptance = 0.42424 (   28 accepted /    66 generated), mean len =  2.27
+0.14.398.661 I slot      release: id  3 | task 0 | stop processing: n_tokens = 198, truncated = 0
+0.00.015.753 I srv  llama_server: initializing ...
+0.00.015.760 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.015.991 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.026.957 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.047.257 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.101.838 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.447.622 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.447.835 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.469.080 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.069.850 I cmn          init: llama threadpool init, n_threads = 8
+0.04.159.173 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.509.611 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.509.738 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.509.813 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.529.361 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.703.578 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000184D4650000, v = 00000184D6650000
+0.04.703.598 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000018530250000, v = 0000018531450000
+0.04.703.599 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000018530250000, v = 0000018531450000
+0.04.703.599 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000018530250000, v = 0000018531450000
+0.04.714.504 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.714.508 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.898.456 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.898.462 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.929.982 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.947.963 I srv  llama_server: model loaded
+0.04.947.970 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.947.970 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.00.017.642 I srv  llama_server: initializing ...
+0.00.017.648 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.017.874 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.034.312 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.027.408 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.080.739 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.420.051 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.420.250 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.438.923 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.014.917 I cmn          init: llama threadpool init, n_threads = 8
+0.04.097.781 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.463.442 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.463.593 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.463.682 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.485.230 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.658.951 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001BAD4650000, v = 000001BAD6650000
+0.04.658.972 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001BB30250000, v = 000001BB31450000
+0.04.658.972 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001BB30250000, v = 000001BB31450000
+0.04.658.973 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001BB30250000, v = 000001BB31450000
+0.04.668.483 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.668.487 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.853.593 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.853.600 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.882.809 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.900.441 I srv  llama_server: model loaded
+0.04.900.447 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.900.448 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.11.848.602 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.11.848.645 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.12.614.523 I slot print_timing: id  3 | task 0 | prompt eval time =     200.20 ms /   145 tokens (    1.38 ms per token,   724.28 tokens per second)
+0.12.614.527 I slot print_timing: id  3 | task 0 |        eval time =     565.57 ms /    41 tokens (   14.14 ms per token,    70.72 tokens per second)
+0.12.614.528 I slot print_timing: id  3 | task 0 |       total time =     765.77 ms /   186 tokens
+0.12.614.528 I slot print_timing: id  3 | task 0 |    graphs reused =         19
+0.12.614.532 I slot print_timing: id  3 | task 0 | draft acceptance = 0.36842 (   21 accepted /    57 generated), mean len =  2.11
+0.12.614.571 I slot      release: id  3 | task 0 | stop processing: n_tokens = 185, truncated = 0
+0.28.941.675 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.632 (> 0.100 thold), f_keep = 0.762
+0.28.941.811 I slot launch_slot_: id  3 | task 23 | processing task, is_child = 0
+0.29.616.569 I slot print_timing: id  3 | task 23 | prompt eval time =     179.40 ms /    83 tokens (    2.16 ms per token,   462.65 tokens per second)
+0.29.616.578 I slot print_timing: id  3 | task 23 |        eval time =     495.16 ms /    40 tokens (   12.70 ms per token,    78.76 tokens per second)
+0.29.616.580 I slot print_timing: id  3 | task 23 |       total time =     674.56 ms /   123 tokens
+0.29.616.581 I slot print_timing: id  3 | task 23 |    graphs reused =         33
+0.29.616.589 I slot print_timing: id  3 | task 23 | draft acceptance = 0.47917 (   23 accepted /    48 generated), mean len =  2.44
+0.29.616.672 I slot      release: id  3 | task 23 | stop processing: n_tokens = 262, truncated = 0
+0.00.017.463 I srv  llama_server: initializing ...
+0.00.017.470 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.017.711 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.027.735 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.047.612 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.105.034 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.466.409 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.466.684 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.495.458 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.197.250 I cmn          init: llama threadpool init, n_threads = 8
+0.04.284.079 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.617.814 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.617.946 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.618.026 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.639.362 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.813.466 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001FCD4650000, v = 000001FCD6650000
+0.04.813.488 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001FD30250000, v = 000001FD31450000
+0.04.813.489 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001FD30250000, v = 000001FD31450000
+0.04.813.490 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001FD30250000, v = 000001FD31450000
+0.04.823.739 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.823.745 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.05.010.084 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.05.010.090 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.05.043.019 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.05.060.482 I srv  llama_server: model loaded
+0.05.060.488 I srv  llama_server: listening on http://127.0.0.1:8080
+0.05.060.489 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.39.924.184 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.39.924.236 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.40.521.306 I slot print_timing: id  3 | task 0 | prompt eval time =     209.54 ms /   142 tokens (    1.48 ms per token,   677.69 tokens per second)
+0.40.521.310 I slot print_timing: id  3 | task 0 |        eval time =     387.39 ms /    36 tokens (   11.07 ms per token,    90.35 tokens per second)
+0.40.521.311 I slot print_timing: id  3 | task 0 |       total time =     596.92 ms /   178 tokens
+0.40.521.312 I slot print_timing: id  3 | task 0 |    graphs reused =         12
+0.40.521.315 I slot print_timing: id  3 | task 0 | draft acceptance = 0.66667 (   24 accepted /    36 generated), mean len =  3.00
+0.40.521.361 I slot      release: id  3 | task 0 | stop processing: n_tokens = 178, truncated = 0
+2.35.410.716 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.723 (> 0.100 thold), f_keep = 0.775
+2.35.410.825 I slot launch_slot_: id  3 | task 16 | processing task, is_child = 0
+2.36.167.087 I slot print_timing: id  3 | task 16 | prompt eval time =     159.76 ms /    54 tokens (    2.96 ms per token,   338.00 tokens per second)
+2.36.167.091 I slot print_timing: id  3 | task 16 |        eval time =     596.41 ms /    48 tokens (   12.69 ms per token,    78.80 tokens per second)
+2.36.167.092 I slot print_timing: id  3 | task 16 |       total time =     756.17 ms /   102 tokens
+2.36.167.093 I slot print_timing: id  3 | task 16 |    graphs reused =         32
+2.36.167.096 I slot print_timing: id  3 | task 16 | draft acceptance = 0.41270 (   26 accepted /    63 generated), mean len =  2.24
+2.36.167.130 I slot      release: id  3 | task 16 | stop processing: n_tokens = 238, truncated = 0
+0.00.017.988 I srv  llama_server: initializing ...
+0.00.017.994 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.018.232 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.030.797 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.077.184 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.140.062 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.495.032 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.495.241 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.523.599 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.089.156 I cmn          init: llama threadpool init, n_threads = 8
+0.04.170.737 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.535.904 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.536.077 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.536.178 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.563.630 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.740.525 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000276D4650000, v = 00000276D6650000
+0.04.740.549 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000027730250000, v = 0000027731450000
+0.04.740.550 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000027730250000, v = 0000027731450000
+0.04.740.551 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000027730250000, v = 0000027731450000
+0.04.750.473 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.750.480 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.936.702 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.936.708 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.965.323 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.983.492 I srv  llama_server: model loaded
+0.04.983.498 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.983.499 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.00.014.603 I srv  llama_server: initializing ...
+0.00.014.609 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.014.835 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.019.761 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.00.995.465 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.049.753 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.396.531 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.396.744 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.417.314 W load: '</s>' is a normal token here, removing it from EOG list
+0.03.983.314 I cmn          init: llama threadpool init, n_threads = 8
+0.04.063.928 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.402.523 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.402.669 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.402.758 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.423.424 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.598.422 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001E2D4650000, v = 000001E2D6650000
+0.04.598.445 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001E330250000, v = 000001E331450000
+0.04.598.446 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001E330250000, v = 000001E331450000
+0.04.598.447 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001E330250000, v = 000001E331450000
+0.04.609.001 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.609.006 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.796.853 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.796.862 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.826.779 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.845.948 I srv  llama_server: model loaded
+0.04.845.954 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.845.954 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.10.295.144 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.10.295.213 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.11.050.906 I slot print_timing: id  3 | task 0 | prompt eval time =     236.29 ms /   149 tokens (    1.59 ms per token,   630.58 tokens per second)
+0.11.050.911 I slot print_timing: id  3 | task 0 |        eval time =     519.24 ms /    45 tokens (   11.80 ms per token,    84.74 tokens per second)
+0.11.050.912 I slot print_timing: id  3 | task 0 |       total time =     755.53 ms /   194 tokens
+0.11.050.912 I slot print_timing: id  3 | task 0 |    graphs reused =         20
+0.11.050.916 I slot print_timing: id  3 | task 0 | draft acceptance = 0.40000 (   24 accepted /    60 generated), mean len =  2.20
+0.11.050.961 I slot      release: id  3 | task 0 | stop processing: n_tokens = 193, truncated = 0
+0.39.855.832 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.690 (> 0.100 thold), f_keep = 0.751
+0.39.856.028 I slot launch_slot_: id  3 | task 24 | processing task, is_child = 0
+0.40.485.490 I slot print_timing: id  3 | task 24 | prompt eval time =     166.92 ms /    66 tokens (    2.53 ms per token,   395.40 tokens per second)
+0.40.485.495 I slot print_timing: id  3 | task 24 |        eval time =     462.40 ms /    30 tokens (   15.94 ms per token,    62.72 tokens per second)
+0.40.485.496 I slot print_timing: id  3 | task 24 |       total time =     629.32 ms /    96 tokens
+0.40.485.496 I slot print_timing: id  3 | task 24 |    graphs reused =         33
+0.40.485.501 I slot print_timing: id  3 | task 24 | draft acceptance = 0.38095 (   16 accepted /    42 generated), mean len =  2.14
+0.40.485.543 I slot      release: id  3 | task 24 | stop processing: n_tokens = 240, truncated = 0
+1.17.938.769 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.805 (> 0.100 thold), f_keep = 0.858
+1.17.938.893 I slot launch_slot_: id  3 | task 42 | processing task, is_child = 0
+1.18.871.358 I slot print_timing: id  3 | task 42 | prompt eval time =     199.36 ms /    51 tokens (    3.91 ms per token,   255.82 tokens per second)
+1.18.871.364 I slot print_timing: id  3 | task 42 |        eval time =     733.00 ms /    59 tokens (   12.64 ms per token,    79.13 tokens per second)
+1.18.871.365 I slot print_timing: id  3 | task 42 |       total time =     932.36 ms /   110 tokens
+1.18.871.366 I slot print_timing: id  3 | task 42 |    graphs reused =         57
+1.18.871.373 I slot print_timing: id  3 | task 42 | draft acceptance = 0.45333 (   34 accepted /    75 generated), mean len =  2.36
+1.18.871.425 I slot      release: id  3 | task 42 | stop processing: n_tokens = 315, truncated = 0
+0.00.017.283 I srv  llama_server: initializing ...
+0.00.017.289 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.017.532 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.020.244 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.048.012 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.104.834 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.443.251 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.443.461 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.462.709 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.025.993 I cmn          init: llama threadpool init, n_threads = 8
+0.04.110.024 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.450.844 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.450.975 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.451.055 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.474.944 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.648.514 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001D0D4650000, v = 000001D0D6650000
+0.04.648.534 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001D130250000, v = 000001D131450000
+0.04.648.534 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001D130250000, v = 000001D131450000
+0.04.648.535 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001D130250000, v = 000001D131450000
+0.04.658.452 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.658.456 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.842.404 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.842.414 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.871.654 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.888.591 I srv  llama_server: model loaded
+0.04.888.597 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.888.598 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.10.326.085 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.10.326.132 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.10.909.851 I slot print_timing: id  3 | task 0 | prompt eval time =     197.28 ms /   145 tokens (    1.36 ms per token,   734.98 tokens per second)
+0.10.909.858 I slot print_timing: id  3 | task 0 |        eval time =     386.31 ms /    38 tokens (   10.44 ms per token,    95.78 tokens per second)
+0.10.909.859 I slot print_timing: id  3 | task 0 |       total time =     583.60 ms /   183 tokens
+0.10.909.860 I slot print_timing: id  3 | task 0 |    graphs reused =         15
+0.10.909.866 I slot print_timing: id  3 | task 0 | draft acceptance = 0.48889 (   22 accepted /    45 generated), mean len =  2.47
+0.10.909.930 I slot      release: id  3 | task 0 | stop processing: n_tokens = 182, truncated = 0
+0.27.052.616 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.709 (> 0.100 thold), f_keep = 0.775
+0.27.052.810 I slot launch_slot_: id  3 | task 19 | processing task, is_child = 0
+0.27.726.762 I slot print_timing: id  3 | task 19 | prompt eval time =     164.34 ms /    59 tokens (    2.79 ms per token,   359.01 tokens per second)
+0.27.726.769 I slot print_timing: id  3 | task 19 |        eval time =     509.49 ms /    37 tokens (   14.15 ms per token,    70.66 tokens per second)
+0.27.726.770 I slot print_timing: id  3 | task 19 |       total time =     673.83 ms /    96 tokens
+0.27.726.772 I slot print_timing: id  3 | task 19 |    graphs reused =         28
+0.27.726.778 I slot print_timing: id  3 | task 19 | draft acceptance = 0.54762 (   23 accepted /    42 generated), mean len =  2.64
+0.27.726.831 I slot      release: id  3 | task 19 | stop processing: n_tokens = 236, truncated = 0
+0.00.016.262 I srv  llama_server: initializing ...
+0.00.016.269 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.016.493 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.020.411 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.00.986.905 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.040.920 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.394.366 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.394.589 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.418.504 W load: '</s>' is a normal token here, removing it from EOG list
+0.03.958.186 I cmn          init: llama threadpool init, n_threads = 8
+0.04.040.956 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.378.404 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.378.535 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.378.612 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.398.003 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.570.480 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000206D4650000, v = 00000206D6650000
+0.04.570.499 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000020730250000, v = 0000020731450000
+0.04.570.499 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000020730250000, v = 0000020731450000
+0.04.570.500 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000020730250000, v = 0000020731450000
+0.04.580.442 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.580.446 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.764.912 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.764.919 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.793.428 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.810.602 I srv  llama_server: model loaded
+0.04.810.609 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.810.609 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.12.038.253 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.12.038.294 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.12.928.344 I slot print_timing: id  3 | task 0 | prompt eval time =     244.08 ms /   148 tokens (    1.65 ms per token,   606.36 tokens per second)
+0.12.928.349 I slot print_timing: id  3 | task 0 |        eval time =     645.86 ms /    57 tokens (   11.53 ms per token,    86.71 tokens per second)
+0.12.928.350 I slot print_timing: id  3 | task 0 |       total time =     889.94 ms /   205 tokens
+0.12.928.351 I slot print_timing: id  3 | task 0 |    graphs reused =         19
+0.12.928.355 I slot print_timing: id  3 | task 0 | draft acceptance = 0.64912 (   37 accepted /    57 generated), mean len =  2.95
+0.12.928.399 I slot      release: id  3 | task 0 | stop processing: n_tokens = 204, truncated = 0
+0.00.015.692 I srv  llama_server: initializing ...
+0.00.015.698 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.015.937 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.020.769 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.00.999.018 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.053.888 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.392.136 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.392.336 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.411.156 W load: '</s>' is a normal token here, removing it from EOG list
+0.03.957.101 I cmn          init: llama threadpool init, n_threads = 8
+0.04.038.399 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.04.376.348 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.376.489 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.376.572 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.398.053 W load: '</s>' is a normal token here, removing it from EOG list
+0.04.571.121 W llama_kv_cache: layer   3: sharing with layer 47. k = 000001FCD4650000, v = 000001FCD6650000
+0.04.571.149 W llama_kv_cache: layer   0: sharing with layer 46. k = 000001FD30250000, v = 000001FD31450000
+0.04.571.149 W llama_kv_cache: layer   1: sharing with layer 46. k = 000001FD30250000, v = 000001FD31450000
+0.04.571.151 W llama_kv_cache: layer   2: sharing with layer 46. k = 000001FD30250000, v = 000001FD31450000
+0.04.580.980 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.04.580.987 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.04.764.082 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.04.764.093 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.04.793.014 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.04.810.620 I srv  llama_server: model loaded
+0.04.810.626 I srv  llama_server: listening on http://127.0.0.1:8080
+0.04.810.626 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.09.783.477 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.09.783.536 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.10.538.165 I slot print_timing: id  3 | task 0 | prompt eval time =     195.82 ms /   145 tokens (    1.35 ms per token,   740.49 tokens per second)
+0.10.538.170 I slot print_timing: id  3 | task 0 |        eval time =     558.72 ms /    55 tokens (   10.35 ms per token,    96.65 tokens per second)
+0.10.538.171 I slot print_timing: id  3 | task 0 |       total time =     754.54 ms /   200 tokens
+0.10.538.171 I slot print_timing: id  3 | task 0 |    graphs reused =         18
+0.10.538.175 I slot print_timing: id  3 | task 0 | draft acceptance = 0.66667 (   36 accepted /    54 generated), mean len =  3.00
+0.10.538.218 I slot      release: id  3 | task 0 | stop processing: n_tokens = 199, truncated = 0
+0.00.037.414 I srv  llama_server: initializing ...
+0.00.037.421 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.037.648 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.044.005 I srv    load_model: loading model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-QAT-Q4_0.gguf'
+0.01.076.686 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.131.979 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.01.475.207 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.475.477 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.505.954 W load: '</s>' is a normal token here, removing it from EOG list
+0.05.652.818 I cmn          init: llama threadpool init, n_threads = 8
+0.05.777.253 I common_speculative_init_result: loading draft model 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\gemma-4-12B-it-qat-assistant-MTP-Q8_0.gguf'
+0.06.117.399 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.117.523 W load: control-looking token:    106 '<turn|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.117.599 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.137.822 W load: '</s>' is a normal token here, removing it from EOG list
+0.06.418.785 W llama_kv_cache: layer   3: sharing with layer 47. k = 00000270D4650000, v = 00000270D6650000
+0.06.418.808 W llama_kv_cache: layer   0: sharing with layer 46. k = 0000027130250000, v = 0000027131450000
+0.06.418.809 W llama_kv_cache: layer   1: sharing with layer 46. k = 0000027130250000, v = 0000027131450000
+0.06.418.809 W llama_kv_cache: layer   2: sharing with layer 46. k = 0000027130250000, v = 0000027131450000
+0.06.429.560 W srv    load_model: cap image_max_tokens (original=1120) to 512 (n_ubatch = 512) because model needs non-causal attention on image
+0.06.429.566 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.06.669.267 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.06.669.273 I srv    load_model: loaded multimodal model, 'C:\Users\niko0\.lmstudio\models\lmstudio-community\gemma-4-12B-it-QAT-GGUF\mmproj-gemma-4-12B-it-QAT-BF16.gguf'
+0.06.701.524 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.06.727.588 I srv  llama_server: model loaded
+0.06.727.592 I srv  llama_server: listening on http://127.0.0.1:8080
+0.06.727.592 W srv  llama_server: notice: server default port will be changed to :9931 in a future release (ref: https://github.com/ggml-org/llama.cpp/pull/26508)
+0.18.273.635 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.18.273.878 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.18.705.940 I slot print_timing: id  3 | task 0 | prompt eval time =     250.48 ms /   148 tokens (    1.69 ms per token,   590.87 tokens per second)
+0.18.705.945 I slot print_timing: id  3 | task 0 |        eval time =     181.41 ms /    26 tokens (    7.26 ms per token,   137.81 tokens per second)
+0.18.705.946 I slot print_timing: id  3 | task 0 |       total time =     431.89 ms /   174 tokens
+0.18.705.947 I slot print_timing: id  3 | task 0 |    graphs reused =          7
+0.18.705.951 I slot print_timing: id  3 | task 0 | draft acceptance = 0.85714 (   18 accepted /    21 generated), mean len =  3.57
+0.18.706.001 I slot      release: id  3 | task 0 | stop processing: n_tokens = 173, truncated = 0
+0.35.223.291 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.758 (> 0.100 thold), f_keep = 0.832
+0.35.223.491 I slot launch_slot_: id  3 | task 11 | processing task, is_child = 0
+0.35.629.076 I slot print_timing: id  3 | task 11 | prompt eval time =     196.55 ms /    47 tokens (    4.18 ms per token,   239.12 tokens per second)
+0.35.629.081 I slot print_timing: id  3 | task 11 |        eval time =     208.89 ms /    22 tokens (    9.95 ms per token,   100.53 tokens per second)
+0.35.629.081 I slot print_timing: id  3 | task 11 |       total time =     405.45 ms /    69 tokens
+0.35.629.082 I slot print_timing: id  3 | task 11 |    graphs reused =         14
+0.35.629.086 I slot print_timing: id  3 | task 11 | draft acceptance = 0.54167 (   13 accepted /    24 generated), mean len =  2.62
+0.35.629.122 I slot      release: id  3 | task 11 | stop processing: n_tokens = 211, truncated = 0

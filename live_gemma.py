@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 from typing import Literal, NamedTuple
 
 from speech_pipeline import SpeechConfig, SpeechPipeline
+from voice_backends import synthesis_command, kokoro_ready
 
 from PIL import ImageGrab
 from desktop_overlay import SpeechOverlay
@@ -304,6 +305,7 @@ class TurnContext:
     audio_state: str = "Thinking"
     received_delta: bool = False
     voice_failed: bool = False
+    caption_spoken: bool = False
     timings: list = field(default_factory=list)
     resume_state: str = "Listening"
 
@@ -447,12 +449,57 @@ class LiveController:
         self.active = None
         self.inference = None
         self.speech = None
+        self.recognizer = None
+        self.transcribing = False
+        self.kokoro = None
+        self.preview = None
+        self.preview_resume_state = None
         self.last_success = False
         self.detector = SpeechDetector(args.silence, args.threshold)
         # Older programmatic callers keep their explicit audio+screen workflow.
         self.screen_sharing = getattr(args, "screen_sharing", True)
         self.last_meter = 0
         self.voice_warning = ""
+
+    def ensure_kokoro(self):
+        if self.kokoro is None:
+            from kokoro_backend import KokoroService
+            self.kokoro = KokoroService()
+        self.kokoro.start()
+        return self.kokoro
+
+    def warm_voice(self):
+        if not self.args.no_tts and getattr(self.args, 'tts_engine', 'piper') == 'kokoro':
+            try:
+                self.ensure_kokoro()
+            except Exception as exc:
+                self.emit('voice_runtime', state='error', detail=str(exc))
+
+    def start_preview(self, voice, speed):
+        if self.active or self.preview or self.state not in ('Listening', 'Paused', 'Error'):
+            self.emit('preview', state='error', detail='Finish the current reply before previewing a voice.')
+            return
+        from kokoro_backend import VoicePreview, validate_voice
+        try:
+            validate_voice(voice, speed)
+            self.preview_resume_state = self.state
+            self.mic.stop()
+            self.status('Paused', 'Previewing Kokoro voice')
+            self.preview = VoicePreview(self.ensure_kokoro(), voice, speed, self.audio_factory)
+            self.emit('preview', state='started')
+        except Exception as exc:
+            self.stop_preview(str(exc))
+
+    def stop_preview(self, error=None, restore=True):
+        if self.preview:
+            self.preview.close()
+            self.preview = None
+        previous, self.preview_resume_state = self.preview_resume_state, None
+        self.emit('preview', state='error' if error else 'finished', detail=error or '')
+        if previous and restore:
+            self.status('Starting' if previous == 'Listening' else previous, '')
+            if previous == 'Listening':
+                self.listen()
 
     def emit(self, event, **fields):
         print(json.dumps(dict(event=event, **fields), ensure_ascii=False), flush=True)
@@ -475,6 +522,12 @@ class LiveController:
         if self.overlay:
             self.overlay.show(text, duration=duration)
 
+    def show_spoken_chunk(self, text, duration):
+        if self.active:
+            self.active.caption_spoken = True
+        if self.overlay:
+            self.overlay.show(text, page_duration=duration)
+
     def mark(self, event, *, timestamp=None, **fields):
         if self.active:
             record = dict(event="timing", turn_id=self.active.id, stage=event,
@@ -483,7 +536,7 @@ class LiveController:
             print(json.dumps(record), flush=True)
 
     def update_speech(self, poll=True):
-        if not self.active:
+        if not self.active or self.transcribing:
             return
         if self.speech:
             try:
@@ -517,9 +570,20 @@ class LiveController:
     def listen(self):
         if self.quitting or self.state == "Paused":
             return
+        if getattr(self.args, 'input_source', 'gemma') == 'handy':
+            self.status('Paused', 'Handy ready. Click the message box, dictate with Ctrl+Space, then press Enter to send.')
+            return
         if getattr(self.args, "text_only", False):
             self.status("Paused", "Text session ready. Listening is paused.")
             return
+        if getattr(self.args, 'input_source', 'gemma') == 'parakeet':
+            try:
+                from parakeet_backend import check_ready
+                check_ready(getattr(self.args, 'parakeet_model', ''))
+            except Exception as exc:
+                self.emit('failure', kind='recognition', code='recognition_unavailable', detail=str(exc))
+                self.status('Error', str(exc))
+                return
         if self.args.test:
             self.status("Listening")
             return
@@ -538,14 +602,14 @@ class LiveController:
             self.status("Error", "Microphone unavailable. Open microphone settings or send a typed message.")
 
     def start_text_turn(self, text, request_id=None):
-        if not isinstance(text, str) or not text.strip() or self.active or self.quitting:
+        if not isinstance(text, str) or not text.strip() or self.active or self.preview or self.quitting:
             self.emit("failure", kind="input", code="input_unavailable",
                       detail="Finish or stop the current reply before sending a non-empty message.", request_id=request_id)
             return
         self.start_turn(None, text=text, request_id=request_id)
 
     def start_turn(self, pcm, *, text=None, request_id=None):
-        if self.active or (text is None and self.state in ("Paused", "Error")) or self.quitting:
+        if self.preview or self.active or (text is None and self.state in ("Paused", "Error")) or self.quitting:
             return
         resume_state = "Paused" if self.state in ("Paused", "Error") else "Listening"
         detected_at = self.clock()
@@ -559,7 +623,8 @@ class LiveController:
         ]}
         if self.screen_sharing:
             user["content"].append({"type": "image_url", "image_url": {"url": "file://" + os.path.basename(paths[-1])}})
-        if pcm is not None:
+        parakeet = pcm is not None and getattr(self.args, "input_source", "gemma") == "parakeet"
+        if pcm is not None and not parakeet:
             user["content"].append({"type": "input_audio", "input_audio": {"url": "file://" + os.path.basename(paths[0])}})
         self.active = TurnContext(turn_id, paths, user, resume_state=resume_state)
         self.notice = ""
@@ -567,6 +632,23 @@ class LiveController:
                   input_kind="text" if text is not None else "voice", input_text=text or "", request_id=request_id)
         self.emit("microphone", level=0, speech=False)
         self.mark("utterance_detected", timestamp=detected_at)
+        if parakeet:
+            self.transcribing = True
+            self.last_success = False
+            self.status('Transcribing', 'Recognizing your speech locally')
+            self.mark('transcription_start')
+            try:
+                if self.recognizer is None:
+                    from parakeet_backend import ParakeetWorker
+                    self.recognizer = ParakeetWorker(getattr(self.args, 'parakeet_model', ''))
+                self.recognizer.transcribe(turn_id, pcm)
+            except Exception as exc:
+                self.recognition_failed(str(exc))
+            return
+        self.begin_generation(pcm)
+
+    def begin_generation(self, pcm=None):
+        turn_id, paths, user = self.active.id, self.active.paths, self.active.user
         if not self.args.no_tts:
             def chunk_path(index):
                 path = os.path.join(MEDIA_DIR, f"{turn_id}-reply-{index}.wav")
@@ -574,10 +656,12 @@ class LiveController:
                 return path
             self.speech = SpeechPipeline(
                 SpeechConfig(mode=getattr(self.args, "speech_mode", "streamed")),
-                lambda text, path: self.audio_factory([self.args.piper_path, "--model", PIPER_MODEL,
-                    "--data-dir", PIPER_VOICE_DIR, "--output_file", path], 60, text),
+                lambda text, path: (self.ensure_kokoro().synthesize(text, path,
+                    getattr(self.args, 'kokoro_voice', 'af_heart'), getattr(self.args, 'kokoro_speed', 1.1))
+                    if getattr(self.args, 'tts_engine', 'piper') == 'kokoro'
+                    else self.audio_factory(synthesis_command(self.args, path), 60, text)),
                 lambda path: self.audio_factory([FFPLAY, "-nodisp", "-autoexit", "-loglevel", "error", path], 120),
-                chunk_path, self.remove_media, self.mark)
+                chunk_path, self.remove_media, self.mark, on_playback=self.show_spoken_chunk)
         self.last_success = False
         if self.overlay:
             self.overlay.hide()
@@ -587,6 +671,32 @@ class LiveController:
         except Exception as exc:
             self.fail_turn(str(exc))
 
+    def recognition_failed(self, detail):
+        self.emit('failure', kind='recognition', code='recognition_unavailable',
+                  turn_id=self.active.id if self.active else None, detail=detail)
+        if self.active:
+            self.active.generation = 'failed'
+        self.finish_turn(resume=False)
+        self.status('Error', 'Speech recognition failed. Resume to retry, select a model in Settings, or type a message. ' + detail[:180])
+
+    def handle_transcript(self, event):
+        if not self.active or not self.transcribing or event.get('turn_id') != self.active.id:
+            return
+        self.mark('transcription_complete')
+        if event['kind'] == 'failure':
+            self.recognition_failed(event.get('text', 'Recognition failed'))
+            return
+        self.transcribing = False
+        text = event.get('text', '').strip()
+        if not text:
+            self.active.generation = 'empty'
+            self.finish_turn()
+            return
+        self.active.user['content'][0]['text'] = text
+        self.emit('transcript', turn_id=self.active.id, text=text)
+        self.notice = ''
+        self.begin_generation()
+
     def handle_event(self, event):
         turn_id, kind, text = event
         turn = self.active
@@ -594,7 +704,8 @@ class LiveController:
             return
         if kind == "partial":
             turn.text = text
-            self.show(text)
+            if not self.speech:
+                self.show(text)
             self.emit("partial", turn_id=turn_id, text=text)
         elif kind == "delta":
             if not turn.received_delta and text.strip():
@@ -627,7 +738,8 @@ class LiveController:
             print(f"[Gemma] {text}", flush=True)
             if not turn.voice_failed:
                 self.notice = ""
-            self.show(text)
+            if not self.speech:
+                self.show(text)
             self.emit("reply", turn_id=turn_id, text=text, complete=True)
             if self.speech:
                 if not turn.received_delta:
@@ -639,7 +751,7 @@ class LiveController:
 
     def fail_turn(self, detail, voice=False):
         print(f"[{'Voice' if voice else 'Turn'} error] {detail}", flush=True)
-        self.notice = ("Voice output failed; the answer is in captions. Check Piper and audio output."
+        self.notice = ("Voice output failed; the answer is in captions. Check the reply voice in Settings and audio output."
                        if voice else "Reply failed. Check the local server and try speaking again. " + detail[:180])
         self.emit("failure", turn_id=self.active.id if self.active else None,
                   kind="voice" if voice else "server", code="voice_unavailable" if voice else "reply_failed", detail=self.notice)
@@ -650,6 +762,8 @@ class LiveController:
                 self.speech.close()
                 self.speech = None
             self.mark("voice_failed")
+            if self.active and self.active.text:
+                self.show(self.active.text)
             if self.active and not self.active.committed:
                 self.status("Thinking", self.notice)
                 return
@@ -657,7 +771,12 @@ class LiveController:
             self.active.generation = "failed"
         self.finish_turn()
 
-    def finish_turn(self, resume=True):
+    def finish_turn(self, resume=True, full_reply=False):
+        if self.transcribing and self.recognizer:
+            self.recognizer.close()
+            self.recognizer = None
+        self.transcribing = False
+        speech_finished = bool(self.speech and self.speech.drained)
         if self.inference:
             self.inference.close()
             self.inference = None
@@ -674,7 +793,13 @@ class LiveController:
                       complete=turn.committed, outcome=turn.generation)
             if turn.text:
                 suffix = "" if turn.committed else " (incomplete)"
-                self.show(turn.text + suffix, duration=8)
+                if full_reply and self.overlay:
+                    self.overlay.show(turn.text + suffix, full_reply=True)
+                elif turn.committed and turn.caption_spoken and not turn.voice_failed and speech_finished:
+                    if self.overlay:
+                        self.overlay.linger(8)
+                else:
+                    self.show(turn.text + suffix, duration=8)
             if not turn.committed:
                 self.remove_media(turn.paths)
         if resume:
@@ -687,6 +812,16 @@ class LiveController:
         if self.quitting:
             return
         if isinstance(action, dict):
+            if action.get('action') == 'toggle_bubble':
+                if self.overlay:
+                    self.overlay.toggle()
+                return
+            if action.get('action') == 'preview_voice':
+                self.start_preview(action.get('voice'), action.get('speed'))
+                return
+            if action.get('action') == 'stop_preview':
+                self.stop_preview()
+                return
             if action.get("action") == "screen_sharing" and isinstance(action.get("enabled"), bool):
                 self.screen_sharing = action["enabled"]
                 self.emit("screen_sharing", enabled=self.screen_sharing)
@@ -699,6 +834,8 @@ class LiveController:
             elif action.get("action") == "configure":
                 self.configure(action)
             return
+        if self.preview_resume_state is not None and action in ('pause', 'resume', 'cancel', 'clear', 'quit'):
+            self.stop_preview(restore=action in ('cancel', 'resume'))
         if action == "clear":
             paused = self.state == "Paused" or bool(self.active and self.active.resume_state == "Paused")
             self.mic.stop()
@@ -726,9 +863,11 @@ class LiveController:
             self.status("Starting", "")
             self.listen()
         elif action == "cancel" and self.active:
-            self.finish_turn()
+            self.finish_turn(full_reply=True)
 
     def configure(self, settings):
+        if self.preview_resume_state is not None:
+            self.stop_preview()
         from app_settings import validate_preferences
         try:
             preferences = validate_preferences(settings.get("preferences", {}))
@@ -739,6 +878,14 @@ class LiveController:
         self.mic.stop()
         self.finish_turn(resume=False)
         self.args.device = preferences["device"]
+        self.args.input_source = preferences['input_source']
+        self.args.tts_engine = preferences['tts_engine']
+        self.args.parakeet_model = preferences['parakeet_model']
+        self.args.kokoro_voice = preferences['kokoro_voice']
+        self.args.kokoro_speed = preferences['kokoro_speed']
+        if self.recognizer:
+            self.recognizer.close()
+            self.recognizer = None
         if not self.args.device:
             self.args.text_only = True
         self.mic.device = self.args.device
@@ -746,6 +893,10 @@ class LiveController:
         self.args.threshold = preferences["threshold"]
         self.args.no_tts = not preferences["voice"]
         self.voice_warning = configure_voice(self.args)
+        self.warm_voice()
+        if self.kokoro and (self.args.no_tts or self.args.tts_engine != 'kokoro'):
+            self.kokoro.close()
+            self.kokoro = None
         if not preferences["captions"] and self.overlay:
             self.overlay.close()
             self.overlay = None
@@ -767,6 +918,19 @@ class LiveController:
                 self.control(action)
         if self.quitting:
             return
+        if self.kokoro:
+            self.kokoro.tick()
+            while self.kokoro.notices:
+                self.emit('voice_runtime', **self.kokoro.notices.popleft())
+        if self.preview:
+            try:
+                if self.preview.tick():
+                    self.stop_preview()
+            except Exception as exc:
+                self.stop_preview(str(exc))
+        if self.recognizer:
+            for event in self.recognizer.poll():
+                self.handle_transcript(event)
         if self.inference:
             for event in self.inference.poll():
                 self.handle_event(event)
@@ -789,6 +953,12 @@ class LiveController:
 
     def close(self):
         self.control("quit")
+        if self.recognizer:
+            self.recognizer.close()
+            self.recognizer = None
+        if self.kokoro:
+            self.kokoro.close()
+            self.kokoro = None
         self.remove_media(tuple(self.owned))
         if self.overlay:
             self.overlay.close()
@@ -856,6 +1026,11 @@ class TerminalCommands:
 def configure_voice(args):
     if args.no_tts:
         return ""
+    if getattr(args, 'tts_engine', 'piper') == 'kokoro':
+        if not kokoro_ready() or not shutil.which(FFPLAY):
+            args.no_tts = True
+            return 'Kokoro is unavailable. Choose Piper in Settings; replies remain visible.'
+        return ''
     args.piper_path = resolve_piper(args.piper_path)
     missing = []
     if not args.piper_path:
@@ -873,6 +1048,11 @@ def configure_voice(args):
 
 def main():
     parser = argparse.ArgumentParser(description="Gemma Live assistant")
+    parser.add_argument('--input-source', choices=('parakeet', 'handy', 'gemma'), default='gemma')
+    parser.add_argument('--parakeet-model', default='', help='Parakeet GGUF file; defaults to the existing Handy cache')
+    parser.add_argument('--kokoro-voice', default='af_heart')
+    parser.add_argument('--kokoro-speed', type=float, default=1.1)
+    parser.add_argument('--tts-engine', choices=('kokoro', 'piper'), default='piper')
     parser.add_argument("--speech-mode", choices=("streamed", "full"), default="streamed",
                         help="Speak completed phrases immediately, or wait for the full answer")
     parser.add_argument("--no-tts", action="store_true", help="Disable voice output")
@@ -891,6 +1071,11 @@ def main():
     parser.add_argument("--piper-path", help="Piper executable; falls back to PATH and the original location")
     parser.add_argument("--terminal-controls", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    from kokoro_backend import validate_voice
+    try:
+        validate_voice(args.kokoro_voice, args.kokoro_speed)
+    except ValueError as exc:
+        parser.error(str(exc))
     args.server_url = args.server_url.rstrip("/")
     if not math.isfinite(args.silence) or args.silence <= 0:
         parser.error("--silence must be a positive finite number")
@@ -911,11 +1096,12 @@ def main():
     try:
         controller.status("Starting")
         # Generation reports server failures without blocking the controller on a health request.
-        if not args.test and not args.text_only and not shutil.which(FFMPEG):
+        if not args.test and args.input_source != 'handy' and not args.text_only and not shutil.which(FFMPEG):
             controller.status("Error", "FFmpeg is missing. Install it on PATH, then press Resume.")
         else:
             controller.status("Starting")
         controller.voice_warning = configure_voice(args)
+        controller.warm_voice()
         controller.emit("configured", voice_available=not args.no_tts, warning=controller.voice_warning)
         if args.test:
             with wave.open(args.test_audio or os.path.join(MEDIA_DIR, "test_speech.wav"), "rb") as source:

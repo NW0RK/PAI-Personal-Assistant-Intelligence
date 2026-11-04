@@ -1,0 +1,94 @@
+{
+  "runs_per_text": 5,
+  "warmups_per_configuration": 1,
+  "candidates": {
+    "0": {
+      "startup_to_warm_s": 1.4718,
+      "warm_s": {
+        "median": 0.3604,
+        "p95": 1.2794
+      },
+      "concurrent_s": {
+        "median": 0.3993,
+        "p95": 1.3941
+      },
+      "gemma_tokens_s": 116.873,
+      "eligible": false
+    },
+    "1": {
+      "startup_to_warm_s": 2.0615,
+      "warm_s": {
+        "median": 0.8966,
+        "p95": 3.0156
+      },
+      "concurrent_s": {
+        "median": 0.9188,
+        "p95": 3.0771
+      },
+      "gemma_tokens_s": 128.663,
+      "eligible": false
+    },
+    "2": {
+      "startup_to_warm_s": 1.5823,
+      "warm_s": {
+        "median": 0.5426,
+        "p95": 1.9028
+      },
+      "concurrent_s": {
+        "median": 0.5593,
+        "p95": 1.9221
+      },
+      "gemma_tokens_s": 125.901,
+      "eligible": false
+    },
+    "4": {
+      "startup_to_warm_s": 1.4467,
+      "warm_s": {
+        "median": 0.3727,
+        "p95": 1.4264
+      },
+      "concurrent_s": {
+        "median": 0.4189,
+        "p95": 1.4951
+      },
+      "gemma_tokens_s": 123.932,
+      "eligible": false
+    },
+    "8": {
+      "startup_to_warm_s": 1.4963,
+      "warm_s": {
+        "median": 0.3558,
+        "p95": 1.3016
+      },
+      "concurrent_s": {
+        "median": 0.3993,
+        "p95": 1.4302
+      },
+      "gemma_tokens_s": 113.429,
+      "eligible": false
+    }
+  },
+  "note": "Playback timestamps measure process launch, not acoustic onset; p95 uses a small sample.",
+  "gemma_baseline_tokens_s": 144.10630637452832,
+  "legacy_per_phrase_s": {
+    "median": 1.7458,
+    "p95": 2.6442
+  },
+  "selected_threads": 0,
+  "legacy_playback_1x": {
+    "first_playback_s": 1.7684,
+    "max_gap_s": 0.7124,
+    "total_s": 7.5101
+  },
+  "selected_cold_start_s": 1.526,
+  "persistent_playback_1x": {
+    "first_playback_s": 0.1698,
+    "max_gap_s": 0.0086,
+    "total_s": 5.2089
+  },
+  "persistent_playback_1_1x": {
+    "first_playback_s": 0.1693,
+    "max_gap_s": 0.0082,
+    "total_s": 5.0554
+  }
+}

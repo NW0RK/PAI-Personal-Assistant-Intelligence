@@ -1,6 +1,7 @@
 import json
 import os
 import tempfile
+import wave
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -109,6 +110,25 @@ class PipelineTests(unittest.TestCase):
         self.pipeline.tick()
         self.assertEqual(len(self.syntheses), 2)
 
+    def test_playback_notification_has_matching_text_and_wav_duration(self):
+        with tempfile.TemporaryDirectory(dir=os.path.dirname(__file__)) as directory:
+            self.pipeline.path_for = lambda n: os.path.join(directory, f'{n}.wav')
+            callback = Mock()
+            self.pipeline.on_playback = callback
+            self.pipeline.feed('First. Second. ')
+            self.pipeline.schedule()
+            callback.assert_not_called()
+            for expected in ('First.', 'Second.'):
+                with wave.open(self.syntheses[-1][1], 'wb') as audio:
+                    audio.setparams((1, 2, 8000, 0, 'NONE', 'not compressed'))
+                    audio.writeframes(b'\x00\x00' * 16000)
+                self.syntheses[-1][2].done = True
+                if self.plays:
+                    self.plays[-1][1].done = True
+                self.pipeline.tick()
+                callback.assert_called_with(expected, 2.0)
+            self.assertEqual(callback.call_count, 2)
+
 
 class StreamingControllerTests(unittest.TestCase):
     def setUp(self):
@@ -164,6 +184,23 @@ class StreamingControllerTests(unittest.TestCase):
         stages = [e['stage'] for e in self.turn.timings]
         self.assertLess(stages.index('playback_start'), stages.index('generation_complete'))
         self.assertTrue(all('text' not in e for e in self.turn.timings))
+
+    def test_generation_cannot_overwrite_current_spoken_caption(self):
+        self.controller.overlay.show.reset_mock()
+        self.emit('partial', 'First sentence. ')
+        self.controller.overlay.show.assert_not_called()
+        self.start_playback()
+        self.controller.overlay.show.assert_called_once_with('First sentence.', page_duration=None)
+        self.emit('delta', 'Final fragment')
+        self.emit('partial', 'First sentence. Final fragment')
+        self.emit('complete', 'First sentence. Final fragment')
+        self.controller.overlay.show.assert_called_once()
+        for _ in range(5):
+            for job in self.jobs:
+                job.done = True
+            self.controller.tick()
+        self.controller.overlay.show.assert_called_with('Final fragment', page_duration=None)
+        self.controller.overlay.linger.assert_called_once_with(8)
 
     def test_failure_after_playback_stops_audio_and_discards_history(self):
         self.start_playback()

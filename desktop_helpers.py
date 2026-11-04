@@ -53,7 +53,7 @@ def caption_geometry(position, width, height, area, margin=24):
 def markdown_conversation(turns):
     parts = ['# Gemma Live conversation', '']
     for turn in turns.values():
-        parts.extend(['## You', '', turn.get('input_text', '') if turn.get('input_kind') == 'text' else '*Voice message (no transcript)*', ''])
+        parts.extend(['## You', '', turn.get('input_text') or (' ' if turn.get('input_kind') == 'text' else '*Voice message (no transcript)*'), ''])
         if turn.get('screen'):
             parts.extend(['*Screen shared with this message.*', ''])
         parts.extend(['## Gemma', '', turn['text'] or '*No reply.*', ''])

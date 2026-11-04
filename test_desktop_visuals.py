@@ -43,7 +43,7 @@ def snapshot(app, state, *, phase='Running', server='Ready', running=True):
 
 def make_app(root, directory):
     path = Path(directory) / 'settings.json'
-    settings.save_preferences(dict(settings.DEFAULTS, device='Preview microphone'), path)
+    settings.save_preferences(dict(settings.DEFAULTS, device='Preview microphone', input_source='gemma'), path)
     app = desktop.DesktopApp(root, launch.parse_args(['--wait', '--settings-file', str(path)]),
                             worker_factory=FakeWorker, discover=lambda: (['Preview microphone'], ''))
     deadline = time.monotonic() + 2
@@ -55,12 +55,90 @@ def make_app(root, directory):
 
 @unittest.skipUnless(os.environ.get('GEMMA_DESKTOP_TESTS') == '1', 'opens a simulated desktop session')
 class VisualWindowTests(unittest.TestCase):
+    def test_alt_q_invokes_gui_stop_and_preserves_final_reply(self):
+        app = self.app
+        for via_shortcut in (False, True):
+            with self.subTest(via_shortcut=via_shortcut):
+                app.handle_event(dict(event='cleared'))
+                turn_id = str(via_shortcut)
+                app.handle_event(dict(event='turn_started', turn_id=turn_id,
+                                      input_kind='text', input_text='Hello'))
+                app.handle_event(dict(event='partial', turn_id=turn_id, text='Partial'))
+                snapshot(app, 'Speaking')
+                app.worker.commands.clear()
+                if via_shortcut:
+                    thread = threading.Thread(target=app.request_shortcut_stop)
+                    thread.start()
+                    thread.join()
+                    self.assertEqual(app.worker.commands, [])
+                    with patch.object(app.cancel_button, 'invoke', wraps=app.cancel_button.invoke) as invoke:
+                        app.poll()
+                        invoke.assert_called_once_with()
+                else:
+                    app.cancel_button.invoke()
+                self.assertEqual(app.worker.commands, [('cancel', {})])
+                # Cancellation returns the full generated text even if the last
+                # streamed partial or spoken caption has not reached the UI yet.
+                app.worker.output.put(dict(event='turn_finished', turn_id=turn_id,
+                                           text='The full generated answer.', complete=True,
+                                           outcome='complete'))
+                app.poll()
+                self.assertIn('The full generated answer.', app.chat.get('1.0', 'end'))
+                self.assertEqual(app.conversation.turns[turn_id]['text'], 'The full generated answer.')
+        snapshot(app, 'Listening')
+        app.worker.commands.clear()
+        app.request_shortcut_stop()
+        app.apply_shortcut_stop()
+        self.assertEqual(app.worker.commands, [])
+        snapshot(app, 'Speaking')
+        app.closing = True
+        app.request_shortcut_stop()
+        app.apply_shortcut_stop()
+        self.assertEqual(app.worker.commands, [])
+        app.closing = False
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
         self.addCleanup(self.directory.cleanup)
         self.root = desktop.tk.Tk()
         self.addCleanup(destroy_root, self.root)
         self.app = make_app(self.root, self.directory.name)
+
+    def test_voice_preview_uses_draft_and_blocks_conflicting_controls(self):
+        from kokoro_backend import voice_label
+        app = self.app
+        saved = dict(app.preferences)
+        app.kokoro_voice.set(voice_label('bf_emma'))
+        app.kokoro_speed.set('1.25')
+        app.preview_button.invoke()
+        self.assertEqual(app.worker.commands[-1], ('preview_voice', dict(voice='bf_emma', speed=1.25)))
+        self.assertEqual(app.preferences, saved)
+        self.assertTrue(app.apply_button.instate(['disabled']))
+        self.assertTrue(app.calibration_button.instate(['disabled']))
+        self.assertTrue(app.stop_preview_button.instate(['!disabled']))
+        app.stop_preview_button.invoke()
+        self.assertEqual(app.worker.commands[-1][0], 'stop_preview')
+        app.handle_event(dict(event='preview', state='finished'))
+        self.assertTrue(app.preview_button.instate(['!disabled']))
+        app.discard_button.invoke()
+        self.assertEqual(app.kokoro_voice.get(), voice_label(saved['kokoro_voice']))
+        snapshot(app, 'Speaking')
+        self.assertTrue(app.preview_button.instate(['disabled']))
+
+    def test_transcript_updates_existing_voice_message_and_transcribing_controls(self):
+        app = self.app
+        app.handle_event(dict(event='turn_started', turn_id='asr', input_kind='voice'))
+        app.render_conversation()
+        app.handle_event(dict(event='transcript', turn_id='asr', text='Recognized microphone words'))
+        app.render_conversation()
+        self.assertIn('Recognized microphone words', app.chat.get('1.0', 'end'))
+        self.assertEqual(app.chat.get('1.0', 'end').count('Recognized microphone words'), 1)
+        snapshot(app, 'Transcribing')
+        self.assertTrue(app.cancel_button.instate(['!disabled']))
+        self.assertTrue(app.send_button.instate(['disabled']))
+        app.handle_event(dict(event='turn_finished', turn_id='asr', outcome='empty'))
+        app.render_conversation()
+        self.assertNotIn('Recognized microphone words', app.chat.get('1.0', 'end'))
 
     def test_session_states_actions_and_shared_asset_cache(self):
         app = self.app

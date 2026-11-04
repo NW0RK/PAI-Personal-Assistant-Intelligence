@@ -98,6 +98,13 @@ class ConversationTests(unittest.TestCase):
 
 
 class WorkerTests(unittest.TestCase):
+    def test_toggle_bubble_forwards_without_cancelling_preview_or_calibration(self):
+        self.worker.supervisor.send = Mock()
+        self.worker.remote_preview = True
+        self.worker.calibration_request = 'testing'
+        self.worker.handle(dict(action='toggle_bubble'))
+        self.worker.supervisor.send.assert_called_once_with(dict(action='toggle_bubble'))
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
         self.addCleanup(self.directory.cleanup)
@@ -180,7 +187,7 @@ class WindowTests(unittest.TestCase):
                     self.closed.set()
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
             path = Path(directory) / 'settings.json'
-            settings.save_preferences(dict(settings.DEFAULTS, device='Missing'), path)
+            settings.save_preferences(dict(settings.DEFAULTS, device='Missing', input_source='gemma'), path)
             args = launch.parse_args(['--settings-file', str(path), '--wait'])
             root = desktop.tk.Tk()
             try:

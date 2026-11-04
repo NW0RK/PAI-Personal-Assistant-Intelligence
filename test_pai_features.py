@@ -32,7 +32,7 @@ class AppearanceAndExportTests(unittest.TestCase):
         self.assertEqual(settings.load_preferences(self.path)[0], preferences)
         settings.save_preferences(dict(preferences, voice=False), self.path)
         self.assertEqual(settings.load_appearance(self.path), appearance)
-        self.assertEqual(json.loads(self.path.read_text())['version'], 1)
+        self.assertEqual(json.loads(self.path.read_text())['version'], 2)
 
     def test_bad_appearance_does_not_reset_audio_and_legacy_files_load(self):
         preferences = dict(settings.DEFAULTS, threshold=.04)

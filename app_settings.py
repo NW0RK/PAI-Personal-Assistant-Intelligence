@@ -7,7 +7,9 @@ import re
 import subprocess
 import tempfile
 
-DEFAULTS = dict(device="", silence=1.0, threshold=0.01, voice=True, captions=True)
+DEFAULTS = dict(device="", silence=1.0, threshold=0.01, voice=True, captions=True,
+                input_source='parakeet', tts_engine='kokoro', parakeet_model='',
+                kokoro_voice='af_heart', kokoro_speed=1.1)
 
 
 def settings_path():
@@ -23,6 +25,14 @@ def validate_preferences(values):
             result[key] = values[key]
     if not isinstance(result["device"], str) or any(c in result["device"] for c in "\r\n\x00"):
         raise ValueError("Select a valid microphone.")
+    if result['input_source'] not in ('parakeet', 'handy', 'gemma'):
+        raise ValueError('Choose Parakeet, Handy, or Gemma for voice input.')
+    if not isinstance(result['parakeet_model'], str) or any(c in result['parakeet_model'] for c in '\r\n\x00'):
+        raise ValueError('Select a valid Parakeet model path.')
+    if result['tts_engine'] not in ('kokoro', 'piper'):
+        raise ValueError('Choose Kokoro or Piper for replies.')
+    from kokoro_backend import validate_voice
+    validate_voice(result['kokoro_voice'], result['kokoro_speed'])
     for key in ("voice", "captions"):
         if not isinstance(result[key], bool):
             raise ValueError(f"{key} must be enabled or disabled.")
@@ -37,9 +47,17 @@ def load_preferences(path=None):
     path = Path(path or settings_path())
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(payload, dict) or payload.get("version") != 1:
+        if not isinstance(payload, dict) or payload.get("version") not in (1, 2):
             raise ValueError("Unsupported settings version")
-        return validate_preferences(payload.get("preferences")), ""
+        values = payload.get('preferences')
+        if payload.get('version') == 1 and isinstance(values, dict) and values.get('input_source') == 'handy':
+            values = dict(values, input_source='parakeet')
+        from kokoro_backend import english_voices
+        warning = ''
+        if isinstance(values, dict) and values.get('kokoro_voice', 'af_heart') not in english_voices():
+            values = dict(values, kokoro_voice='af_heart')
+            warning = 'Saved Kokoro voice is unavailable; Heart restored. Choose another voice in Settings.'
+        return validate_preferences(values), warning
     except FileNotFoundError:
         return dict(DEFAULTS), ""
     except (OSError, ValueError, TypeError) as exc:
@@ -59,7 +77,7 @@ def save_preferences(values, path=None):
     fd, temporary = tempfile.mkstemp(prefix="settings-", suffix=".tmp", dir=path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as output:
-            json.dump(dict(version=1, preferences=values, appearance=appearance), output, indent=2)
+            json.dump(dict(version=2, preferences=values, appearance=appearance), output, indent=2)
         os.replace(temporary, path)
     finally:
         if os.path.exists(temporary):
@@ -102,7 +120,7 @@ def save_appearance(values, path=None):
     fd, temporary = tempfile.mkstemp(prefix='settings-', suffix='.tmp', dir=path.parent)
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as output:
-            json.dump(dict(version=1, preferences=preferences, appearance=appearance), output, indent=2)
+            json.dump(dict(version=2, preferences=preferences, appearance=appearance), output, indent=2)
         os.replace(temporary, path)
     finally:
         if os.path.exists(temporary):

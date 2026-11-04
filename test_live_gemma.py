@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 from contextlib import ExitStack
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import live_gemma as live
 
@@ -205,12 +205,21 @@ class ControllerTests(unittest.TestCase):
         self.controller.control("cancel")
         self.assertEqual(self.controller.state, "Listening")
         self.assertEqual(len(self.controller.messages), 1)
-        self.overlay.show.assert_called_with("Some answer (incomplete)", duration=8)
+        self.overlay.show.assert_called_with("Some answer (incomplete)", full_reply=True)
         self.assertEqual(os.listdir(self.directory.name), [])
         self.begin()
         self.controller.handle_event((turn, "complete", "late"))
         self.assertEqual(len(self.controller.messages), 1)
         self.assertFalse(self.controller.active.committed)
+
+    def test_toggle_bubble_does_not_stop_reply_or_change_listening(self):
+        self.begin()
+        active = self.controller.active
+        state = self.controller.state
+        self.controller.control(dict(action='toggle_bubble'))
+        self.overlay.toggle.assert_called_once_with()
+        self.assertIs(self.controller.active, active)
+        self.assertEqual(self.controller.state, state)
 
     def test_pause_resume_and_repeated_controls(self):
         self.begin()
@@ -241,13 +250,25 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(len(self.controller.messages), length)
             self.assertEqual(self.controller.state, "Listening")
             self.audio.return_value.close.assert_called()
-            self.overlay.show.assert_called_with("Hello", duration=8)
+            self.overlay.show.assert_called_with("Hello", full_reply=True)
 
-    def test_captions_visible_before_synthesis_and_survive_failure(self):
+    def test_cancel_replaces_last_spoken_caption_even_if_speech_drained(self):
         self.args.no_tts = False
         self.begin()
+        self.complete()
+        self.controller.active.caption_spoken = True
+        self.controller.speech = Mock(drained=True)
+        self.overlay.reset_mock()
+        self.controller.control('cancel')
+        self.overlay.show.assert_called_once_with('Hello', full_reply=True)
+        self.overlay.linger.assert_not_called()
+
+    def test_captions_wait_for_playback_and_survive_synthesis_failure(self):
+        self.args.no_tts = False
+        self.begin()
+        self.overlay.show.reset_mock()
         def fail(*args):
-            self.overlay.show.assert_called_with("Hello", duration=None)
+            self.overlay.show.assert_not_called()
             raise RuntimeError("synthesis failed")
         self.audio.side_effect = fail
         self.complete()

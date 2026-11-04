@@ -15,10 +15,17 @@ from app_settings import (load_preferences, save_preferences, validate_preferenc
                           discover_microphones, load_appearance, save_appearance, POSITIONS)
 from launch_gemma import Supervisor, memory_status
 from ui_theme import COLORS, SPACE, install_theme
+from kokoro_backend import english_voices, voice_label, SPEEDS
 from desktop_helpers import Calibration, clamp_geometry, work_areas, markdown_conversation
+from global_shortcut import GlobalStopShortcut
 
 
 def apply_preferences(args, preferences):
+    args.kokoro_voice = preferences['kokoro_voice']
+    args.kokoro_speed = preferences['kokoro_speed']
+    args.parakeet_model = preferences['parakeet_model']
+    args.input_source = preferences['input_source']
+    args.tts_engine = preferences['tts_engine']
     args.device = preferences['device']
     args.silence = preferences['silence']
     args.threshold = preferences['threshold']
@@ -29,7 +36,9 @@ def apply_preferences(args, preferences):
 def initial_preferences(args):
     values, warning = load_preferences(args.settings_file)
     overrides = dict(device=args.device, silence=args.silence, threshold=args.threshold,
-                     voice=not args.no_tts, captions=not args.no_overlay)
+                     voice=not args.no_tts, captions=not args.no_overlay,
+                     input_source=args.input_source, tts_engine=args.tts_engine, parakeet_model=args.parakeet_model,
+                     kokoro_voice=args.kokoro_voice, kokoro_speed=args.kokoro_speed)
     for key in args.preference_overrides:
         values[key] = overrides[key]
     return validate_preferences(values), warning
@@ -54,9 +63,18 @@ class Conversation:
                                               input_kind=event.get('input_kind', 'voice'), input_text=event.get('input_text', ''))
             if len(self.turns) > 100:
                 del self.turns[next(iter(self.turns))]
+        elif kind == 'transcript':
+            turn = self.turns.get(event.get('turn_id'))
+            if turn is None or turn['ended']:
+                return
+            turn['input_text'] = event.get('text', '')
         elif kind in ('partial', 'reply', 'turn_finished'):
             turn = self.turns.get(event.get('turn_id'))
             if turn is None or (turn['ended'] and kind != 'turn_finished'):
+                return
+            if kind == 'turn_finished' and event.get('outcome') == 'empty':
+                del self.turns[event['turn_id']]
+                self.revision += 1
                 return
             turn['text'] = event.get('text', '')
             if kind != 'partial':
@@ -85,6 +103,9 @@ class SupervisorWorker:
         self.calibration_events = queue.Queue()
         self.calibration_terminal = None
         self.restore_listening = False
+        self.preview = None
+        self.preview_service = None
+        self.remote_preview = False
 
     def start(self):
         self.thread.start()
@@ -94,12 +115,46 @@ class SupervisorWorker:
 
     def handle(self, command):
         action = command['action']
-        if (self.calibration or self.calibration_request) and action not in ('cancel_calibration', 'appearance', 'screen_sharing'):
+        if (self.preview or self.remote_preview) and action not in ('toggle_bubble', 'stop_preview', 'pause', 'cancel', 'screen_sharing', 'appearance'):
+            raise ValueError('Stop the voice preview first.')
+        if (self.calibration or self.calibration_request) and action not in ('toggle_bubble', 'cancel_calibration', 'appearance', 'screen_sharing'):
             raise ValueError('Finish or cancel microphone calibration first.')
-        if action == 'start':
+        if action == 'preview_voice':
+            if self.pending_preferences or self.supervisor.phase == 'Loading' or self.supervisor.state not in ('Stopped', 'Listening', 'Paused', 'Error'):
+                raise ValueError('Finish the current reply or setup before previewing a voice.')
+            from kokoro_backend import KokoroService, VoicePreview, validate_voice
+            from live_gemma import AudioJob
+            validate_voice(command.get('voice'), command.get('speed'))
+            if self.supervisor.phase == 'Running':
+                if self.supervisor.send(command) is False:
+                    raise ValueError('Assistant disconnected. Reconnect to preview a voice.')
+                self.remote_preview = True
+            else:
+                if self.preview_service is None:
+                    self.preview_service = KokoroService()
+                self.preview = VoicePreview(self.preview_service, command['voice'], command['speed'], AudioJob)
+                self.output.put(dict(event='preview', state='started'))
+        elif action == 'stop_preview':
+            if self.remote_preview:
+                self.supervisor.send(dict(action='stop_preview'))
+            else:
+                if self.preview:
+                    self.preview.close()
+                    self.preview = None
+                self.output.put(dict(event='preview', state='finished'))
+        elif action == 'start':
+            if self.preview_service:
+                self.preview_service.close()
+                self.preview_service = None
             self.args.text_only = command.get('mode', 'voice') == 'text'
+            if self.args.input_source == 'handy' and not self.args.text_only:
+                from voice_backends import start_handy
+                start_handy()
             self.supervisor.start()
         elif action == 'restart':
+            if self.preview_service:
+                self.preview_service.close()
+                self.preview_service = None
             self.supervisor.restart()
             self.output.put(dict(event='cleared'))
         elif action == 'preferences':
@@ -166,11 +221,26 @@ class SupervisorWorker:
                 self.supervisor.send('clear')
             else:
                 self.output.put(dict(event='cleared'))
+        elif action == 'toggle_bubble':
+            self.supervisor.send(dict(action='toggle_bubble'))
         elif action in ('pause', 'resume', 'cancel'):
             self.supervisor.send(action)
 
     def commit_preferences(self, values):
+        was_enabled = not self.args.no_tts and self.args.tts_engine == 'kokoro'
         apply_preferences(self.args, values)
+        enabled = not self.args.no_tts and self.args.tts_engine == 'kokoro'
+        if self.supervisor.phase != 'Running':
+            if enabled and not was_enabled:
+                from kokoro_backend import KokoroService
+                try:
+                    self.preview_service = self.preview_service or KokoroService()
+                    self.preview_service.start()
+                except Exception as exc:
+                    self.output.put(dict(event='voice_runtime', state='error', detail=str(exc)))
+            elif not enabled and self.preview_service:
+                self.preview_service.close()
+                self.preview_service = None
         warning = ''
         try:
             save_preferences(values, self.args.settings_file)
@@ -229,8 +299,26 @@ class SupervisorWorker:
                     break
                 self.supervisor.tick()
                 self.tick_calibration()
+                if self.preview_service:
+                    self.preview_service.tick()
+                    while self.preview_service.notices:
+                        self.output.put(dict(event='voice_runtime', **self.preview_service.notices.popleft()))
+                if self.preview:
+                    try:
+                        if self.preview.tick():
+                            self.preview = None
+                            self.output.put(dict(event='preview', state='finished'))
+                    except Exception as exc:
+                        self.preview.close()
+                        self.preview = None
+                        self.output.put(dict(event='preview', state='error', detail=str(exc)))
+                if self.remote_preview and (not self.supervisor.assistant or self.supervisor.assistant.poll() is not None):
+                    self.remote_preview = False
+                    self.output.put(dict(event='preview', state='error', detail='Assistant disconnected during preview.'))
                 while not self.supervisor.updates.empty():
                     event = self.supervisor.updates.get_nowait()
+                    if event.get('event') == 'preview' and event.get('state') in ('finished', 'error'):
+                        self.remote_preview = False
                     if event.get('event') == 'configured' and (
                             event.get('request_id') == self.preferences_request and self.preferences_request is not None
                             or event.get('request_id') is None and self.pending_preferences is not None):
@@ -259,6 +347,10 @@ class SupervisorWorker:
         except Exception as exc:
             self.output.put(dict(event='failure', kind='supervisor', detail=f'Service supervisor stopped: {exc}'))
         finally:
+            if self.preview:
+                self.preview.close()
+            if self.preview_service:
+                self.preview_service.close()
             if self.calibration:
                 self.calibration.cancelled.set()
                 self.calibration.thread.join(timeout=6)
@@ -281,6 +373,7 @@ class DesktopApp:
         self.advanced_pending = None
         self.calibrating = False
         self.pending_text = None
+        self.previewing = False
         self.geometry_timer = None
         self.rendered_turns = {}
         self.geometry_ready = False
@@ -290,6 +383,9 @@ class DesktopApp:
         self.discovery_events = queue.Queue()
         self.refreshing = False
         self.closing = False
+        self.shortcut = None
+        self.bubble_shortcut = None
+        self.shortcut_stop_requested = threading.Event()
         self.state = 'Stopped'
         self.phase = 'Stopped'
         self.running = False
@@ -368,7 +464,7 @@ class DesktopApp:
         self.text_start_button = ttk.Button(controls, text='Start text session', command=lambda: self.start_services('text'))
         self.text_start_button.grid(row=0, column=1, padx=(0, 8))
         self.pause_button = ttk.Button(controls, text='Pause listening', style='Primary.TButton', command=self.pause_resume, state='disabled')
-        self.cancel_button = ttk.Button(controls, text='Stop reply', command=lambda: self.worker.send('cancel'), state='disabled')
+        self.cancel_button = ttk.Button(controls, text='Stop reply (Alt+Q)', command=lambda: self.worker.send('cancel'), state='disabled')
         self.cancel_button.grid(row=0, column=2)
         mic = ttk.Frame(session, style='Panel.TFrame')
         mic.grid(row=3, column=0, columnspan=2, sticky='ew', pady=(12, 0))
@@ -432,6 +528,12 @@ class DesktopApp:
         hint.grid(row=4, column=0, columnspan=2, sticky='ew', pady=(4, 0))
         banner_label = ttk.Label(body, textvariable=self.banner, foreground=c['warning'], wraplength=760)
         banner_label.grid(row=5, sticky='ew', pady=(6, 0))
+        self.shortcut_status = tk.StringVar(master=self.root)
+        shortcut_label = ttk.Label(body, textvariable=self.shortcut_status, style='Muted.TLabel', wraplength=760)
+        shortcut_label.grid(row=6, sticky='ew')
+        shortcut_label.grid_remove()
+        self.shortcut_status.trace_add('write', lambda *_: shortcut_label.grid()
+                                      if self.shortcut_status.get() else shortcut_label.grid_remove())
         self.advanced_container = ttk.Frame(body)
         self.advanced_container.columnconfigure(0, weight=1)
         self.advanced_container.rowconfigure(1, weight=1)
@@ -479,6 +581,47 @@ class DesktopApp:
         self.captions = tk.BooleanVar(master=self.root, value=self.preferences['captions'])
         ttk.Checkbutton(setup, text='Speak replies', variable=self.voice).grid(row=2, column=0, columnspan=2, sticky='w', pady=(8, 0))
         ttk.Checkbutton(setup, text='Floating captions', variable=self.captions).grid(row=3, column=0, columnspan=2, sticky='w')
+        self.input_source = tk.StringVar(master=self.root, value=self.preferences['input_source'])
+        self.tts_engine = tk.StringVar(master=self.root, value=self.preferences['tts_engine'])
+        ttk.Label(setup, text='Voice input').grid(row=8, column=0, sticky='w', pady=(8, 4))
+        ttk.Combobox(setup, textvariable=self.input_source, values=('parakeet', 'handy', 'gemma'), state='readonly').grid(row=9, column=0, sticky='w')
+        ttk.Label(setup, text='Reply voice').grid(row=10, column=0, sticky='w', pady=(8, 4))
+        ttk.Combobox(setup, textvariable=self.tts_engine, values=('kokoro', 'piper'), state='readonly').grid(row=11, column=0, sticky='w')
+        ttk.Label(setup, text='Handy: click the message box, use Ctrl+Space to dictate, then Enter to send.', style='Muted.TLabel', wraplength=500).grid(row=12, column=0, columnspan=2, sticky='w', pady=(8, 0))
+        self.parakeet_model = tk.StringVar(master=self.root, value=self.preferences['parakeet_model'])
+        from parakeet_backend import MODELS, DEFAULT_MODEL
+        self.parakeet_model_choices = tuple(MODELS) + ('Custom GGUF file',)
+        saved_model = self.parakeet_model.get()
+        selected_model = DEFAULT_MODEL
+        if saved_model.startswith('handy:'):
+            selected_model = saved_model.removeprefix('handy:')
+        elif saved_model:
+            selected_model = 'Custom GGUF file'
+        self.parakeet_model_choice = tk.StringVar(master=self.root, value=selected_model)
+        ttk.Label(setup, text='Parakeet model').grid(row=13, column=0, sticky='w', pady=(8, 4))
+        self.parakeet_model_select = ttk.Combobox(setup, textvariable=self.parakeet_model_choice,
+            values=self.parakeet_model_choices, state='readonly')
+        self.parakeet_model_select.grid(row=14, column=0, sticky='ew')
+        self.parakeet_model_select.bind('<<ComboboxSelected>>', self.select_parakeet_model)
+        ttk.Button(setup, text='Choose GGUF file', command=self.choose_parakeet_model).grid(row=14, column=1, padx=(8, 0))
+        ttk.Label(setup, text='Parakeet listens automatically and sends after silence. Kokoro reads the reply.', style='Muted.TLabel', wraplength=500).grid(row=15, column=0, columnspan=2, sticky='w', pady=(8, 0))
+        self.voice_choices = {voice_label(v): v for v in english_voices()}
+        self.kokoro_voice = tk.StringVar(master=self.root, value=voice_label(self.preferences['kokoro_voice']))
+        self.kokoro_speed = tk.StringVar(master=self.root, value=f"{self.preferences['kokoro_speed']:.2f}")
+        ttk.Label(setup, text='Kokoro voice').grid(row=16, column=0, sticky='w', pady=(10, 4))
+        self.kokoro_voice_select = ttk.Combobox(setup, textvariable=self.kokoro_voice, values=tuple(self.voice_choices), state='readonly', width=34)
+        self.kokoro_voice_select.grid(row=17, column=0, columnspan=2, sticky='ew')
+        ttk.Label(setup, text='Speaking speed (1.00 = normal)').grid(row=18, column=0, sticky='w', pady=(8, 4))
+        self.kokoro_speed_select = ttk.Combobox(setup, textvariable=self.kokoro_speed, values=tuple(f'{v:.2f}' for v in SPEEDS), state='readonly', width=8)
+        self.kokoro_speed_select.grid(row=19, column=0, sticky='w')
+        preview_row = ttk.Frame(setup)
+        preview_row.grid(row=20, column=0, columnspan=2, sticky='ew', pady=(10, 0))
+        self.preview_button = ttk.Button(preview_row, text='Preview', command=self.preview_voice)
+        self.preview_button.pack(side='left')
+        self.stop_preview_button = ttk.Button(preview_row, text='Stop preview', command=self.stop_voice_preview, state='disabled')
+        self.stop_preview_button.pack(side='left', padx=(8, 0))
+        self.voice_readiness = tk.StringVar(master=self.root, value='Previews use your selections without saving them.')
+        ttk.Label(setup, textvariable=self.voice_readiness, style='Muted.TLabel', wraplength=500).grid(row=21, column=0, columnspan=2, sticky='w', pady=(6, 0))
         self.speech_section = self.make_section('Speech detection', 1)
         self.server_section = self.make_section('Server configuration', 3)
         self.speech_section.columnconfigure(1, weight=1)
@@ -532,14 +675,14 @@ class DesktopApp:
         diagnostics_label = ttk.Label(self.diagnostics_section, textvariable=self.diagnostics, style='Muted.TLabel', wraplength=700)
         diagnostics_label.grid(row=1, sticky='ew')
         body.bind('<Configure>', lambda e: [label.configure(wraplength=max(200, e.width - 56))
-                                          for label in (message_label, sharing_note, banner_label, diagnostics_label, hint, self.calibration_label)])
-        for variable in (self.device, self.voice, self.captions, self.silence, self.threshold, self.no_mtp, *self.server_vars.values()):
+                                          for label in (message_label, sharing_note, banner_label, shortcut_label, diagnostics_label, hint, self.calibration_label)])
+        for variable in (self.device, self.voice, self.captions, self.input_source, self.tts_engine, self.parakeet_model, self.kokoro_voice, self.kokoro_speed, self.silence, self.threshold, self.no_mtp, *self.server_vars.values()):
             variable.trace_add('write', self.settings_changed)
         self.settings_changed()
         root.bind('<Configure>', self.window_changed, add='+')
         root.protocol('WM_DELETE_WINDOW', self.close)
         root.bind('<Control-Return>', lambda _: self.start_services())
-        root.bind('<Control-space>', lambda _: self.pause_resume())
+        root.bind('<Control-space>', lambda _: self.pause_resume() if self.preferences['input_source'] != 'handy' else None)
         root.bind('<Escape>', lambda _: self.worker.send('cancel'))
         root.bind('<MouseWheel>', lambda e: self.advanced_canvas.yview_scroll(-int(e.delta / 120), 'units')
                   if self.advanced_container.winfo_ismapped() else None)
@@ -563,33 +706,89 @@ class DesktopApp:
                 self.discovery_events.put(([], f'Microphone discovery failed: {exc}'))
         threading.Thread(target=scan, name='Microphone discovery', daemon=True).start()
 
+    def preview_voice(self):
+        try:
+            values = self.read_voice_draft()
+        except ValueError as exc:
+            self.voice_readiness.set(str(exc))
+            return
+        if self.preview_button.instate(['disabled']):
+            return
+        self.previewing = True
+        self.voice_readiness.set('Preparing preview…')
+        self.worker.send('preview_voice', voice=values['kokoro_voice'], speed=values['kokoro_speed'])
+        self.settings_changed()
+        self.update_input_controls()
+
+    def stop_voice_preview(self):
+        self.worker.send('stop_preview')
+
+    def read_voice_draft(self):
+        voice = self.voice_choices.get(self.kokoro_voice.get())
+        from kokoro_backend import validate_voice
+        speed = float(self.kokoro_speed.get())
+        validate_voice(voice, speed)
+        return dict(kokoro_voice=voice, kokoro_speed=speed)
+
+    def choose_parakeet_model(self):
+        path = filedialog.askopenfilename(parent=self.root, title='Choose Parakeet GGUF model', filetypes=[('GGUF model', '*.gguf')])
+        if path:
+            self.parakeet_model.set(path)
+            self.parakeet_model_choice.set('Custom GGUF file')
+
+    def select_parakeet_model(self, _event=None):
+        choice = self.parakeet_model_choice.get()
+        if choice == 'Custom GGUF file':
+            if not self.parakeet_model.get() or self.parakeet_model.get().startswith('handy:'):
+                self.parakeet_model.set('')
+            return
+        self.parakeet_model.set('handy:' + choice)
+
     def read_setup(self):
-        if self.device.get() and self.device.get() not in self.devices:
+        if self.input_source.get() != 'handy' and self.device.get() and self.device.get() not in self.devices:
             raise ValueError('Select an available microphone, or refresh the device list.')
         return validate_preferences(dict(device=self.device.get(), silence=float(self.silence.get()),
-            threshold=float(self.threshold.get()), voice=self.voice.get(), captions=self.captions.get()))
+            threshold=float(self.threshold.get()), voice=self.voice.get(), captions=self.captions.get(),
+            input_source=self.input_source.get(), tts_engine=self.tts_engine.get(), parakeet_model=self.parakeet_model.get(), **self.read_voice_draft()))
 
     def settings_changed(self, *_):
+        can_preview = (not self.previewing and not self.applying and not self.advanced_pending and not self.calibrating
+                       and not self.closing and self.phase != 'Loading'
+                       and self.state in ('Stopped', 'Listening', 'Paused', 'Error'))
+        self.preview_button.configure(state='normal' if can_preview else 'disabled')
+        self.stop_preview_button.configure(state='normal' if self.previewing and not self.closing else 'disabled')
         try:
             draft = self.read_setup()
             dirty = draft != self.preferences
         except ValueError:
             dirty = True
         self.settings_state.set('Applying…' if self.applying else 'Unsaved changes' if dirty else 'Applied settings')
-        self.apply_button.configure(state='normal' if dirty and not self.applying and not self.calibrating and not self.closing else 'disabled')
-        self.discard_button.configure(state='normal' if dirty and not self.applying and not self.calibrating and not self.closing else 'disabled')
+        self.apply_button.configure(state='normal' if dirty and not self.applying and not self.calibrating and not self.previewing and not self.closing else 'disabled')
+        self.discard_button.configure(state='normal' if dirty and not self.applying and not self.calibrating and not self.previewing and not self.closing else 'disabled')
         advanced_dirty = self.server_form_values() != self.applied_server_values
         self.server_settings_state.set('Applying…' if self.advanced_pending else 'Unsaved server edits' if advanced_dirty else 'Server settings unchanged')
-        can_apply = advanced_dirty and not self.advanced_pending and self.phase in ('Stopped', 'Error') and not self.running and not self.calibrating and not self.closing
+        can_apply = advanced_dirty and not self.advanced_pending and self.phase in ('Stopped', 'Error') and not self.running and not self.calibrating and not self.previewing and not self.closing
         self.server_apply_button.configure(state='normal' if can_apply else 'disabled')
         self.server_discard_button.configure(state='normal' if advanced_dirty and not self.advanced_pending and not self.closing else 'disabled')
 
     def discard_setup(self):
-        if self.applying or self.calibrating:
+        if self.applying or self.calibrating or self.previewing:
             return
         for variable, key in ((self.device, 'device'), (self.voice, 'voice'), (self.captions, 'captions'),
-                              (self.silence, 'silence'), (self.threshold, 'threshold')):
+                              (self.silence, 'silence'), (self.threshold, 'threshold'),
+                              (self.input_source, 'input_source'), (self.tts_engine, 'tts_engine'),
+                              (self.parakeet_model, 'parakeet_model')):
             variable.set(self.preferences[key])
+        saved_model = self.parakeet_model.get()
+        if saved_model.startswith('handy:'):
+            self.parakeet_model_choice.set(saved_model.removeprefix('handy:'))
+        elif saved_model:
+            self.parakeet_model_choice.set('Custom GGUF file')
+        else:
+            from parakeet_backend import DEFAULT_MODEL
+            self.parakeet_model_choice.set(DEFAULT_MODEL)
+        self.kokoro_voice.set(voice_label(self.preferences['kokoro_voice']))
+        self.kokoro_speed.set(f"{self.preferences['kokoro_speed']:.2f}")
         self.settings_changed()
 
     def server_form_values(self):
@@ -604,7 +803,7 @@ class DesktopApp:
         self.settings_changed()
 
     def apply_setup(self):
-        if self.closing or self.applying or self.calibrating:
+        if self.closing or self.applying or self.calibrating or self.previewing:
             return False
         try:
             values = self.read_setup()
@@ -621,7 +820,7 @@ class DesktopApp:
         return True
 
     def start_services(self, mode='voice'):
-        if self.closing or self.calibrating or self.applying:
+        if self.closing or self.calibrating or self.applying or self.previewing:
             return
         self.recovery_button.grid_remove()
         if self.running:
@@ -630,7 +829,7 @@ class DesktopApp:
                 self.worker.send('restart')
             elif self.state in ('Error', 'Paused'):
                 self.pause_resume()
-        elif mode == 'voice' and (not self.preferences['device'] or self.preferences['device'] not in self.devices):
+        elif mode == 'voice' and self.preferences['input_source'] != 'handy' and (not self.preferences['device'] or self.preferences['device'] not in self.devices):
             self.message.set('Apply an available microphone in Settings, or start a text session.')
             self.show_recovery('microphone_unavailable')
             if not self.settings_open:
@@ -640,7 +839,11 @@ class DesktopApp:
             self.worker.send('start', mode=mode)
 
     def pause_resume(self):
-        if self.closing or self.calibrating or self.applying or not self.running:
+        if self.closing or self.previewing or self.calibrating or self.applying or not self.running:
+            return
+        if self.preferences['input_source'] == 'handy':
+            self.composer.focus_set()
+            self.message.set('Dictate with Handy using Ctrl+Space, then press Enter to send.')
             return
         if self.state in ('Paused', 'Error'):
             if not self.preferences['device'] or self.preferences['device'] not in self.devices:
@@ -671,18 +874,19 @@ class DesktopApp:
 
     def update_input_controls(self):
         idle = self.running and self.phase == 'Running' and self.server_state == 'Ready' and self.state in ('Listening', 'Paused', 'Error')
-        enabled = idle and not self.calibrating and not self.pending_text and not self.applying and not self.closing
+        enabled = idle and not self.previewing and not self.calibrating and not self.pending_text and not self.applying and not self.closing
         self.send_button.configure(state='normal' if enabled and self.composer.get('1.0', 'end-1c').strip() else 'disabled')
         self.composer_hint.set('Sending…' if self.pending_text else
+            'Stop the voice preview to send.' if self.previewing else
             'Finish or cancel the microphone test to send.' if self.calibrating else
             'Start a voice or text session to send a message.' if not self.running else
             'Reconnect the local server to send. Your draft is kept.' if self.server_state != 'Ready' else
             'Finish or stop the current reply to send another message.' if not idle else
             'Enter sends · Shift+Enter adds a line · Uses your speech and screen-sharing settings.')
-        self.calibration_button.configure(state='normal' if self.device.get() in self.devices and not self.calibrating and not self.applying and not self.closing and self.phase != 'Loading' and self.state in ('Stopped', 'Listening', 'Paused', 'Error') else 'disabled')
+        self.calibration_button.configure(state='normal' if self.device.get() in self.devices and not self.previewing and not self.calibrating and not self.applying and not self.closing and self.phase != 'Loading' and self.state in ('Stopped', 'Listening', 'Paused', 'Error') else 'disabled')
         self.calibration_cancel.configure(state='normal' if self.calibrating and not self.closing else 'disabled')
-        self.clear_button.configure(state='normal' if not self.calibrating and not self.closing else 'disabled')
-        self.recovery_button.configure(state='normal' if not self.calibrating and not self.closing else 'disabled')
+        self.clear_button.configure(state='normal' if not self.calibrating and not self.previewing and not self.closing else 'disabled')
+        self.recovery_button.configure(state='normal' if not self.calibrating and not self.previewing and not self.closing else 'disabled')
 
     def send_text(self):
         self.update_input_controls()
@@ -743,7 +947,7 @@ class DesktopApp:
             self.worker.send('appearance', appearance=dict(appearance))
 
     def show_recovery(self, code):
-        actions = dict(microphone_unavailable='Open microphone settings', settings_invalid='Open settings',
+        actions = dict(microphone_unavailable='Open microphone settings', settings_invalid='Open settings', recognition_unavailable='Open settings',
                        microphone_scan_failed='Rescan microphones',
                        server_settings='Open server settings', server_unavailable='Reconnect',
                        reply_failed='Open diagnostics', missing_dependencies='Open diagnostics',
@@ -764,7 +968,7 @@ class DesktopApp:
             return
         if not self.settings_open:
             self.toggle_settings()
-        section = 'Server configuration' if code == 'server_settings' else 'Resources and diagnostics' if code not in ('microphone_unavailable', 'settings_invalid', 'captions_unavailable') else None
+        section = 'Server configuration' if code == 'server_settings' else 'Resources and diagnostics' if code not in ('microphone_unavailable', 'settings_invalid', 'captions_unavailable', 'recognition_unavailable') else None
         if section and not self.sections[section][0].winfo_manager():
             self.toggle_section(section)
         self.root.update_idletasks()
@@ -878,27 +1082,32 @@ class DesktopApp:
                 self.chat.delete(record['start'], record['end'])
                 if record.get('button'):
                     record['button'].destroy()
-                for mark in ('start', 'reply_start', 'reply_end', 'footer', 'end'):
+                for mark in ('start', 'input_start', 'input_end', 'reply_start', 'reply_end', 'footer', 'end'):
                     self.chat.mark_unset(record[mark])
         if not self.conversation.turns:
             self.chat.delete('1.0', 'end')
-            self.chat.insert('end', 'Speak when the microphone says Listening, or type a message below.\nEnable screen sharing when you want Gemma to see your screen.', 'muted')
+            self.chat.insert('end', ('Click the message box and dictate with Handy using Ctrl+Space, then press Enter to send.\n' if self.preferences['input_source'] == 'handy' else 'Speak when the microphone says Listening, or type a message below.\n') + 'Enable screen sharing when you want Gemma to see your screen.', 'muted')
         for key, turn in self.conversation.turns.items():
             record = self.rendered_turns.get(key)
-            signature = (turn['text'], turn['complete'], turn['ended'])
+            signature = (turn['text'], turn['complete'], turn['ended'], turn['input_text'])
             if record and record['signature'] == signature:
                 continue
             if record is None:
                 if not self.rendered_turns:
                     self.chat.delete('1.0', 'end')
                 prefix = 'turn_' + uuid.uuid4().hex
-                record = {mark: prefix + '_' + mark for mark in ('start', 'reply_start', 'reply_end', 'footer', 'end')}
+                record = {mark: prefix + '_' + mark for mark in ('start', 'input_start', 'input_end', 'reply_start', 'reply_end', 'footer', 'end')}
                 self.chat.mark_set(record['start'], 'end-1c')
                 self.chat.mark_gravity(record['start'], 'left')
                 label = 'You · Typed message' if turn['input_kind'] == 'text' else 'You · Voice message'
                 self.chat.insert('end', label + (' · screen shared' if turn['screen'] else '') + '\n', 'voice')
-                if turn['input_kind'] == 'text':
-                    self.chat.insert('end', turn['input_text'] + '\n')
+                self.chat.mark_set(record['input_start'], 'end-1c')
+                self.chat.mark_gravity(record['input_start'], 'left')
+                self.chat.insert('end', turn['input_text'])
+                self.chat.mark_set(record['input_end'], 'end-1c')
+                self.chat.mark_gravity(record['input_end'], 'left')
+                record['input_text'] = turn['input_text']
+                self.chat.insert('end', '\n')
                 self.chat.insert('end', 'Gemma\n', 'assistant')
                 for mark in ('reply_start', 'reply_end', 'footer', 'end'):
                     self.chat.mark_set(record[mark], 'end-1c')
@@ -906,6 +1115,11 @@ class DesktopApp:
                 record['button'] = None
                 record['footer_signature'] = None
                 self.rendered_turns[key] = record
+            if record['input_text'] != turn['input_text']:
+                self.chat.delete(record['input_start'], record['input_end'])
+                self.chat.insert(record['input_start'], turn['input_text'])
+                self.chat.mark_set(record['input_end'], f"{record['input_start']} + {len(turn['input_text'])} chars")
+                record['input_text'] = turn['input_text']
             text = turn['text'] or ('No completed reply.' if turn['ended'] else 'Waiting for Gemma…')
             self.chat.delete(record['reply_start'], record['reply_end'])
             for mark in ('reply_end', 'footer', 'end'):
@@ -979,18 +1193,18 @@ class DesktopApp:
                 self.message.set('Assistant stopped. Click Start assistant to begin again.')
             if changed and self.running and self.server_state == 'Unavailable':
                 self.message.set('Local server unavailable. Click Reconnect to reconnect; this resets conversation context.')
-            busy = self.state in ('Thinking', 'Preparing voice', 'Speaking')
+            busy = self.state in ('Transcribing', 'Thinking', 'Preparing voice', 'Speaking')
             self.cancel_button.configure(state='normal' if busy and not self.calibrating else 'disabled')
-            self.pause_button.configure(text='Resume listening' if self.state in ('Paused', 'Error') else 'Pause listening',
-                                        state='normal' if self.running and not self.calibrating and not self.applying else 'disabled')
+            self.pause_button.configure(text='Dictate with Handy' if self.preferences['input_source'] == 'handy' else 'Resume listening' if self.state in ('Paused', 'Error') else 'Pause listening',
+                                        state='normal' if self.running and not self.previewing and not self.calibrating and not self.applying else 'disabled')
             needs_start = (not self.running or self.phase in ('Stopped', 'Error') or self.state == 'Error'
                            or self.server_state == 'Unavailable')
             label = ('Reconnect' if self.running and self.server_state == 'Unavailable' else
                      'Retry' if self.phase == 'Error' or self.state == 'Error' else 'Start assistant')
-            self.start_button.configure(text=label, state='normal' if needs_start and self.phase != 'Loading' and not self.calibrating and not self.applying else 'disabled')
+            self.start_button.configure(text=label, state='normal' if needs_start and self.phase != 'Loading' and not self.previewing and not self.calibrating and not self.applying else 'disabled')
             if not self.running:
                 self.text_start_button.grid(row=0, column=1, padx=(0, 8))
-                self.text_start_button.configure(state='normal' if self.phase in ('Stopped', 'Error') and not self.calibrating and not self.applying else 'disabled')
+                self.text_start_button.configure(state='normal' if self.phase in ('Stopped', 'Error') and not self.previewing and not self.calibrating and not self.applying else 'disabled')
             else:
                 self.text_start_button.grid_remove()
             if needs_start:
@@ -1017,6 +1231,9 @@ class DesktopApp:
             if event.get('state') == 'Listening' and not event.get('detail'):
                 self.message.set('Ready. Speak naturally; Gemma pauses the microphone while replying.')
         elif kind == 'failure':
+            if event.get('action') in ('preview_voice', 'stop_preview'):
+                self.previewing = False
+                self.voice_readiness.set(event.get('detail', 'Preview failed'))
             self.message.set(event.get('detail', 'An operation failed.'))
             self.show_recovery(event.get('code', 'diagnostics'))
             if event.get('kind') == 'settings' or event.get('action') == 'preferences':
@@ -1031,6 +1248,13 @@ class DesktopApp:
                 self.pending_text = None
             self.settings_changed()
             self.update_input_controls()
+        elif kind == 'preview':
+            self.previewing = event.get('state') == 'started'
+            self.voice_readiness.set(event.get('detail') or ('Playing preview…' if self.previewing else 'Preview stopped. Your settings have not been changed.'))
+            self.settings_changed()
+            self.update_input_controls()
+        elif kind == 'voice_runtime':
+            self.voice_readiness.set(event.get('detail', ''))
         elif kind in ('preferences_applied', 'configured'):
             if kind == 'preferences_applied':
                 self.preferences = dict(event.get('preferences') or self.pending_preferences or self.preferences)
@@ -1054,6 +1278,7 @@ class DesktopApp:
             self.recovery_button.grid_remove()
             self.update_input_controls()
         elif kind == 'assistant_stopped':
+            self.previewing = False
             self.pending_text = None
             if self.applying:
                 self.applying = False
@@ -1092,7 +1317,24 @@ class DesktopApp:
             self.message.set('Services stopped. Close and reopen the app to restart.')
             self.running = False
 
+    def request_shortcut_stop(self):
+        """Called by the keyboard hook; Tk must only be accessed by poll()."""
+        self.shortcut_stop_requested.set()
+
+    def apply_shortcut_stop(self):
+        if self.shortcut_stop_requested.is_set():
+            self.shortcut_stop_requested.clear()
+            if not self.closing:
+                # Use the actual button, including its enabled-state guard.
+                self.cancel_button.invoke()
+
     def poll(self):
+        if self.shortcut:
+            status = self.shortcut.status
+            if self.bubble_shortcut:
+                status += '\n' + self.bubble_shortcut.status
+            if self.shortcut_status.get() != status:
+                self.shortcut_status.set(status)
         try:
             while True:
                 devices, error = self.discovery_events.get_nowait()
@@ -1101,6 +1343,13 @@ class DesktopApp:
                 self.devices = devices
                 self.device_select.configure(values=devices)
                 selected = self.device.get()
+                if self.preferences['input_source'] == 'handy':
+                    if self.auto_start:
+                        self.start_services('text' if getattr(self.args, 'text_only', False) else 'voice')
+                    self.auto_start = False
+                    self.settings_changed()
+                    self.update_input_controls()
+                    continue
                 if selected and selected not in devices:
                     self.device.set('')
                     self.worker.send('pause')
@@ -1133,6 +1382,7 @@ class DesktopApp:
                 self.handle_event(self.worker.output.get_nowait())
         except queue.Empty:
             pass
+        self.apply_shortcut_stop()
         self.render_conversation()
         if self.closing and self.worker.closed.is_set():
             self.root.destroy()
@@ -1147,6 +1397,10 @@ class DesktopApp:
             self.geometry_timer = None
         self.remember_window()
         self.closing = True
+        if self.shortcut:
+            self.shortcut.close()
+        if self.bubble_shortcut:
+            self.bubble_shortcut.close()
         self.message.set('Closing the assistant and services started by this app…')
         for button in (self.start_button, self.pause_button, self.cancel_button, self.apply_button, self.refresh_button, self.clear_button, self.share_button, self.settings_button, self.back_button, self.text_start_button, self.send_button, self.export_button, self.discard_button, self.server_apply_button, self.server_discard_button, self.calibration_button, self.calibration_cancel, self.recovery_button):
             button.configure(state='disabled')
@@ -1160,11 +1414,26 @@ def run_desktop(args):
         except (AttributeError, OSError):
             pass
     root = tk.Tk()
-    app = DesktopApp(root, args)
+    app = None
+    shortcut = None
+    bubble_shortcut = None
     try:
+        app = DesktopApp(root, args)
+        shortcut = GlobalStopShortcut(app.request_shortcut_stop)
+        app.shortcut = shortcut
+        shortcut.start()
+        bubble_shortcut = GlobalStopShortcut(lambda: app.worker.send('toggle_bubble'), key=0x41)
+        app.bubble_shortcut = bubble_shortcut
+        bubble_shortcut.start()
+        app.shortcut_status.set(shortcut.status)
         root.mainloop()
     finally:
-        if not app.closing:
-            app.close()
-        app.worker.thread.join(timeout=12)
+        if bubble_shortcut:
+            bubble_shortcut.close()
+        if shortcut:
+            shortcut.close()
+        if app:
+            if not app.closing:
+                app.close()
+            app.worker.thread.join(timeout=12)
     return 0

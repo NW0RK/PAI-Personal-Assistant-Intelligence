@@ -1,0 +1,11 @@
+
+.venv-kokoro/
+voices/kokoro-v1.0.onnx
+voices/voices-v1.0.bin
+media/kokoro-preview.wav
+media/parakeet-test.wav
+.kokoro-tuning.json
+media/.kokoro-*.wav
+media/preview-*.wav
+media/kokoro-benchmark-*.wav
+media/kokoro-legacy-bench.wav

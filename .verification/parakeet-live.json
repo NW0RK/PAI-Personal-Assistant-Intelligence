@@ -1,0 +1,34 @@
+{
+  "turns": [
+    {
+      "voice": "af_heart",
+      "speed": 1.1,
+      "worker_pid": 27844,
+      "transcription_seconds": 0.617,
+      "to_first_text_seconds": 0.432,
+      "total_seconds": 4.942,
+      "microphone_resumed": true
+    },
+    {
+      "voice": "af_bella",
+      "speed": 1.0,
+      "worker_pid": 27844,
+      "transcription_seconds": 0.213,
+      "to_first_text_seconds": 0.369,
+      "total_seconds": 4.342,
+      "microphone_resumed": true
+    },
+    {
+      "voice": "bf_emma",
+      "speed": 1.25,
+      "worker_pid": 27844,
+      "transcription_seconds": 0.214,
+      "to_first_text_seconds": 0.369,
+      "total_seconds": 4.679,
+      "microphone_resumed": true
+    }
+  ],
+  "microphone_bytes_received": 79968,
+  "preview_restored_microphone_without_history": true,
+  "cancelled_preview_did_not_play": true
+}

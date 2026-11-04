@@ -10,6 +10,8 @@ import sys
 import threading
 import tkinter as tk
 from tkinter import ttk
+from PIL import ImageTk
+from caption_rendering import CaptionRenderer, CaptionPages, CaptionAnimator, CaptionVisibility, CAPTION_COLORS, CAPTION_OPACITY
 from ui_theme import COLORS, install_theme
 from desktop_helpers import caption_geometry, work_areas
 from app_settings import POSITIONS
@@ -57,14 +59,25 @@ class SpeechOverlay:
         except (BrokenPipeError, OSError, ValueError):
             pass  # A closed caption window must not interrupt voice playback.
 
-    def show(self, text, duration=None):
-        self._send({"action": "show", "text": text, "duration": duration})
+    def show(self, text, duration=None, page_duration=None, full_reply=False):
+        command = {"action": "show", "text": text, "duration": duration}
+        if full_reply:
+            command['full_reply'] = True
+        if page_duration is not None:
+            command["page_duration"] = page_duration
+        self._send(command)
+
+    def linger(self, duration=8):
+        self._send({"action": "linger", "duration": duration})
 
     def position(self, position):
         self._send({"action": "position", "position": position})
 
     def hide(self):
         self._send({"action": "hide"})
+
+    def toggle(self):
+        self._send({"action": "toggle"})
 
     def status(self, state, detail=""):
         self._send({"action": "status", "state": state, "detail": detail})
@@ -100,21 +113,31 @@ class SpeechOverlay:
 
 def run_overlay(demo=False, captions_only=False, position="Top left"):
     caption_position = position
+    if os.name == 'nt':
+        try:
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except (AttributeError, OSError):
+            pass
     root = tk.Tk()
     root.withdraw()
     install_theme(root)
     root.title("Gemma Live captions")
     root.overrideredirect(True)
-    root.configure(bg=COLORS["panel"])
+    root.configure(bg=CAPTION_COLORS["background"])
     root.attributes("-topmost", True)
-    root.attributes("-alpha", 0.82)
-    width = min(640, max(240, root.winfo_screenwidth() - 48))
-    caption = tk.Label(root, text="", font=("Segoe UI", 18),
-                       fg=COLORS["text"], bg=COLORS["panel"], justify="left",
-                       anchor="nw", wraplength=width - 40, padx=20, pady=16)
-    caption.pack(fill="both", expand=True)
+    renderer = CaptionRenderer(work_areas(root)[0], root.winfo_fpixels('1p'))
+    width = renderer.width
+    surface = None
+    if os.name == 'nt':
+        from caption_window import CaptionWindow
+        surface = CaptionWindow(position, lambda: work_areas(root)[0], exclude_capture=not demo)
+        root.caption_surface = surface
+    else:
+        root.attributes("-alpha", CAPTION_OPACITY)
+        caption = tk.Label(root, bg=CAPTION_COLORS["background"], borderwidth=0, highlightthickness=0,
+                           padx=0, pady=0)
+        caption.pack(fill="both", expand=True)
     commands = queue.Queue()
-    hide_timer = None
     panel = tk.Toplevel(root)
     if captions_only:
         panel.withdraw()
@@ -149,40 +172,31 @@ def run_overlay(demo=False, captions_only=False, position="Top left"):
         user32.SetWindowDisplayAffinity.argtypes = [ctypes.c_void_p, ctypes.c_uint]
         user32.SetWindowDisplayAffinity(user32.GetParent(panel.winfo_id()), 0x11)
 
-    def hide():
-        nonlocal hide_timer
-        if hide_timer is not None:
-            root.after_cancel(hide_timer)
-            hide_timer = None
-        root.withdraw()
-
-    def show(text, duration=None):
-        nonlocal hide_timer
-        hide()
-        if not text.strip():
+    def display(image):
+        if surface:
+            surface.display(image)
             return
-        caption.configure(text=text)
+        # Keep the PhotoImage alive for as long as Tk displays it.
+        caption.image = ImageTk.PhotoImage(image, master=root)
+        caption.configure(image=caption.image)
         root.update_idletasks()
-        height = caption.winfo_reqheight()
-        x, y, w, h = caption_geometry(caption_position, width, height, work_areas(root)[0])
+        height = image.height
+        x, y, w, h = caption_geometry(caption_position, image.width, height, work_areas(root)[0])
         root.geometry(f"{w}x{h}{x:+d}{y:+d}")
-        if os.name == "nt":
-            # Keep captions out of the taskbar and let clicks reach the app below.
-            user32 = ctypes.windll.user32
-            user32.GetParent.argtypes = [ctypes.c_void_p]
-            user32.GetParent.restype = ctypes.c_void_p
-            hwnd = user32.GetParent(root.winfo_id())
-            user32.GetWindowLongW.argtypes = [ctypes.c_void_p, ctypes.c_int]
-            user32.SetWindowLongW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_long]
-            style = user32.GetWindowLongW(hwnd, -20)
-            user32.SetWindowLongW(hwnd, -20, style | 0x08000000 | 0x20 | 0x80)
-            # Avoid feeding the assistant's captions back into screen capture.
-            user32.SetWindowDisplayAffinity.argtypes = [ctypes.c_void_p, ctypes.c_uint]
-            if not demo:
-                user32.SetWindowDisplayAffinity(hwnd, 0x11)
         root.deiconify()
-        if duration is not None:
-            hide_timer = root.after(int(duration * 1000), hide)
+
+    visibility = CaptionVisibility(display, surface.hide if surface else root.withdraw)
+    animator = CaptionAnimator(root, renderer, visibility.display, visibility.withdraw)
+    pages = CaptionPages(root, renderer, animator.show, animator.hide)
+    show, hide = pages.show, pages.hide
+
+    def cleanup(event):
+        if event.widget == root:
+            pages.cancel()
+            animator.cancel()
+            if surface:
+                surface.close()
+    root.bind('<Destroy>', cleanup, add='+')
 
     def read_commands():
         for line in sys.stdin:
@@ -203,13 +217,21 @@ def run_overlay(demo=False, captions_only=False, position="Top left"):
                     return
                 if action == "position" and command.get("position") in POSITIONS:
                     caption_position = command["position"]
-                    if root.winfo_ismapped():
-                        x, y, w, h = caption_geometry(caption_position, width, root.winfo_height(), work_areas(root)[0])
+                    if surface:
+                        surface.reposition(caption_position)
+                    elif root.winfo_ismapped():
+                        x, y, w, h = caption_geometry(caption_position, root.winfo_width(), root.winfo_height(), work_areas(root)[0])
                         root.geometry(f"{w}x{h}{x:+d}{y:+d}")
                 elif action == "hide":
                     hide()
+                    visibility.clear()
+                elif action == "toggle":
+                    visibility.toggle()
                 elif action == "show":
-                    show(command.get("text", ""), command.get("duration"))
+                    show(command.get("text", ""), command.get("duration"), command.get("page_duration"),
+                         full_reply=command.get('full_reply', False))
+                elif action == "linger":
+                    pages.linger(command.get("duration", 8))
                 elif action == "status":
                     if captions_only:
                         continue
@@ -217,7 +239,7 @@ def run_overlay(demo=False, captions_only=False, position="Top left"):
                     state_text.set(state)
                     detail_text.set(command.get("detail", ""))
                     pause.configure(text="Resume listening" if state in ("Paused", "Error") else "Pause listening")
-                    cancel.configure(state="normal" if state in ("Thinking", "Preparing voice", "Speaking") else "disabled")
+                    cancel.configure(state="normal" if state in ("Transcribing", "Thinking", "Preparing voice", "Speaking") else "disabled")
         except queue.Empty:
             pass
         root.after(30, poll)
@@ -230,7 +252,13 @@ def run_overlay(demo=False, captions_only=False, position="Top left"):
         threading.Thread(target=read_commands, daemon=True).start()
         root.after(30, poll)
         print(json.dumps({"event": "ready"}), flush=True)
-    root.mainloop()
+    try:
+        root.mainloop()
+    finally:
+        pages.cancel()
+        animator.cancel()
+        if surface:
+            surface.close()
 
 
 if __name__ == "__main__":

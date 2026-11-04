@@ -18,7 +18,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_MODELS = Path.home() / '.lmstudio/models/lmstudio-community/gemma-4-12B-it-QAT-GGUF'
-STATES = ('Starting', 'Listening', 'Thinking', 'Preparing voice', 'Speaking', 'Paused', 'Error')
+STATES = ('Starting', 'Listening', 'Transcribing', 'Thinking', 'Preparing voice', 'Speaking', 'Paused', 'Error')
 CONTROL_BAR = '[ Enter: Start all ]  [ P: Pause/Resume ]  [ C: Cancel reply ]  [ Q: Quit ]'
 
 
@@ -157,7 +157,18 @@ class Supervisor:
                        'Playback': 'OK' if shutil.which('ffplay') else 'Unavailable (captions only)',
                        'Voice model': 'OK' if all((ROOT / 'voices' / (live.PIPER_MODEL + ext)).is_file()
                                                  for ext in ('.onnx', '.onnx.json')) else 'Unavailable (captions only)'}
-        return getattr(self.args, 'text_only', False) or self.checks['FFmpeg'] == 'OK'
+        from voice_backends import kokoro_ready
+        self.checks['Voice input'] = getattr(self.args, 'input_source', 'gemma')
+        if getattr(self.args, 'input_source', 'gemma') == 'parakeet':
+            from parakeet_backend import check_ready, resolve_model
+            try:
+                check_ready(getattr(self.args, 'parakeet_model', ''))
+                self.checks['Recognition'] = 'Parakeet CPU ready: ' + resolve_model(getattr(self.args, 'parakeet_model', ''))
+            except ValueError as exc:
+                self.checks['Recognition'] = str(exc)
+        if getattr(self.args, 'tts_engine', 'piper') == 'kokoro':
+            self.checks['Voice model'] = 'Kokoro ready' if kokoro_ready() else 'Kokoro unavailable (choose Piper in Settings)'
+        return getattr(self.args, 'input_source', 'gemma') == 'handy' or getattr(self.args, 'text_only', False) or self.checks['FFmpeg'] == 'OK'
 
     def start(self):
         if self.quitting:
@@ -215,6 +226,11 @@ class Supervisor:
                    '--server-url', self.url, '--device', self.args.device,
                    '--speech-mode', self.args.speech_mode,
                    '--silence', str(self.args.silence), '--threshold', str(self.args.threshold)]
+        command += ['--input-source', getattr(self.args, 'input_source', 'gemma'),
+                    '--tts-engine', getattr(self.args, 'tts_engine', 'piper')]
+        command += ['--kokoro-voice', getattr(self.args, 'kokoro_voice', 'af_heart'),
+                    '--kokoro-speed', str(getattr(self.args, 'kokoro_speed', 1.1))]
+        command += ['--parakeet-model', getattr(self.args, 'parakeet_model', '')]
         if getattr(self.args, 'text_only', False):
             command.append('--text-only')
         command += ['--caption-position', getattr(self.args, 'caption_position', 'Top left')]
@@ -275,8 +291,8 @@ class Supervisor:
                     self.state = event['state']
                     self.notice = event['detail']
             if isinstance(event, dict) and event.get('event') in (
-                    'status', 'turn_started', 'partial', 'reply', 'turn_finished', 'failure',
-                    'microphone', 'screen_sharing', 'cleared', 'configured'):
+                    'status', 'turn_started', 'transcript', 'partial', 'reply', 'turn_finished', 'failure',
+                    'microphone', 'screen_sharing', 'cleared', 'configured', 'preview', 'voice_runtime'):
                 self.updates.put(event)
             elif not isinstance(event, dict) or event.get('event') != 'timing':
                 self.logs.append(line)
@@ -378,6 +394,11 @@ def parse_args(argv=None):
     parser.add_argument('--speech-mode', choices=('streamed', 'full'), default='streamed')
     parser.add_argument('--no-tts', action='store_true')
     parser.add_argument('--tts', dest='no_tts', action='store_false')
+    parser.add_argument('--input-source', choices=('parakeet', 'handy', 'gemma'), default='parakeet')
+    parser.add_argument('--parakeet-model', default='')
+    parser.add_argument('--kokoro-voice', default='af_heart')
+    parser.add_argument('--kokoro-speed', type=float, default=1.1)
+    parser.add_argument('--tts-engine', choices=('kokoro', 'piper'), default='kokoro')
     parser.add_argument('--piper-path')
     parser.add_argument('--text-only', action='store_true', help='Start a text session without opening a microphone')
     parser.add_argument('--device', default='Microphone (fifine Microphone)')
@@ -394,8 +415,15 @@ def parse_args(argv=None):
     flags = {arg.split('=')[0] for arg in passed}
     args.preference_overrides = {key for key, options in {
         'device': ('--device',), 'silence': ('--silence',), 'threshold': ('--threshold',),
-        'voice': ('--tts', '--no-tts'), 'captions': ('--overlay', '--no-overlay')
+        'voice': ('--tts', '--no-tts'), 'captions': ('--overlay', '--no-overlay'),
+        'kokoro_voice': ('--kokoro-voice',), 'kokoro_speed': ('--kokoro-speed',),
+        'input_source': ('--input-source',), 'parakeet_model': ('--parakeet-model',), 'tts_engine': ('--tts-engine',)
     }.items() if flags.intersection(options)}
+    if args.terminal:
+        if '--input-source' not in flags:
+            args.input_source = 'gemma'
+        if '--tts-engine' not in flags:
+            args.tts_engine = 'piper'
     args.desktop = not args.terminal
     if (not 1 <= args.port <= 65535 or args.ctx <= 0
             or not math.isfinite(args.startup_timeout) or args.startup_timeout <= 0):
@@ -404,6 +432,11 @@ def parse_args(argv=None):
         parser.error('Silence must be between 0.1 and 10 seconds')
     if not math.isfinite(args.threshold) or not 0.0001 <= args.threshold <= 0.5:
         parser.error('Threshold must be between 0.0001 and 0.5')
+    from kokoro_backend import validate_voice
+    try:
+        validate_voice(args.kokoro_voice, args.kokoro_speed)
+    except ValueError as exc:
+        parser.error(str(exc))
     return args
 
 
