@@ -9,7 +9,7 @@ import tempfile
 
 DEFAULTS = dict(device="", silence=1.0, threshold=0.01, voice=True, captions=True,
                 input_source='parakeet', tts_engine='kokoro', parakeet_model='',
-                kokoro_voice='af_heart', kokoro_speed=1.1)
+                kokoro_voice='af_heart', kokoro_speed=1.1, google_search=False, windows_shell=False)
 
 
 def settings_path():
@@ -33,7 +33,7 @@ def validate_preferences(values):
         raise ValueError('Choose Kokoro or Piper for replies.')
     from kokoro_backend import validate_voice
     validate_voice(result['kokoro_voice'], result['kokoro_speed'])
-    for key in ("voice", "captions"):
+    for key in ("voice", "captions", "google_search", "windows_shell"):
         if not isinstance(result[key], bool):
             raise ValueError(f"{key} must be enabled or disabled.")
     for key, lower, upper in (("silence", 0.1, 10), ("threshold", 0.0001, 0.5)):

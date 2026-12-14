@@ -1,9 +1,13 @@
 """Small UI utilities and a bounded, model-free microphone calibration."""
 import ctypes
+from html import escape
 import math
 import os
+import re
 import threading
 import time
+
+from windows_shell import OUTCOME_LABELS, SHELL_NAMES
 
 
 def work_areas(root):
@@ -50,13 +54,49 @@ def caption_geometry(position, width, height, area, margin=24):
     return clamp_geometry([x, y, width, height], [area])
 
 
+def terminal_title(shell):
+    outcome = OUTCOME_LABELS[shell["outcome"]]
+    if "exit_code" in shell:
+        outcome += f" (exit code {shell['exit_code']})"
+    return f"{SHELL_NAMES[shell['shell']]} · {outcome}"
+
+
+def terminal_output(shell):
+    for field, label in (("stdout", "Output"), ("stderr", "Error output"), ("detail", "Launch error")):
+        value = shell.get(field)
+        if not value:
+            continue
+        value = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", value)
+        value = value.replace("\r\n", "\n").replace("\r", "\n").rstrip("\n")
+        value = "".join(char for char in value if char.isprintable() or char in "\t\n")
+        if shell.get(field + "_truncated"):
+            label += " (truncated)"
+        yield field, label, value
+
+
 def markdown_conversation(turns):
     parts = ['# Gemma Live conversation', '']
     for turn in turns.values():
         parts.extend(['## You', '', turn.get('input_text') or (' ' if turn.get('input_kind') == 'text' else '*Voice message (no transcript)*'), ''])
         if turn.get('screen'):
             parts.extend(['*Screen shared with this message.*', ''])
-        parts.extend(['## Gemma', '', turn['text'] or '*No reply.*', ''])
+        parts.extend(['## Gemma', ''])
+        if shell := turn.get('shell'):
+            parts.extend([terminal_title(shell), '', 'Command', ''])
+            parts.extend('    ' + line for line in shell['command'].splitlines())
+            parts.append('')
+            for _, label, value in terminal_output(shell):
+                parts.extend([label, ''])
+                parts.extend('    ' + line for line in value.split('\n'))
+                parts.append('')
+        if turn['text'] or not turn.get('sources'):
+            parts.extend([turn['text'] or '*No reply.*', ''])
+        for source in turn.get('sources', []):
+            label = 'Image source' if source.get('image') else 'Source'
+            title = escape(source['title']).replace('\\', '\\\\').replace('[', '\\[').replace(']', '\\]')
+            parts.append(f"- {label} · [{title}](<{source['url']}>)")
+        if turn.get('sources'):
+            parts.append('')
         if not turn['complete']:
             parts.extend(['*Incomplete reply.*', ''])
     return '\n'.join(parts)

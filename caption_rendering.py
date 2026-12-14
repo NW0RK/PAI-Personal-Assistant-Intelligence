@@ -38,6 +38,23 @@ class CaptionRenderer:
         self.line_height = math.ceil((ascent + descent) / self.scale + 5 * dpi_scale)
         self.text_width = max(1, self.width - 2 * self.padding)
         self.lines_per_page = max(1, (self.max_height - 2 * self.padding) // self.line_height)
+        self.photo = None
+
+    def with_photo(self, photo, full_reply=False, *, has_text=True):
+        layout = copy.copy(self)
+        caption_space = self.padding + self.line_height if has_text else 0
+        width = max(1, min(1120, self.available_width * 2 // 3) - 2 * self.padding)
+        height = max(1, min(720, self.available_height * 2 // 3,
+                            self.available_height - 2 * self.padding - caption_space))
+        scale = min(width / photo.width, height / photo.height)
+        size = tuple(max(1, round(dimension * scale)) for dimension in photo.size)
+        layout.photo = photo.resize(size, Image.Resampling.LANCZOS)
+        photo_width = layout.photo.width + 2 * self.padding
+        layout.width = min(self.available_width, max(self.width, photo_width) if has_text else photo_width)
+        layout.text_width = max(1, layout.width - 2 * self.padding)
+        layout.max_height = self.available_height if full_reply else min(self.available_height, self.max_height + layout.photo.height)
+        layout.lines_per_page = max(1, (layout.max_height - 3 * self.padding - layout.photo.height) // self.line_height)
+        return layout
 
     def fits(self, text):
         return self.font.getlength(text) <= self.text_width * self.scale
@@ -89,14 +106,18 @@ class CaptionRenderer:
                 for i in range(0, len(lines), self.lines_per_page)]
 
     def render(self, page):
-        height = min(self.max_height, 2 * self.padding + self.line_height * len(page.split('\n')))
+        lines = page.split('\n') if page or self.photo is None else []
+        offset = self.photo.height + (self.padding if lines else 0) if self.photo else 0
+        height = min(self.max_height, 2 * self.padding + offset + self.line_height * len(lines))
         s = self.scale
         image = Image.new('RGB', (self.width * s, height * s), CAPTION_COLORS['background'])
         draw = ImageDraw.Draw(image)
-        for index, line in enumerate(page.split('\n')):
-            draw.text((self.padding * s, (self.padding + index * self.line_height) * s),
+        for index, line in enumerate(lines):
+            draw.text((self.padding * s, (self.padding + offset + index * self.line_height) * s),
                       line, font=self.font, fill=CAPTION_COLORS['text'], anchor='lt')
         image = image.resize((self.width, height), Image.Resampling.LANCZOS).convert('RGBA')
+        if self.photo:
+            image.paste(self.photo, ((self.width - self.photo.width) // 2, self.padding))
         image.putalpha(self.corner_mask(height))
         return image
 
@@ -220,6 +241,7 @@ class CaptionPages:
         self.scheduler, self.renderer = scheduler, renderer
         self.display, self.withdraw = display, withdraw
         self.timer = None
+        self.photo = None
 
     def cancel(self):
         if self.timer is not None:
@@ -228,6 +250,7 @@ class CaptionPages:
 
     def hide(self):
         self.cancel()
+        self.photo = None
         self.withdraw()
 
     def expire(self):
@@ -236,10 +259,13 @@ class CaptionPages:
 
     def show(self, text, duration=None, page_duration=None, full_reply=False):
         self.cancel()
-        if not text.strip():
+        if not text.strip() and self.photo is None:
             self.withdraw()
             return
-        renderer = self.renderer.expanded(text) if full_reply else self.renderer
+        if self.photo is not None:
+            renderer = self.renderer.with_photo(self.photo, full_reply, has_text=bool(text.strip()))
+        else:
+            renderer = self.renderer.expanded(text) if full_reply else self.renderer
         pages = renderer.pages(text)
         times = page_durations(pages, page_duration if page_duration is not None else duration)
 

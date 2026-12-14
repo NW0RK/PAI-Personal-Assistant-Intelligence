@@ -1,7 +1,9 @@
 """Translucent desktop captions, isolated from the audio processing loop."""
 
 import argparse
+import base64
 import ctypes
+import io
 import json
 import os
 import queue
@@ -10,7 +12,7 @@ import sys
 import threading
 import tkinter as tk
 from tkinter import ttk
-from PIL import ImageTk
+from PIL import Image, ImageTk
 from caption_rendering import CaptionRenderer, CaptionPages, CaptionAnimator, CaptionVisibility, CAPTION_COLORS, CAPTION_OPACITY
 from ui_theme import COLORS, install_theme
 from desktop_helpers import caption_geometry, work_areas
@@ -69,6 +71,9 @@ class SpeechOverlay:
 
     def linger(self, duration=8):
         self._send({"action": "linger", "duration": duration})
+
+    def show_image(self, image, text):
+        self._send({"action": "show_image", "image": base64.b64encode(image).decode("ascii"), "text": text})
 
     def position(self, position):
         self._send({"action": "position", "position": position})
@@ -187,7 +192,15 @@ def run_overlay(demo=False, captions_only=False, position="Top left"):
 
     visibility = CaptionVisibility(display, surface.hide if surface else root.withdraw)
     animator = CaptionAnimator(root, renderer, visibility.display, visibility.withdraw)
-    pages = CaptionPages(root, renderer, animator.show, animator.hide)
+
+    def display_page(frame):
+        if pages.photo is None:
+            animator.show(frame)
+        else:
+            animator.cancel()
+            visibility.display(frame)
+
+    pages = CaptionPages(root, renderer, display_page, animator.hide)
     show, hide = pages.show, pages.hide
 
     def cleanup(event):
@@ -230,6 +243,13 @@ def run_overlay(demo=False, captions_only=False, position="Top left"):
                 elif action == "show":
                     show(command.get("text", ""), command.get("duration"), command.get("page_duration"),
                          full_reply=command.get('full_reply', False))
+                elif action == "show_image":
+                    try:
+                        with Image.open(io.BytesIO(base64.b64decode(command["image"], validate=True)), formats=("JPEG",)) as photo:
+                            pages.photo = photo.copy()
+                    except (OSError, ValueError, Image.DecompressionBombError):
+                        pages.photo = None
+                    show(command.get("text", ""))
                 elif action == "linger":
                     pages.linger(command.get("duration", 8))
                 elif action == "status":

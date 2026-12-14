@@ -9,6 +9,7 @@ import threading
 import time
 import tkinter as tk
 import uuid
+import webbrowser
 from tkinter import ttk, filedialog
 
 from app_settings import (load_preferences, save_preferences, validate_preferences,
@@ -16,8 +17,10 @@ from app_settings import (load_preferences, save_preferences, validate_preferenc
 from launch_gemma import Supervisor, memory_status
 from ui_theme import COLORS, SPACE, install_theme
 from kokoro_backend import english_voices, voice_label, SPEEDS
-from desktop_helpers import Calibration, clamp_geometry, work_areas, markdown_conversation
+from desktop_helpers import Calibration, clamp_geometry, work_areas, markdown_conversation, terminal_title, terminal_output
 from global_shortcut import GlobalStopShortcut
+from google_search import SETUP, api_key, https_url
+from windows_shell import OUTPUT_FIELDS
 
 
 def apply_preferences(args, preferences):
@@ -31,6 +34,8 @@ def apply_preferences(args, preferences):
     args.threshold = preferences['threshold']
     args.no_tts = not preferences['voice']
     args.no_overlay = not preferences['captions']
+    args.google_search = preferences.get('google_search', False)
+    args.windows_shell = preferences.get('windows_shell', False)
 
 
 def initial_preferences(args):
@@ -38,7 +43,9 @@ def initial_preferences(args):
     overrides = dict(device=args.device, silence=args.silence, threshold=args.threshold,
                      voice=not args.no_tts, captions=not args.no_overlay,
                      input_source=args.input_source, tts_engine=args.tts_engine, parakeet_model=args.parakeet_model,
-                     kokoro_voice=args.kokoro_voice, kokoro_speed=args.kokoro_speed)
+                     kokoro_voice=args.kokoro_voice, kokoro_speed=args.kokoro_speed,
+                     google_search=getattr(args, 'google_search', False),
+                     windows_shell=getattr(args, 'windows_shell', False))
     for key in args.preference_overrides:
         values[key] = overrides[key]
     return validate_preferences(values), warning
@@ -57,6 +64,8 @@ class Conversation:
         elif kind == 'assistant_stopped':
             for turn in self.turns.values():
                 turn['ended'] = True
+                if turn.get('shell', {}).get('outcome') == 'running':
+                    turn['shell'] = {**turn['shell'], 'outcome': 'interrupted'}
         elif kind == 'turn_started':
             self.turns[event['turn_id']] = dict(text='', complete=False, ended=False,
                                               screen=event.get('screen_sharing', False),
@@ -68,6 +77,12 @@ class Conversation:
             if turn is None or turn['ended']:
                 return
             turn['input_text'] = event.get('text', '')
+        elif kind == 'shell':
+            turn = self.turns.get(event.get('turn_id'))
+            if turn is None or turn['ended']:
+                return
+            fields = ('shell', 'command', 'outcome', 'exit_code', *OUTPUT_FIELDS)
+            turn['shell'] = {key: event[key] for key in fields if key in event}
         elif kind in ('partial', 'reply', 'turn_finished'):
             turn = self.turns.get(event.get('turn_id'))
             if turn is None or (turn['ended'] and kind != 'turn_finished'):
@@ -79,6 +94,8 @@ class Conversation:
             turn['text'] = event.get('text', '')
             if kind != 'partial':
                 turn['complete'] = event.get('complete', False)
+            if kind == 'reply' and event.get('sources'):
+                turn['sources'] = [source for source in event['sources'] if https_url(source.get('url'))]
             if kind == 'turn_finished':
                 turn['ended'] = True
         else:
@@ -508,6 +525,9 @@ class DesktopApp:
         self.chat.tag_configure('voice', foreground=c['muted'], spacing1=18, spacing3=8)
         self.chat.tag_configure('assistant', foreground=c['accent'], font=('Segoe UI', 11, 'bold'), spacing3=6)
         self.chat.tag_configure('muted', foreground=c['muted'])
+        self.chat.tag_configure('shell_command', foreground=c['accent'], font=('Consolas', 10))
+        self.chat.tag_configure('shell_output', foreground='#B4E5A8', font=('Consolas', 10))
+        self.chat.tag_configure('shell_error', foreground=c['error'], font=('Consolas', 10))
         self.jump_button = ttk.Button(chat_header, text='Jump to latest', style='Quiet.TButton', command=self.jump_latest)
         composer_row = ttk.Frame(self.chat_frame, style='Panel.TFrame')
         composer_row.grid(row=3, column=0, columnspan=2, sticky='ew', pady=(12, 0))
@@ -623,6 +643,21 @@ class DesktopApp:
         self.voice_readiness = tk.StringVar(master=self.root, value='Previews use your selections without saving them.')
         ttk.Label(setup, textvariable=self.voice_readiness, style='Muted.TLabel', wraplength=500).grid(row=21, column=0, columnspan=2, sticky='w', pady=(6, 0))
         self.speech_section = self.make_section('Speech detection', 1)
+        search_setup = ttk.LabelFrame(self.advanced, text='Web and images', padding=12)
+        search_setup.grid(row=2, sticky='ew', pady=(0, 12))
+        self.google_search = tk.BooleanVar(master=self.root, value=self.preferences['google_search'])
+        ttk.Checkbutton(search_setup, text='Google Search', variable=self.google_search).pack(anchor='w')
+        search_hint = ttk.Label(search_setup, style='Muted.TLabel', wraplength=500,
+                                text='When enabled, relevant search queries are sent to SerpApi. '
+                                     + ('SerpApi key is set.' if api_key() else SETUP))
+        search_hint.pack(anchor='w', pady=(4, 0))
+        shell_setup = ttk.LabelFrame(self.advanced, text='Windows shell', padding=12)
+        shell_setup.grid(row=5, sticky='ew', pady=(0, 12))
+        self.windows_shell = tk.BooleanVar(master=self.root, value=self.preferences['windows_shell'])
+        ttk.Checkbutton(shell_setup, text='Automatic Windows shell access', variable=self.windows_shell).pack(anchor='w')
+        ttk.Label(shell_setup, style='Muted.TLabel', wraplength=500,
+                  text='Gemma can run PowerShell and Command Prompt commands automatically '
+                       'with your Windows account’s permissions. Apply changes to save your choice.').pack(anchor='w', pady=(4, 0))
         self.server_section = self.make_section('Server configuration', 3)
         self.speech_section.columnconfigure(1, weight=1)
         self.server_section.columnconfigure(1, weight=1)
@@ -675,8 +710,8 @@ class DesktopApp:
         diagnostics_label = ttk.Label(self.diagnostics_section, textvariable=self.diagnostics, style='Muted.TLabel', wraplength=700)
         diagnostics_label.grid(row=1, sticky='ew')
         body.bind('<Configure>', lambda e: [label.configure(wraplength=max(200, e.width - 56))
-                                          for label in (message_label, sharing_note, banner_label, shortcut_label, diagnostics_label, hint, self.calibration_label)])
-        for variable in (self.device, self.voice, self.captions, self.input_source, self.tts_engine, self.parakeet_model, self.kokoro_voice, self.kokoro_speed, self.silence, self.threshold, self.no_mtp, *self.server_vars.values()):
+                                          for label in (message_label, sharing_note, banner_label, shortcut_label, diagnostics_label, hint, self.calibration_label, search_hint)])
+        for variable in (self.device, self.voice, self.captions, self.google_search, self.windows_shell, self.input_source, self.tts_engine, self.parakeet_model, self.kokoro_voice, self.kokoro_speed, self.silence, self.threshold, self.no_mtp, *self.server_vars.values()):
             variable.trace_add('write', self.settings_changed)
         self.settings_changed()
         root.bind('<Configure>', self.window_changed, add='+')
@@ -749,6 +784,7 @@ class DesktopApp:
             raise ValueError('Select an available microphone, or refresh the device list.')
         return validate_preferences(dict(device=self.device.get(), silence=float(self.silence.get()),
             threshold=float(self.threshold.get()), voice=self.voice.get(), captions=self.captions.get(),
+            google_search=self.google_search.get(), windows_shell=self.windows_shell.get(),
             input_source=self.input_source.get(), tts_engine=self.tts_engine.get(), parakeet_model=self.parakeet_model.get(), **self.read_voice_draft()))
 
     def settings_changed(self, *_):
@@ -775,6 +811,7 @@ class DesktopApp:
         if self.applying or self.calibrating or self.previewing:
             return
         for variable, key in ((self.device, 'device'), (self.voice, 'voice'), (self.captions, 'captions'),
+                              (self.google_search, 'google_search'), (self.windows_shell, 'windows_shell'),
                               (self.silence, 'silence'), (self.threshold, 'threshold'),
                               (self.input_source, 'input_source'), (self.tts_engine, 'tts_engine'),
                               (self.parakeet_model, 'parakeet_model')):
@@ -1082,6 +1119,7 @@ class DesktopApp:
                 self.chat.delete(record['start'], record['end'])
                 if record.get('button'):
                     record['button'].destroy()
+                self.clear_source_links(record)
                 for mark in ('start', 'input_start', 'input_end', 'reply_start', 'reply_end', 'footer', 'end'):
                     self.chat.mark_unset(record[mark])
         if not self.conversation.turns:
@@ -1089,7 +1127,9 @@ class DesktopApp:
             self.chat.insert('end', ('Click the message box and dictate with Handy using Ctrl+Space, then press Enter to send.\n' if self.preferences['input_source'] == 'handy' else 'Speak when the microphone says Listening, or type a message below.\n') + 'Enable screen sharing when you want Gemma to see your screen.', 'muted')
         for key, turn in self.conversation.turns.items():
             record = self.rendered_turns.get(key)
-            signature = (turn['text'], turn['complete'], turn['ended'], turn['input_text'])
+            sources = turn.get('sources', [])
+            shell = turn.get('shell')
+            signature = (turn['text'], turn['complete'], turn['ended'], turn['input_text'], sources, shell)
             if record and record['signature'] == signature:
                 continue
             if record is None:
@@ -1114,28 +1154,48 @@ class DesktopApp:
                     self.chat.mark_gravity(record[mark], 'left')
                 record['button'] = None
                 record['footer_signature'] = None
+                record['source_tags'] = []
                 self.rendered_turns[key] = record
             if record['input_text'] != turn['input_text']:
                 self.chat.delete(record['input_start'], record['input_end'])
                 self.chat.insert(record['input_start'], turn['input_text'])
                 self.chat.mark_set(record['input_end'], f"{record['input_start']} + {len(turn['input_text'])} chars")
                 record['input_text'] = turn['input_text']
-            text = turn['text'] or ('No completed reply.' if turn['ended'] else 'Waiting for Gemma…')
+            text = turn['text']
+            if not text and not sources:
+                text = 'No completed reply.' if turn['ended'] else 'Waiting for Gemma…'
             self.chat.delete(record['reply_start'], record['reply_end'])
             for mark in ('reply_end', 'footer', 'end'):
                 self.chat.mark_gravity(record[mark], 'right')
-            self.chat.insert(record['reply_start'], text + '\n')
+            if shell:
+                self.chat.insert(record['reply_end'], terminal_title(shell) + '\n', 'muted')
+                self.chat.insert(record['reply_end'], shell['command'] + '\n', 'shell_command')
+                for field, label, value in terminal_output(shell):
+                    self.chat.insert(record['reply_end'], label + '\n', 'muted')
+                    self.chat.insert(record['reply_end'], value + '\n',
+                                     'shell_output' if field == 'stdout' else 'shell_error')
+            if text:
+                self.chat.insert(record['reply_end'], text + '\n')
             for mark in ('reply_end', 'footer', 'end'):
                 self.chat.mark_gravity(record[mark], 'left')
-            footer_signature = (turn['ended'] and not turn['complete'], bool(turn['text'] and (turn['ended'] or turn['complete'])))
+            footer_signature = (turn['ended'] and not turn['complete'], bool(turn['text'] and (turn['ended'] or turn['complete'])), sources)
             if footer_signature != record['footer_signature']:
                 self.chat.delete(record['footer'], record['end'])
                 if record['button']:
                     record['button'].destroy()
                     record['button'] = None
+                self.clear_source_links(record)
                 self.chat.mark_gravity(record['end'], 'right')
                 if turn['ended'] and not turn['complete']:
                     self.chat.insert(record['footer'], 'Incomplete reply\n', 'muted')
+                for index, source in enumerate(sources):
+                    tag = f"{record['start']}_source_{index}"
+                    label = 'Image source' if source.get('image') else 'Source'
+                    self.chat.insert(record['end'], f"{label} · {source['title']}", (tag,))
+                    self.chat.insert(record['end'], '\n')
+                    self.chat.tag_configure(tag, foreground=COLORS['accent'], underline=True)
+                    binding = self.chat.tag_bind(tag, '<Button-1>', lambda _, url=source['url']: webbrowser.open(url))
+                    record['source_tags'].append((tag, binding))
                 if turn['text'] and (turn['ended'] or turn['complete']):
                     button = ttk.Button(self.chat, text='Copy reply', style='Copy.TButton')
                     button.configure(command=lambda k=key, b=button: self.copy_reply(self.conversation.turns[k]['text'], b))
@@ -1160,6 +1220,12 @@ class DesktopApp:
         self.rendering_chat = False
         self.chat_scrolled(self.chat_scrollbar, *self.chat.yview())
         self.rendered_revision = self.conversation.revision
+
+    def clear_source_links(self, record):
+        for tag, binding in record['source_tags']:
+            self.chat.tag_unbind(tag, '<Button-1>', binding)
+            self.chat.tag_delete(tag)
+        record['source_tags'].clear()
 
     def copy_reply(self, text, button=None):
         self.root.clipboard_clear()

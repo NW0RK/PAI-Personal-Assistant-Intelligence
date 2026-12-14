@@ -248,6 +248,53 @@ class WorkerFeatureTests(unittest.TestCase):
 class FeatureWindowTests(unittest.TestCase):
     setUp = visuals.VisualWindowTests.setUp
 
+    def test_windows_shell_setting_and_failed_reply_command_display(self):
+        app = self.app
+        self.assertFalse(app.windows_shell.get())
+        app.windows_shell.set(True)
+        self.assertTrue(app.read_setup()['windows_shell'])
+        app.discard_setup()
+        self.assertFalse(app.windows_shell.get())
+        app.handle_event(dict(event='turn_started', turn_id='command'))
+        command = dict(event='shell', turn_id='command', shell='cmd', command='ver')
+        app.handle_event(dict(command, outcome='running'))
+        app.render_conversation()
+        self.assertIn('Command Prompt · Running\nver', app.chat.get('1.0', 'end'))
+        app.handle_event(dict(command, outcome='success', exit_code=0, stdout='Windows version', stderr='A warning'))
+        app.handle_event(dict(event='turn_finished', turn_id='command', complete=False))
+        app.render_conversation()
+        self.assertIn('Command Prompt · Completed (exit code 0)\nver', app.chat.get('1.0', 'end'))
+        for value, tag in (('ver', 'shell_command'), ('Windows version', 'shell_output'), ('A warning', 'shell_error')):
+            start, end = app.chat.tag_ranges(tag)
+            self.assertEqual(app.chat.get(start, end), value + '\n')
+        exported = helpers.markdown_conversation(app.conversation.turns)
+        self.assertIn('Output\n\n    Windows version', exported)
+        self.assertIn('Error output\n\n    A warning', exported)
+
+    def test_google_search_setting_and_clickable_source(self):
+        app = self.app
+        self.assertFalse(app.google_search.get())
+        app.google_search.set(True)
+        self.assertTrue(app.read_setup()['google_search'])
+        app.discard_setup()
+        self.assertFalse(app.google_search.get())
+
+        url = 'https://example.org/printer'
+        app.handle_event(dict(event='turn_started', turn_id='image'))
+        app.handle_event(dict(event='reply', turn_id='image', text='', complete=True,
+                              sources=[dict(title='Printer', url=url, image=True)]))
+        app.handle_event(dict(event='turn_finished', turn_id='image', text='', complete=True))
+        app.render_conversation()
+        tag, binding = app.rendered_turns['image']['source_tags'][0]
+        self.assertEqual(app.chat.get(tag + '.first', tag + '.last'), 'Image source · Printer')
+        self.assertNotIn('No completed reply', app.chat.get('1.0', 'end'))
+        with patch('desktop_app.webbrowser.open') as open_link:
+            app.chat.tk.call(binding, 'click')
+        open_link.assert_called_once_with(url)
+        app.handle_event(dict(event='cleared'))
+        app.render_conversation()
+        self.assertNotIn(tag, app.chat.tag_names())
+
     def test_drafts_discard_ack_failure_and_resume_without_implicit_apply(self):
         app = self.app
         visuals.snapshot(app, 'Paused')

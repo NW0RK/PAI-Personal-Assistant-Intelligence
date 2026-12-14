@@ -86,6 +86,37 @@ listening paused afterward. Sending is unavailable while starting, disconnected,
 settings, testing a microphone, or replying; unsent text remains in the composer.
 Only one message is handled at a time; messages are not queued automatically.
 
+### Google Search and images
+
+Get a [SerpApi key](https://serpapi.com/pricing), then add it to your Windows user
+environment variables as `SERPAPI_API_KEY`. Reopen Gemma Live, enable **Google
+Search** under **Settings / Web and images**, and click **Apply changes**.
+Gemma decides locally when a request needs Google and sends the search query to
+SerpApi. Typed and spoken requests use the same search behavior.
+
+Try “What's the latest news about space telescopes?” or “Show me an image of a
+printer.” Keep **Floating captions** enabled to see the image in the bubble.
+Requests that only ask for a picture display it silently.
+The image stays visible through the reply and until the next message or
+**Clear conversation**. **Alt+A** hides or restores it with the captions. Source
+links appear below the answer in the conversation and in Markdown exports.
+
+### Windows shell access
+
+To let Gemma act on typed or spoken requests, enable **Automatic Windows shell
+access** under **Settings / Windows shell** and click **Apply changes**. The
+setting starts off and your choice is saved across restarts. When enabled,
+Gemma runs commands automatically with your Windows account's permissions.
+Try “check my IP address” or “use Command Prompt to show the Windows version.”
+
+Each command starts in your Windows home folder. The conversation shows the
+command in teal, its output in green, and errors in red as they arrive.
+Markdown exports include these terminal details as text. **Stop reply** stops the running
+process tree. General commands time out after 60 seconds. Built-in FFmpeg
+splits can run for up to 30 minutes and publish both clips after verification.
+Use `--windows-shell` or
+`--no-windows-shell` to override the setting for a command-line launch.
+
 **Test microphone** measures three seconds of background noise, then five seconds of
 speech. It temporarily pauses listening and restores its previous state when finished or
 cancelled. The test does not start the model, send audio to it, or save recordings.

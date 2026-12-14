@@ -367,6 +367,7 @@ class ProcessTests(unittest.TestCase):
         job.connection.poll.side_effect = [True, BrokenPipeError()]
         job.connection.recv.return_value = ("test", "complete", "Hello")
         job.turn_id, job.ended = "test", False
+        job.shell_timeout = None
         self.assertEqual(job.poll(), [("test", "complete", "Hello")])
 
     def test_unexpected_worker_exit_becomes_failure(self):
@@ -375,6 +376,7 @@ class ProcessTests(unittest.TestCase):
         job.connection = Mock()
         job.connection.poll.side_effect = BrokenPipeError()
         job.turn_id, job.ended = "test", False
+        job.shell_timeout = None
         self.assertEqual(job.poll()[0][:2], ("test", "failure"))
         self.assertEqual(job.poll(), [])
 
@@ -402,6 +404,7 @@ class ProcessTests(unittest.TestCase):
         job.connection = Mock()
         job.connection.poll.return_value = False
         job.turn_id, job.ended, job.last_progress = "test", False, 0
+        job.shell_timeout = None
         with patch.object(live.time, "monotonic", return_value=46):
             self.assertEqual(job.poll()[0][:2], ("test", "failure"))
             self.assertEqual(job.poll(), [])

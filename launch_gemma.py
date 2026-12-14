@@ -238,6 +238,10 @@ class Supervisor:
             command.append('--captions-only')
         if getattr(self.args, 'screen_sharing', False):
             command.append('--screen-sharing')
+        if getattr(self.args, 'google_search', False):
+            command.append('--google-search')
+        if getattr(self.args, 'windows_shell', False):
+            command.append('--windows-shell')
         if self.args.no_overlay:
             command.append('--no-overlay')
         if self.args.no_tts:
@@ -292,7 +296,7 @@ class Supervisor:
                     self.notice = event['detail']
             if isinstance(event, dict) and event.get('event') in (
                     'status', 'turn_started', 'transcript', 'partial', 'reply', 'turn_finished', 'failure',
-                    'microphone', 'screen_sharing', 'cleared', 'configured', 'preview', 'voice_runtime'):
+                    'microphone', 'screen_sharing', 'cleared', 'configured', 'preview', 'voice_runtime', 'shell'):
                 self.updates.put(event)
             elif not isinstance(event, dict) or event.get('event') != 'timing':
                 self.logs.append(line)
@@ -407,6 +411,9 @@ def parse_args(argv=None):
     parser.add_argument('--terminal', action='store_true', help='Use the terminal dashboard')
     parser.add_argument('--settings-file', type=Path, help='Override the per-user settings file')
     parser.add_argument('--screen-sharing', action='store_true', help='Enable screen context in terminal mode')
+    parser.add_argument('--google-search', action='store_true', help='Enable Google Search with SERPAPI_API_KEY')
+    parser.add_argument('--windows-shell', action=argparse.BooleanOptionalAction, default=False,
+                        help='Allow automatic Windows shell commands')
     parser.add_argument('--startup-timeout', type=float, default=180)
     parser.add_argument('--check', action='store_true', help='Print system checks without starting services')
     parser.add_argument('--wait', action='store_true', help='Wait for Start/Enter instead of starting automatically')
@@ -415,7 +422,8 @@ def parse_args(argv=None):
     flags = {arg.split('=')[0] for arg in passed}
     args.preference_overrides = {key for key, options in {
         'device': ('--device',), 'silence': ('--silence',), 'threshold': ('--threshold',),
-        'voice': ('--tts', '--no-tts'), 'captions': ('--overlay', '--no-overlay'),
+        'voice': ('--tts', '--no-tts'), 'captions': ('--overlay', '--no-overlay'), 'google_search': ('--google-search',),
+        'windows_shell': ('--windows-shell', '--no-windows-shell'),
         'kokoro_voice': ('--kokoro-voice',), 'kokoro_speed': ('--kokoro-speed',),
         'input_source': ('--input-source',), 'parakeet_model': ('--parakeet-model',), 'tts_engine': ('--tts-engine',)
     }.items() if flags.intersection(options)}
